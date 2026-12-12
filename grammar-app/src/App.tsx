@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { Routes, Route, Navigate, useLocation, useParams } from 'react-router-dom';
 import Header from './components/common/Header';
 import ErrorBoundary from './components/common/ErrorBoundary';
@@ -17,6 +17,8 @@ const DEFAULT_ROUTE = '/n3/grammar/1';
 
 // The results page is its own chunk: lesson pages pay nothing for it.
 const SearchPage = lazy(() => import('./features/search/SearchPage'));
+// Opened from the footer only: loaded on first open, not on every page load.
+const SourcesModal = lazy(() => import('./components/common/SourcesModal'));
 
 // Wrap the route contents to extract URL params and sync with UI
 function ContentWrapper() {
@@ -68,6 +70,7 @@ function LegacyRedirect() {
 export default function App() {
   const { showKeyModal, setShowKeyModal, apiError } = useAiUiStore();
   const { pathname } = useLocation();
+  const [showSources, setShowSources] = useState(false);
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800 font-sans flex flex-col justify-between">
@@ -106,9 +109,22 @@ export default function App() {
       <footer className="mt-12 py-6 border-t border-slate-200 bg-white/50 text-center text-xs text-slate-500">
         <div className="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-2">
           <span>Japanese Study Portal • JLPT N5–N1</span>
+          <button
+            type="button"
+            onClick={() => setShowSources(true)}
+            className="font-medium text-slate-600 underline decoration-slate-300 underline-offset-2 hover:text-indigo-700 hover:decoration-indigo-700 cursor-pointer rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
+          >
+            Sources &amp; licences
+          </button>
           <span>Interactive Grammar, Vocabulary & Kanji Reference</span>
         </div>
       </footer>
+
+      {showSources && (
+        <Suspense fallback={null}>
+          <SourcesModal isOpen onClose={() => setShowSources(false)} />
+        </Suspense>
+      )}
 
       <AiSettingsModal
         isOpen={showKeyModal}

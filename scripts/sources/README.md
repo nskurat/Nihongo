@@ -12,16 +12,20 @@ Regenerate with `npx tsx scripts/fetch-jlpt-sources.ts` and `npx tsx scripts/fet
 
 ## Sources and attribution
 
+The app credits the same sources in its footer dialog (`grammar-app/src/utils/sources.ts`);
+keep the two in step.
+
 - **JLPT levels** — Jonathan Waller, [JLPT Resources](http://www.tanos.co.uk/jlpt/), CC BY.
   There is no official JLPT list since 2010; Waller's lists are the de-facto reference
   (jisho.org uses them). Kanji levels taken via
   [davidluzgouveia/kanji-data](https://github.com/davidluzgouveia/kanji-data) (`jlpt_new`, MIT);
-  vocab via [stephenmk/yomitan-jlpt-vocab](https://github.com/stephenmk/yomitan-jlpt-vocab),
-  which keys each of Waller's words to its JMdict entry and replaces rare spellings.
-- **Kanji details** — KANJIDIC / KRADFILE (© EDRDG, CC BY-SA) via
+  vocab via [stephenmk/yomitan-jlpt-vocab](https://github.com/stephenmk/yomitan-jlpt-vocab)
+  (CC BY-SA 4.0), which keys each of Waller's words to its JMdict entry and replaces rare spellings.
+- **Kanji details** — [KANJIDIC2 / KRADFILE](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project)
+  (© EDRDG, CC BY-SA 4.0) via
   [mifunetoshiro/kanjium](https://github.com/mifunetoshiro/kanjium) (CC BY-SA 4.0).
-- **Vocab glosses** — JMdict (© EDRDG, CC BY-SA) via
-  [jamsinclair/open-anki-jlpt-decks](https://github.com/jamsinclair/open-anki-jlpt-decks);
+- **Vocab glosses** — [JMdict](https://www.edrdg.org/jmdict/j_jmdict.html) (© EDRDG, CC BY-SA 4.0) via
+  [jamsinclair/open-anki-jlpt-decks](https://github.com/jamsinclair/open-anki-jlpt-decks) (MIT);
   Waller's own definition where no match.
 - **Vocab part of speech** — JMdict (© EDRDG, [CC BY-SA 4.0](https://www.edrdg.org/edrdg/licence.html))
   via the JMdict build in [jamdict-data](https://pypi.org/project/jamdict-data/) 1.5
