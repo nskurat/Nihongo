@@ -76,6 +76,9 @@ grammar-app/
   to "verify" a change. Mock at the `executeAiPrompt` boundary.
 - API keys live in the user's `localStorage` and go browser-to-provider. Do not add
   telemetry, proxies or key transmission of any kind without being asked.
+- **Licences**: code is MIT (`LICENSE`); content and data are CC BY-SA 4.0
+  (`LICENSE-content`). New external data needs a licence compatible with CC BY-SA, and its
+  source credited in `scripts/sources/README.md`.
 - The app is served from the `/Nihongo/` sub-path. Paths must never be hardcoded —
   derive from `import.meta.env.BASE_URL`.
 

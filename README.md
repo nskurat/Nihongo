@@ -4,7 +4,7 @@
 
 🔗 **Live Site**: [https://nskurat.github.io/Nihongo/](https://nskurat.github.io/Nihongo/)
 
-An interactive Japanese study hub for **JLPT N5/N4/N3**, with
+An interactive Japanese study hub for **JLPT N5–N1**, with
 grammar, vocabulary and kanji reference plus AI-generated reading practice.
 
 For the codebase layout, conventions and constraints, see [AGENTS.md](AGENTS.md) —
@@ -45,3 +45,11 @@ and only ever produced by the build.
 
 Open work, known issues and settled architecture decisions are in
 [docs/backlog.md](docs/backlog.md). Next up: flashcards and quizzes.
+
+## Licence
+
+- **Code**: [MIT](LICENSE).
+- **Study content and reference data** (`grammar-app/src/data/`, `scripts/sources/`,
+  `scripts/batches/`): [CC BY-SA 4.0](LICENSE-content). Share-alike is required because
+  the vocabulary and kanji data derive from JMdict and KANJIDIC (© EDRDG, CC BY-SA). All
+  sources are credited in [scripts/sources/README.md](scripts/sources/README.md).

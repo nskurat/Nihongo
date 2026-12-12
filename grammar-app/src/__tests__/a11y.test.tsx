@@ -116,9 +116,17 @@ describe('keyboard and screen-reader semantics', () => {
     [true, 'category chips before the filters on wide screens'],
   ])('search tab order (wide=%s): %s', async (wide) => {
     const original = window.matchMedia;
+    // An explicit MediaQueryList: spreading the real one drops its prototype methods
+    // (addEventListener and friends live on the prototype since jsdom 31.2).
     window.matchMedia = ((query: string) => ({
-      ...original(query),
       matches: wide && query.includes('1024px'),
+      media: query,
+      onchange: null,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      addListener: () => {},
+      removeListener: () => {},
+      dispatchEvent: () => false,
     })) as typeof window.matchMedia;
     try {
       renderWithRouter(<App />, { route: '/search?q=although' });
