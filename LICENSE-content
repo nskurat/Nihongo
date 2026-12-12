@@ -1,0 +1,28 @@
+Study content and reference data
+================================
+
+Copyright (c) 2026 Nikita Skurat and the upstream authors named below.
+
+The following are licensed under the Creative Commons Attribution-ShareAlike 4.0
+International licence (CC BY-SA 4.0), https://creativecommons.org/licenses/by-sa/4.0/:
+
+  - grammar-app/src/data/        grammar, vocabulary and kanji lessons
+  - scripts/sources/*.json       vendored reference data
+  - scripts/batches/             authored grammar points, examples and lesson assignments
+
+You may share and adapt this material for any purpose, including commercially, as
+long as you give credit, link to the licence, say whether you changed it, and
+release your adaptations under the same licence.
+
+Share-alike is required because the vocabulary and kanji data derive from
+CC BY-SA sources. Upstream sources and their licences:
+
+  - JLPT level lists: Jonathan Waller, tanos.co.uk (CC BY)
+  - JMdict, KANJIDIC and KRADFILE: Electronic Dictionary Research and Development
+    Group, edrdg.org (CC BY-SA 4.0), via kanjium (CC BY-SA 4.0), the
+    open-anki-jlpt-decks and jamdict (MIT) projects
+  - Kanji level data: davidluzgouveia/kanji-data (MIT)
+
+Details, versions and links: scripts/sources/README.md.
+
+The source code is licensed separately under the MIT licence; see LICENSE.

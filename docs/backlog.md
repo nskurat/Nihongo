@@ -63,6 +63,16 @@ per-level furigana/English toggles; filter the library by in-progress.
   and jamdict (MIT), with an axe case. Can ship now.
 - Show part of speech on vocab rows (`utils/pos.ts` `posLabel`); needs a UX call.
 
+## Dependencies
+
+Updated 2026-12-12 (vitest 5, jsdom 31, jest-dom 8, TypeScript 6.0; 0 audit findings). Held back:
+- React 19.3 adds ~8.5 KB gzipped and pushes the initial load past the 200 KB budget; stays on
+  `~19.2`. Update with a budget review or by lazy-loading `marked`/`dompurify` (MarkdownViewer).
+- TypeScript 7: typescript-eslint supports TypeScript below 6.1 only; update when it does.
+- `@types/node` stays on 22 to match the Node 22 runtime (CI and `engines`).
+- npm 10 (Node 22) fails on a fresh resolve (`edgesOut` error in vitest's peer set); `npm ci`
+  works. Resolve dependency changes with `npx npm@11 install`.
+
 ## Parked
 
 - Search performance: first search ~0.9 s p75 on desktop (cold worker indexing); keystroke to
