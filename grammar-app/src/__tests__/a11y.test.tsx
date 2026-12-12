@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { screen, waitFor, within } from '@testing-library/react';
+import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from '../App';
 import { renderWithRouter } from '../test/renderWithRouter';
@@ -9,6 +9,7 @@ import { readingRepository } from '../services/ai/readingStorage';
 import { setSearchSource } from '../services/search/SearchSource';
 import { FixtureSearchSource } from '../features/search/__fixtures__/FixtureSearchSource';
 import type { ReadingPracticeData } from '../types/ai';
+import { DATA_SOURCES } from '../utils/sources';
 
 /**
  * The accessibility gate (Phase 7): axe-core over every page and dialog, plus the
@@ -90,6 +91,14 @@ describe('axe: dialogs', () => {
     expect(await axeViolations(screen.getByRole('dialog'))).toEqual([]);
   });
 
+  it('Sources & licences has no violations', async () => {
+    const user = userEvent.setup();
+    renderWithRouter(<App />, { route: '/n5/grammar/1' });
+    await lessonLoaded();
+    await user.click(screen.getByRole('button', { name: 'Sources & licences' }));
+    expect(await axeViolations(await screen.findByRole('dialog', { name: 'Sources & licences' }))).toEqual([]);
+  });
+
   it('a grammar point has no violations', async () => {
     const user = userEvent.setup();
     renderWithRouter(<App />, { route: '/n5/grammar/1' });
@@ -137,6 +146,30 @@ describe('keyboard and screen-reader semantics', () => {
     } finally {
       window.matchMedia = original;
     }
+  });
+
+  // jsdom does not turn Escape into the dialog's cancel event, so it is fired directly
+  // (as in Modal.test.tsx); real Escape is covered by the browser smoke test.
+  it('Sources & licences opens from the keyboard, credits every source, and closes on cancel', async () => {
+    const user = userEvent.setup();
+    renderWithRouter(<App />, { route: '/n5/grammar/1' });
+    await lessonLoaded();
+    const opener = screen.getByRole('button', { name: 'Sources & licences' });
+    opener.focus();
+    await user.keyboard('{Enter}');
+    const dialog = await screen.findByRole('dialog', { name: 'Sources & licences' });
+    const items = within(within(dialog).getByRole('region', { name: 'Data sources' })).getAllByRole('listitem');
+    expect(items).toHaveLength(DATA_SOURCES.length);
+    for (const s of DATA_SOURCES) {
+      const link = within(dialog).getByRole('link', { name: `${s.name} (opens in a new tab)` });
+      expect(link).toHaveAttribute('href', s.url);
+      expect(link).toHaveAttribute('target', '_blank');
+      expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    }
+    expect(within(dialog).getAllByRole('link', { name: 'CC BY-SA 4.0 (opens in a new tab)' }).length).toBeGreaterThan(1);
+    fireEvent(dialog, new Event('cancel', { cancelable: true }));
+    expect(screen.queryByRole('dialog', { name: 'Sources & licences' })).not.toBeInTheDocument();
+    expect(opener).toHaveFocus();
   });
 
   it('starts with a skip link to the main content', async () => {

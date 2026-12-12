@@ -42,7 +42,7 @@ Data in `src/data/*.json` is generated: fix through `scripts/`, never by hand.
   - Vocab examples from Tatoeba (CC BY 2.0 FR), N5–N3 only (2,329 rows empty): one sentence per
     row, indexed to the row's JMdict sense, length cap 25/30/35, kanji within level, else leave
     blank. A teacher checks 60 picks before writing. Ships only with a per-sentence "Tatoeba"
-    link and the sources dialog below.
+    link, and with Tatoeba added to the sources dialog (`utils/sources.ts`).
 
 ## AI
 
@@ -58,9 +58,6 @@ per-level furigana/English toggles; filter the library by in-progress.
 
 ## UI
 
-- Sources & licences: a footer link opening a `Modal` that lists Waller's JLPT lists (CC BY),
-  EDRDG KANJIDIC/KRADFILE/JMdict (CC BY-SA 4.0), kanjium (CC BY-SA 4.0), Tatoeba (CC BY 2.0 FR)
-  and jamdict (MIT), with an axe case. Can ship now.
 - Show part of speech on vocab rows (`utils/pos.ts` `posLabel`); needs a UX call.
 
 ## Dependencies
