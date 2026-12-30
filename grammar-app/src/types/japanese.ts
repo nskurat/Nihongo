@@ -39,7 +39,7 @@ export interface VocabItem extends StudyItem {
   reading: string;
   romaji?: string;
   /**
-   * Part of speech, N5/N4 only: one value of the closed set in scripts/lib/vocabPos.ts
+   * Part of speech (blank on a few rows, see docs/backlog.md): one value of the closed set in scripts/lib/vocabPos.ts
    * (`verb-godan`, `na-adjective` …), or one per part joined with ` / ` for a ／ pair.
    */
   pos?: string;

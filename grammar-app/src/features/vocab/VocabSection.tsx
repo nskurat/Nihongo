@@ -3,6 +3,7 @@ import MarkdownViewer from '../../components/common/MarkdownViewer';
 import AiErrorNote from '../../components/common/AiErrorNote';
 import SpeakButton from '../../components/common/SpeakButton';
 import { sentenceSpeech, wordSpeech } from '../../services/speech/speechText';
+import { irregularDictionaryForm, isVerb, posShortLabel } from '../../utils/pos';
 import { LevelType } from '../../types/japanese';
 import { useVocab } from './useVocab';
 import { useAppStore } from '../../store/useAppStore';
@@ -52,7 +53,9 @@ export default function VocabSection({ activeLevel, activeLesson }: VocabSection
     >
       {/* Vocabulary Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {filteredContent.map((item) => (
+        {filteredContent.map((item) => {
+          const dictionaryForm = irregularDictionaryForm(item);
+          return (
           <div
             key={item.uid}
             data-uid={item.uid}
@@ -62,9 +65,18 @@ export default function VocabSection({ activeLevel, activeLesson }: VocabSection
             <div className="p-4 md:p-5 flex-grow">
               <div className="flex justify-between items-start mb-3">
                 <div className="flex-1">
-                  <span className="text-xs font-bold text-slate-400 block mb-0.5 tracking-wider">
-                    {item.reading}
-                  </span>
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-1.5">
+                    <span className="text-xs font-bold text-slate-400 tracking-wider">{item.reading}</span>
+                    {item.pos && (
+                      <span
+                        className={`px-1.5 py-0.5 rounded text-xs font-medium leading-none ${
+                          isVerb(item.pos) ? 'bg-emerald-50 text-emerald-800' : 'bg-slate-100 text-slate-600'
+                        }`}
+                      >
+                        {posShortLabel(item.pos)}
+                      </span>
+                    )}
+                  </div>
                   <h3 className="text-2xl font-bold text-emerald-950 leading-none">
                     <span lang="ja">{item.word}</span>
                     {focus.focusUid === item.uid && <FromSearchPill />}
@@ -76,6 +88,11 @@ export default function VocabSection({ activeLevel, activeLesson }: VocabSection
               <p className="text-slate-700 font-medium text-sm border-l-2 border-emerald-400 pl-3 py-0.5">
                 {showTranslations ? item.meaning : '••••••••••••'}
               </p>
+              {dictionaryForm && (
+                <p className="mt-2 text-xs text-slate-600">
+                  Dictionary form: <span lang="ja" className="font-bold">{dictionaryForm}</span>
+                </p>
+              )}
 
               {/* Example Sentence */}
               {item.exampleJp && (
@@ -126,7 +143,8 @@ export default function VocabSection({ activeLevel, activeLesson }: VocabSection
               </div>
             )}
           </div>
-        ))}
+          );
+        })}
       </div>
     </SectionLayout>
   );

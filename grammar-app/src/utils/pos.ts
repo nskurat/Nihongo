@@ -29,3 +29,21 @@ export function posLabel(pos: string): string {
     .map((p) => LABELS[p] ?? p)
     .join(' / ');
 }
+
+export const isVerb = (pos: string): boolean => pos.startsWith('verb-');
+
+/** The short form for vocab cards: `verb-godan / verb-ichidan` → `Verb · Group I / Group II`. */
+export function posShortLabel(pos: string): string {
+  const label = posLabel(pos);
+  if (!isVerb(pos)) return label;
+  return `Verb · ${label.replace(/Verb \((Group I+), \w+\)/g, '$1')}`;
+}
+
+/**
+ * The dictionary form, only where group + ます form would give the wrong one: the honorific
+ * Group I verbs (いらっしゃいます → いらっしゃる, not いらっしゃう).
+ */
+export function irregularDictionaryForm(item: { word: string; pos?: string; lemma?: string }): string | null {
+  const irregular = item.pos === 'verb-godan' && item.word.endsWith('います') && item.lemma?.endsWith('る');
+  return irregular ? item.lemma! : null;
+}
