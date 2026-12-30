@@ -1,6 +1,8 @@
 import { Sparkles, Loader2, Info, Layers, Hash, Languages, ExternalLink } from 'lucide-react';
 import MarkdownViewer from '../../components/common/MarkdownViewer';
 import AiErrorNote from '../../components/common/AiErrorNote';
+import SpeakButton from '../../components/common/SpeakButton';
+import { wordSpeech } from '../../services/speech/speechText';
 import { LevelType, KanjiCompound } from '../../types/japanese';
 import { useKanji } from './useKanji';
 import { useAppStore } from '../../store/useAppStore';
@@ -101,9 +103,12 @@ export default function KanjiSection({ activeLevel, activeLesson }: KanjiSection
                       <ul className="space-y-1.5">
                         {item.compounds.slice(0, 3).map((ex: KanjiCompound, idx: number) => (
                           <li key={idx} className="flex justify-between items-center text-sm border-b border-slate-200/50 last:border-0 pb-1.5 last:pb-0">
-                            <span className="flex flex-col" lang="ja">
-                              <span className="font-bold text-slate-700">{ex.word}</span>
-                              {ex.reading && <span className="text-xs text-slate-500">{ex.reading}</span>}
+                            <span className="flex items-center gap-1">
+                              <SpeakButton text={wordSpeech(ex.word, ex.reading)} label={ex.word} className="-ml-1.5" />
+                              <span className="flex flex-col" lang="ja">
+                                <span className="font-bold text-slate-700">{ex.word}</span>
+                                {ex.reading && <span className="text-xs text-slate-500">{ex.reading}</span>}
+                              </span>
                             </span>
                             <span className="text-slate-500 text-xs">
                               {showTranslations ? (ex.meaning ?? '—') : '••••'}

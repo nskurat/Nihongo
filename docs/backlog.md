@@ -58,6 +58,8 @@ per-level furigana/English toggles; filter the library by in-progress.
 
 ## UI
 
+- Audio (`SpeakButton`) covers vocab, kanji compounds and grammar examples; not yet Reading
+  Practice or search results. Words are spoken from kana, so pitch accent may be off.
 - Show part of speech on vocab rows (`utils/pos.ts` `posLabel`); needs a UX call.
 
 ## Dependencies

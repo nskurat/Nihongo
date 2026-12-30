@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import GrammarDetailModal from './GrammarDetailModal';
 import MarkdownViewer from '../../components/common/MarkdownViewer';
 import AiErrorNote from '../../components/common/AiErrorNote';
+import SpeakButton from '../../components/common/SpeakButton';
+import { sentenceSpeech } from '../../services/speech/speechText';
 import TagBadge from '../../components/common/TagBadge';
 import { LevelType } from '../../types/japanese';
 import { isSectionAvailable } from '../../utils/levels';
@@ -164,9 +166,12 @@ export default function GrammarSection({ activeLevel, activeLesson }: GrammarSec
                   </h4>
                   <div className="space-y-2">
                     {item.examples.map((ex, idx) => (
-                      <div key={idx} className="bg-slate-50/60 p-2.5 rounded-lg border border-slate-100">
-                        <div className="font-bold text-slate-800 text-sm">{ex.jp}</div>
-                        {showTranslations && <div className="text-slate-600 text-xs mt-0.5">{ex.en}</div>}
+                      <div key={idx} className="bg-slate-50/60 p-2.5 rounded-lg border border-slate-100 flex items-center gap-2">
+                        <div className="flex-1 min-w-0">
+                          <div className="font-bold text-slate-800 text-sm">{ex.jp}</div>
+                          {showTranslations && <div className="text-slate-600 text-xs mt-0.5">{ex.en}</div>}
+                        </div>
+                        <SpeakButton text={sentenceSpeech(ex.jp)} label={ex.jp} />
                       </div>
                     ))}
                   </div>
@@ -181,9 +186,12 @@ export default function GrammarSection({ activeLevel, activeLesson }: GrammarSec
                   </h4>
                   <div className="space-y-2">
                     {(examples.get(item.uid) ?? []).map((ex, idx) => (
-                      <div key={idx} className="bg-amber-50/50 p-2.5 rounded-lg border border-amber-100">
-                        <div className="font-bold text-slate-900 text-sm">{ex.jp}</div>
-                        {showTranslations && <div className="text-slate-600 text-xs mt-0.5">{ex.en}</div>}
+                      <div key={idx} className="bg-amber-50/50 p-2.5 rounded-lg border border-amber-100 flex items-center gap-2">
+                        <div className="flex-1 min-w-0">
+                          <div className="font-bold text-slate-900 text-sm">{ex.jp}</div>
+                          {showTranslations && <div className="text-slate-600 text-xs mt-0.5">{ex.en}</div>}
+                        </div>
+                        <SpeakButton text={sentenceSpeech(ex.jp)} label={ex.jp} />
                       </div>
                     ))}
                   </div>
