@@ -42,6 +42,8 @@ grammar-app/
                         way components reach src/data (via contentRepository)
     services/search/    Global search: normalise/romaji/deinflect, index builder, ranking, worker
                         (index built by scripts/build-search-index.ts)
+    services/speech/    Browser text-to-speech (Web Speech API): voice choice, display text → spoken text;
+                        used through components/common/SpeakButton
     store/              zustand: useAppStore (UI prefs), useAiStore (AI artifacts + request status)
     data/{n5..n1}/      grammar|vocab|kanji.json, keyed by lesson number. A section shows wherever
                         its data file exists (utils/levels.ts)

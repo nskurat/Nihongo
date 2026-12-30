@@ -1,6 +1,8 @@
 import { Sparkles, Loader2, Info } from 'lucide-react';
 import MarkdownViewer from '../../components/common/MarkdownViewer';
 import AiErrorNote from '../../components/common/AiErrorNote';
+import SpeakButton from '../../components/common/SpeakButton';
+import { sentenceSpeech, wordSpeech } from '../../services/speech/speechText';
 import { LevelType } from '../../types/japanese';
 import { useVocab } from './useVocab';
 import { useAppStore } from '../../store/useAppStore';
@@ -68,7 +70,7 @@ export default function VocabSection({ activeLevel, activeLesson }: VocabSection
                     {focus.focusUid === item.uid && <FromSearchPill />}
                   </h3>
                 </div>
-
+                <SpeakButton text={wordSpeech(item.word, item.reading)} label={item.word} />
               </div>
 
               <p className="text-slate-700 font-medium text-sm border-l-2 border-emerald-400 pl-3 py-0.5">
@@ -77,11 +79,14 @@ export default function VocabSection({ activeLevel, activeLesson }: VocabSection
 
               {/* Example Sentence */}
               {item.exampleJp && (
-                <div className="mt-3 bg-slate-50/60 p-2.5 rounded-lg border border-slate-100">
-                  <div className="font-bold text-slate-800 text-sm">{item.exampleJp}</div>
-                  {showTranslations && item.exampleEn && (
-                    <div className="text-slate-600 text-xs mt-0.5">{item.exampleEn}</div>
-                  )}
+                <div className="mt-3 bg-slate-50/60 p-2.5 rounded-lg border border-slate-100 flex items-center gap-2">
+                  <div className="flex-1 min-w-0">
+                    <div className="font-bold text-slate-800 text-sm">{item.exampleJp}</div>
+                    {showTranslations && item.exampleEn && (
+                      <div className="text-slate-600 text-xs mt-0.5">{item.exampleEn}</div>
+                    )}
+                  </div>
+                  <SpeakButton text={sentenceSpeech(item.exampleJp)} label={item.exampleJp} />
                 </div>
               )}
 

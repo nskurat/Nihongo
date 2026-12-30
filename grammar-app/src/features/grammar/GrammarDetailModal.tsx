@@ -1,6 +1,8 @@
 import { X, BookOpen, Sparkles, Loader2, Lightbulb, Code2 } from 'lucide-react';
 import MarkdownViewer from '../../components/common/MarkdownViewer';
 import AiErrorNote from '../../components/common/AiErrorNote';
+import SpeakButton from '../../components/common/SpeakButton';
+import { sentenceSpeech } from '../../services/speech/speechText';
 import Modal from '../../components/common/Modal';
 import { GrammarItem, LevelType } from '../../types/japanese';
 import { getTagMeta } from '../../utils/tags';
@@ -114,12 +116,15 @@ export default function GrammarDetailModal({
               {item.examples.map((ex: { jp: string; en: string }, idx: number) => (
                 <div
                   key={idx}
-                  className="p-3.5 bg-slate-50 rounded-xl border border-slate-200/80 space-y-1"
+                  className="p-3.5 bg-slate-50 rounded-xl border border-slate-200/80 flex items-center gap-2"
                 >
-                  <div className="font-bold text-slate-900 text-sm leading-relaxed">{ex.jp}</div>
-                  {showTranslations && (
-                    <div className="text-slate-600 text-xs">{ex.en}</div>
-                  )}
+                  <div className="flex-1 min-w-0 space-y-1">
+                    <div className="font-bold text-slate-900 text-sm leading-relaxed">{ex.jp}</div>
+                    {showTranslations && (
+                      <div className="text-slate-600 text-xs">{ex.en}</div>
+                    )}
+                  </div>
+                  <SpeakButton text={sentenceSpeech(ex.jp)} label={ex.jp} />
                 </div>
               ))}
             </div>
