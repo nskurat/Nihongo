@@ -24,7 +24,9 @@
     "serve": "npx serve dist",
     "start": "npx serve dist",
     "update:models": "tsx scripts/update-model-catalog.ts",
-    "check:bundle": "tsx scripts/check-bundle-size.ts"
+    "check:bundle": "tsx scripts/check-bundle-size.ts",
+    "check": "bash scripts/check.sh",
+    "land": "bash scripts/land-pr.sh"
   },
   "dependencies": {
     "dompurify": "^3.5.1",
