@@ -28,6 +28,7 @@ Opens the Vite dev server at `http://localhost:5173`.
 | `npm run build` | Production build into `dist/` |
 | `npm run preview` | Serve the production build locally, at its real sub-path |
 | `npm test` | Run the test suite once |
+| `npm run test:e2e` | Build, then browser smoke tests (first time: `npx playwright install chromium webkit`) |
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run lint` | ESLint |
 
