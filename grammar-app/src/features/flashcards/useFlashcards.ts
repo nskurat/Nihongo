@@ -1,18 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { contentRepository } from '../../services/content/StaticContentSource';
 import { ContentError } from '../../services/content/ContentSource';
 import { LevelProgress, progressRepository } from '../../services/progress/ProgressStore';
 import { CardProgress, dayNumber, Grade } from '../../services/progress/srs';
 import { answer, countNew, nextDue, Session, startSession } from '../../services/progress/session';
 import type { Uid } from '../../types/content';
-import type { LevelType, VocabItem } from '../../types/japanese';
-import type { Deck } from '../../utils/decks';
-
-interface LoadedDeck {
-  items: Map<Uid, VocabItem>;
-  /** Cards whose spelling another word of the level shares (止める: とめる, やめる). */
-  twins: Set<Uid>;
-}
+import type { StudyDeck } from './loadDeck';
 
 interface LastGrade {
   uid: Uid;
@@ -22,23 +14,9 @@ interface LastGrade {
 
 const today = () => dayNumber(new Date());
 
-async function loadDeck(level: LevelType, { section, lesson }: Deck): Promise<LoadedDeck> {
-  const lessons = await contentRepository.listLessons(level, section);
-  const byLesson = await Promise.all(
-    lessons.map((l) => contentRepository.getItems<VocabItem>(level, section, l.lesson))
-  );
-  const spellings = new Map<string, number>();
-  for (const { word } of byLesson.flat()) spellings.set(word, (spellings.get(word) ?? 0) + 1);
-  const items = byLesson[lessons.findIndex((l) => l.lesson === lesson)] ?? [];
-  return {
-    items: new Map(items.map((i) => [i.uid, i])),
-    twins: new Set(items.filter((i) => spellings.get(i.word)! > 1).map((i) => i.uid)),
-  };
-}
-
-/** One study session over a deck. Mount it once per deck (key by level and deck). */
-export function useFlashcards(level: LevelType, deck: Deck) {
-  const [loaded, setLoaded] = useState<LoadedDeck | null>(null);
+/** One study session over the deck `load` returns. `load` must keep its identity between renders. */
+export function useFlashcards(load: () => Promise<StudyDeck>) {
+  const [loaded, setLoaded] = useState<StudyDeck | null>(null);
   const [error, setError] = useState<ContentError | null>(null);
   const [progress, setProgress] = useState<LevelProgress>({});
   const [session, setSession] = useState<Session>({ queue: [], done: [] });
@@ -49,15 +27,14 @@ export function useFlashcards(level: LevelType, deck: Deck) {
   // A second tap before the first is stored must not grade the next card.
   const busy = useRef(false);
 
-  const { lesson, section } = deck;
   useEffect(() => {
     let cancelled = false;
-    Promise.all([loadDeck(level, { section, lesson }), progressRepository.getLevel(level)]).then(
-      ([content, stored]) => {
+    load().then(
+      (deck) => {
         if (cancelled) return;
-        setLoaded(content);
-        setProgress(stored);
-        setSession(startSession([...content.items.keys()], stored, today()));
+        setLoaded(deck);
+        setProgress(deck.progress);
+        setSession(startSession([...deck.items.keys()], deck.progress, today()));
       },
       (err: unknown) => {
         if (!cancelled) setError(err instanceof ContentError ? err : new ContentError('load-failed', err));
@@ -66,7 +43,7 @@ export function useFlashcards(level: LevelType, deck: Deck) {
     return () => {
       cancelled = true;
     };
-  }, [level, section, lesson]);
+  }, [load]);
 
   const uid = session.queue[0];
 
@@ -116,7 +93,8 @@ export function useFlashcards(level: LevelType, deck: Deck) {
     setTurn((t) => t + 1);
   };
 
-  const due = nextDue(deckUids, progress);
+  // A lesson looks ahead within itself, a review across everything studied.
+  const due = nextDue(loaded?.lookAhead === 'all' ? Object.keys(progress) : deckUids, progress);
   return {
     loading: !loaded && !error,
     error,
