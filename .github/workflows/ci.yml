@@ -64,11 +64,17 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Install browsers
-        run: npx playwright install --with-deps --only-shell chromium webkit
+      - name: Build site
+        run: npm run build
 
+      # Playwright's image has the browsers and the ~100 system packages WebKit needs; getting
+      # those from the Ubuntu mirror took anything from 20 seconds to over 10 minutes. The tag
+      # follows the installed version, so updating @playwright/test is enough.
       - name: Browser smoke test
-        run: npm run test:e2e
+        run: |
+          version=$(node -p "require('@playwright/test/package.json').version")
+          docker run --rm --init --ipc=host -e CI -e GITHUB_WORKSPACE -v "$PWD:$PWD" -w "$PWD" \
+            "mcr.microsoft.com/playwright:v$version-noble" npx playwright test
 
       - name: Upload traces and screenshots
         if: failure()
