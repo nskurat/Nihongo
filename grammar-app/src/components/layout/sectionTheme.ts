@@ -70,7 +70,7 @@ export const sectionTheme: Record<StudySection, SectionTheme> = {
     emptyTitle: 'No vocabulary found',
     emptyPreparing: (lesson) => `Vocabulary for Lesson ${lesson} is currently being prepared.`,
     emptySearch: (q) => `No results match your search "${q}".`,
-    filterWidth: 'sm:w-64',
+    filterWidth: 'sm:w-48',
     lessonTotalPill: false,
     classes: {
       icon: 'text-emerald-600',
@@ -94,7 +94,7 @@ export const sectionTheme: Record<StudySection, SectionTheme> = {
     emptyTitle: 'No kanji found',
     emptyPreparing: (lesson) => `Kanji for Lesson ${lesson} are currently being prepared.`,
     emptySearch: (q) => `No results match your search "${q}".`,
-    filterWidth: 'sm:w-64',
+    filterWidth: 'sm:w-48',
     lessonTotalPill: false,
     classes: {
       icon: 'text-rose-600',

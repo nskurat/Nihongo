@@ -10,7 +10,7 @@ import { useAiUiStore } from './store/useAiStore';
 import { SectionType } from './types/japanese';
 import { parseLevel, clampLessonForLevel, canonicalLessonPath } from './utils/levels';
 import { parseLegacyUrl } from './utils/legacyUrl';
-import { FLASHCARDS, REVIEW_PATH } from './utils/decks';
+import { FLASHCARDS, QUIZ, REVIEW_PATH } from './utils/decks';
 
 const DEFAULT_ROUTE = '/n3/grammar/1';
 
@@ -19,6 +19,7 @@ const SearchPage = lazy(() => import('./features/search/SearchPage'));
 const ReadingSection = lazy(() => import('./features/reading/ReadingSection'));
 const AiSettingsModal = lazy(() => import('./components/common/AiSettingsModal'));
 const FlashcardsPage = lazy(() => import('./features/flashcards/FlashcardsPage'));
+const QuizPage = lazy(() => import('./features/quiz/QuizPage'));
 const ReviewPage = lazy(() => import('./features/flashcards/ReviewPage'));
 const SourcesModal = lazy(() => import('./components/common/SourcesModal'));
 
@@ -116,6 +117,14 @@ export default function App() {
                 element={
                   <Suspense fallback={<div className="max-w-xl mx-auto p-6" aria-busy="true" />}>
                     <FlashcardsPage />
+                  </Suspense>
+                }
+              />
+              <Route
+                path={`/:level/${QUIZ}/:deck`}
+                element={
+                  <Suspense fallback={<div className="max-w-xl mx-auto p-6" aria-busy="true" />}>
+                    <QuizPage />
                   </Suspense>
                 }
               />

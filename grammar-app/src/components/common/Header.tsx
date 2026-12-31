@@ -7,7 +7,7 @@ import { useAppStore } from '../../store/useAppStore';
 import { useAiUiStore } from '../../store/useAiStore';
 import { parseLevel, getDefaultLesson, clampLessonForLevel, isSectionAvailable } from '../../utils/levels';
 import { SECTIONS } from '../../utils/sections';
-import { FLASHCARDS, parseDeck, REVIEW_PATH } from '../../utils/decks';
+import { FLASHCARDS, parseDeck, QUIZ, REVIEW_PATH } from '../../utils/decks';
 import { useDueCount } from './useDueCount';
 import HeaderSearch, { MobileSearchButton, type SearchEntryState } from './HeaderSearch';
 import { isSearchPath, SEARCH_PATH } from '../../features/search/searchUrl';
@@ -34,11 +34,11 @@ export default function Header() {
   // Extract route parameters directly from location.pathname
   const pathSegments = location.pathname.split('/').filter(Boolean);
   const rawLevel = pathSegments[0]?.toUpperCase();
-  // Flashcards belong to a lesson: its section and number stand in for the deck's.
-  const onFlashcards = pathSegments[1]?.toLowerCase() === FLASHCARDS;
-  const deck = onFlashcards ? parseDeck(parseLevel(rawLevel), pathSegments[2]) : null;
-  const rawSection = onFlashcards ? (deck?.section ?? 'vocab') : pathSegments[1]?.toLowerCase();
-  const rawLesson = onFlashcards ? deck && String(deck.lesson) : pathSegments[2];
+  // Flashcards and quizzes belong to a lesson: its section and number stand in for the deck's.
+  const onDeck = [FLASHCARDS, QUIZ].includes(pathSegments[1]?.toLowerCase());
+  const deck = onDeck ? parseDeck(parseLevel(rawLevel), pathSegments[2]) : null;
+  const rawSection = onDeck ? (deck?.section ?? 'vocab') : pathSegments[1]?.toLowerCase();
+  const rawLesson = onDeck ? deck && String(deck.lesson) : pathSegments[2];
 
   // On /search and /review there is no lesson in the path: the last visited lesson stands in (its level
   // is the ranking level the badge shows, and the pills/tabs navigate relative to it).
@@ -105,7 +105,7 @@ export default function Header() {
   return (
     // A card needs the whole phone screen; the page has its own way back.
     <header
-      className={`bg-indigo-600 text-white shadow-lg sticky top-0 z-20 transition-all ${onFlashcards || onReview ? 'max-md:hidden' : ''}`}
+      className={`bg-indigo-600 text-white shadow-lg sticky top-0 z-20 transition-all ${onDeck || onReview ? 'max-md:hidden' : ''}`}
     >
       {/* Top Banner */}
       <div

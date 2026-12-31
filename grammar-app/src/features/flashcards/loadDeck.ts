@@ -22,7 +22,8 @@ export interface StudyDeck {
 
 const front = (card: StudyCard): string => (isKanji(card) ? card.kanji : card.word);
 
-async function loadSection(level: LevelType, section: DeckSection): Promise<StudyCard[]> {
+/** Every card of one section of a level, in lesson order. */
+export async function loadSection(level: LevelType, section: DeckSection): Promise<StudyCard[]> {
   const lessons = await contentRepository.listLessons(level, section);
   return (
     await Promise.all(lessons.map((l) => contentRepository.getItems<StudyCard>(level, section, l.lesson)))
