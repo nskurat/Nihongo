@@ -41,16 +41,19 @@ textbook examples.
 
 ## Known data quirks in this repo (verify they still hold)
 
-- N5/N4 vocab stores many verbs in ます-form (`食べます`), while N3–N1 use dictionary forms;
-  N5 has both `行く` and `行きます`.
+- N5/N4 vocab stores many verbs in ます-form (`食べます`), with the dictionary form in `lemma`;
+  N3–N1 use dictionary forms.
 - Vocab words carry usage notes in brackets: `迷う [道に〜]`, `[お]花見`, `（も）`; some pairs
   are joined with `／`.
-- Grammar titles mix `〜` and ASCII `~`; structures use placeholders V, N, A, `-form`.
-- Kanji kunyomi separators differ by level: N5/N4 use `.`/`-`, N3–N1 use `・`.
+- Grammar titles use `〜`; many N5/N4 titles are sentence patterns instead (`N は N です`).
+  Structures use placeholders V, N, A, `-form`.
+- Kanji kunyomi mark okurigana with `・` at every level (`ふた・つ`).
 - Only some N5/N4 rows have a `romaji` field (IME-style, e.g. `kyoushitsu`); don't rely on it.
 - Tag taxonomy gaps found so far: no "addition" tag (〜ばかりか), `degree-extent` is a catch-all,
   concession and contrast are merged, two overlapping emphasis tags.
-- Appended (list-derived) vocab has no example sentences yet.
+- List-derived vocab has no example sentences: about 2,300 N5–N3 rows, and every N2/N1 row.
+
+To check or correct many rows at once, follow the `content-review` skill.
 
 ## Output
 

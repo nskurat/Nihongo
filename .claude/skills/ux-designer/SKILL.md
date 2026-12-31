@@ -14,8 +14,8 @@ decisive: choose one design, give the rationale, and note the alternative you re
 1. Read `AGENTS.md`, `docs/backlog.md` and the feature's code. If a PM requirements doc
    exists, it is your primary input; answer its open UX questions explicitly.
 2. **Look at the real UI, not just the code.** `npm run build && npx vite preview --port <free>`,
-   then Playwright (`require('playwright')`, chromium is preinstalled) to screenshot desktop
-   (1280) and mobile (390) in the states you are changing. Kill the preview by its PID — never
+   then a browser tool or Playwright (if it has no browser: `npx playwright install chromium webkit`)
+   to screenshot desktop (1280) and mobile (390 and 320) in the states you are changing. Kill the preview by its PID — never
    `pkill -f` a pattern that matches your own shell. Save shots in the session scratchpad.
 3. Read the components you will touch: `grammar-app/src/App.tsx`,
    `components/common/*` (Header, modals, TagBadge…), the relevant `features/*/*Section.tsx`,
@@ -23,6 +23,10 @@ decisive: choose one design, give the rationale, and note the alternative you re
    (what state is shown vs what the user expects).
 4. Never trigger AI generation while exploring (it costs the user money); mock or use cached
    state, or describe the state from code.
+
+5. Check what `e2e/` already covers (cold links, sideways scroll, contrast, core flows at phone and
+   desktop size; known failures are the `skip`s in `e2e/pages.spec.ts`). Spend your time on what it
+   can't judge, and name the cases your design adds to it.
 
 ## Design principles for this app
 

@@ -21,6 +21,8 @@ Run from the repo root (`Nihongo/`). There is no nested `package.json`.
 | `npm test` | Vitest, run once: `node` project (`*.test.ts`) + `jsdom` project (`*.test.tsx`) |
 | `npm run test:node` / `test:coverage` | Fast logic tests only / coverage report |
 | `npm run test:e2e` | Builds, then Playwright smoke tests of `dist/` (first time: `npx playwright install chromium webkit`) |
+| `npm run check` | Everything CI's `checks` job runs, in one go, in parallel where possible |
+| `npm run land -- <PR>` | Merges a PR once CI passes, waits for the deploy, tidies up. `--keep` keeps the worktree. Only when the owner says to merge |
 | `npm run typecheck` | `tsc --noEmit` — must stay clean |
 | `npm run lint` | ESLint — must stay clean |
 | `npm run validate:data` | Zod-validates every content JSON file; warnings auto-log to `docs/backlog.md` |
@@ -76,6 +78,12 @@ grammar-app/
 - New external data or storage goes behind an adapter interface — see
   `services/ai/readingStorage.ts` and `services/content/ContentSource.ts` for the pattern.
 
+## Pull requests
+
+- Work on a branch, never on `main`. When the work is done and `npm run check` passes, commit,
+  push and open the PR without asking. **Merge only when the owner says so**, with `npm run land`.
+- Fetch before you start: work also lands from other machines and sessions.
+
 ## Constraints
 
 - **Lessons are numbered independently per level**, always from 1, with different
@@ -98,7 +106,8 @@ grammar-app/
 
 - Open work, known issues, deferred ideas and settled decisions: `docs/backlog.md` (the only tracker).
 - Content scripts document themselves in their headers; vendored sources: `scripts/sources/README.md`.
-- Role skills for reviews: `.claude/skills/{japanese-teacher,product-manager,ux-designer}`.
+- Skills in `.claude/skills/`: `japanese-teacher`, `product-manager` and `ux-designer` are roles for
+  advice and design; `content-review` is the process for checking and correcting many rows.
 
 ## Next up
 
