@@ -30,7 +30,9 @@ export default defineConfig({
     { name: 'narrow-phone', use: { ...phone, viewport: { width: 320, height: 568 } } },
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
     // Playwright's WebKit build, not Safari itself: a real iPhone can still differ.
-    { name: 'webkit-phone', use: { ...devices['iPhone 13'] } },
+    // CI draws it without a GPU: at the phone's 3x density, or with four at once, clicks take
+    // seconds. No test looks at pixels, so 1x loses nothing.
+    { name: 'webkit-phone', workers: 2, use: { ...devices['iPhone 13'], deviceScaleFactor: 1 } },
   ],
   webServer: {
     command: 'npm run preview -- --port 4179 --strictPort',
