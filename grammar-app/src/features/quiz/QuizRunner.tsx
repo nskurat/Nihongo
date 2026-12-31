@@ -16,6 +16,7 @@ const ASK: Record<QuestionKind, string> = {
   'meaning-to-word': 'Which word means this?',
   'kanji-to-meaning': 'What does this kanji mean?',
   reading: 'How is this read?',
+  'grammar-gap': 'Which one fits?',
 };
 
 /** Some kanji examples are whole phrases, which need a smaller size to stay on a phone. */
