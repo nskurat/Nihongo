@@ -48,3 +48,6 @@ _site/
 
 # Generated search index (scripts/build-search-index.ts, run by predev/prebuild)
 grammar-app/src/generated/
+
+# Playwright
+test-results/
