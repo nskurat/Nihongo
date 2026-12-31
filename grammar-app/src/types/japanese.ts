@@ -43,6 +43,8 @@ export interface VocabItem extends StudyItem {
    * (`verb-godan`, `na-adjective` …), or one per part joined with ` / ` for a ／ pair.
    */
   pos?: string;
+  /** A noun that also makes a verb with する (勉強 → 勉強する); set by scripts/mark-suru-nouns.ts. */
+  suru?: true;
   /** Dictionary form of a ます row (食べます → 食べる); ／-joined like `word` for pairs. */
   lemma?: string;
   lemmaReading?: string;

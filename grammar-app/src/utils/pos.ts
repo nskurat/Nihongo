@@ -32,9 +32,13 @@ export function posLabel(pos: string): string {
 
 export const isVerb = (pos: string): boolean => pos.startsWith('verb-');
 
-/** The short form for vocab cards: `verb-godan / verb-ichidan` → `Verb · Group I / Group II`. */
-export function posShortLabel(pos: string): string {
+/**
+ * The short form for vocab cards: `verb-godan / verb-ichidan` → `Verb · Group I / Group II`,
+ * a noun that takes する → `Noun · する verb`.
+ */
+export function posShortLabel(pos: string, suru = false): string {
   const label = posLabel(pos);
+  if (suru) return `${label} · する verb`;
   if (!isVerb(pos)) return label;
   return `Verb · ${label.replace(/Verb \((Group I+), \w+\)/g, '$1')}`;
 }
