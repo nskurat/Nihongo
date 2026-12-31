@@ -1,4 +1,5 @@
 import type { Level, Uid } from '../../types/content';
+import { LESSON_RANGES } from '../../utils/levels';
 import { CardProgress, Grade, review } from './srs';
 
 /** Review records by item uid. An item never studied has no entry. */
@@ -122,8 +123,30 @@ export function setProgressStore(store: BaseProgressStore): void {
   currentStore = store;
 }
 
+const listeners = new Set<() => void>();
+const notify = () => listeners.forEach((listener) => listener());
+
+/** Calls `listener` after every change made in this tab. Returns the unsubscribe function. */
+export function subscribeProgress(listener: () => void): () => void {
+  listeners.add(listener);
+  return () => void listeners.delete(listener);
+}
+
 export const progressRepository = {
   getLevel: (level: Level) => currentStore.getLevel(level),
-  recordReview: (uid: Uid, grade: Grade, today: number) => currentStore.recordReview(uid, grade, today),
-  restore: (uid: Uid, record: CardProgress | null) => currentStore.restore(uid, record),
+  /** Every level's records in one map; uids are unique across levels. */
+  async getAll(): Promise<LevelProgress> {
+    const levels = Object.keys(LESSON_RANGES) as Level[];
+    return Object.assign({}, ...(await Promise.all(levels.map((level) => currentStore.getLevel(level)))));
+  },
+  async recordReview(uid: Uid, grade: Grade, today: number): Promise<ReviewResult> {
+    const result = await currentStore.recordReview(uid, grade, today);
+    notify();
+    return result;
+  },
+  async restore(uid: Uid, record: CardProgress | null): Promise<boolean> {
+    const saved = await currentStore.restore(uid, record);
+    notify();
+    return saved;
+  },
 };

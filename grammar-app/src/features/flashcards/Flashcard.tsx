@@ -11,9 +11,10 @@ interface FlashcardProps {
   revealed: boolean;
   /** Another word of the level is spelled the same, so the word alone is not a fair question. */
   hasTwin: boolean;
+  showSource: boolean;
 }
 
-export default function Flashcard({ item, revealed, hasTwin }: FlashcardProps) {
+export default function Flashcard({ item, revealed, hasTwin, showSource }: FlashcardProps) {
   const { showTranslations } = useAppStore();
   const speak = <SpeakButton text={wordSpeech(item.word, item.reading)} label={item.word} />;
 
@@ -37,6 +38,11 @@ export default function Flashcard({ item, revealed, hasTwin }: FlashcardProps) {
 
   return (
     <>
+      {showSource && (
+        <p className="mb-3 text-xs font-semibold text-slate-600">
+          {item.level} Lesson {item.lesson}
+        </p>
+      )}
       {item.reading !== item.word && (
         <p lang="ja" className="text-lg font-medium text-slate-600">{item.reading}</p>
       )}

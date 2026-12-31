@@ -12,13 +12,14 @@ import { useAiUiStore } from './store/useAiStore';
 import { SectionType } from './types/japanese';
 import { parseLevel, clampLessonForLevel, canonicalLessonPath } from './utils/levels';
 import { parseLegacyUrl } from './utils/legacyUrl';
-import { FLASHCARDS } from './utils/decks';
+import { FLASHCARDS, REVIEW_PATH } from './utils/decks';
 
 const DEFAULT_ROUTE = '/n3/grammar/1';
 
 // The results page is its own chunk: lesson pages pay nothing for it.
 const SearchPage = lazy(() => import('./features/search/SearchPage'));
 const FlashcardsPage = lazy(() => import('./features/flashcards/FlashcardsPage'));
+const ReviewPage = lazy(() => import('./features/flashcards/ReviewPage'));
 // Opened from the footer only: loaded on first open, not on every page load.
 const SourcesModal = lazy(() => import('./components/common/SourcesModal'));
 
@@ -96,6 +97,14 @@ export default function App() {
                 element={
                   <Suspense fallback={<div className="max-w-6xl mx-auto p-6" aria-busy="true" />}>
                     <SearchPage />
+                  </Suspense>
+                }
+              />
+              <Route
+                path={REVIEW_PATH}
+                element={
+                  <Suspense fallback={<div className="max-w-xl mx-auto p-6" aria-busy="true" />}>
+                    <ReviewPage />
                   </Suspense>
                 }
               />

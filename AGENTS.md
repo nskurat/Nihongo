@@ -35,7 +35,7 @@ grammar-app/
   index.html            Single entry point
   src/
     main.tsx            BrowserRouter mount
-    App.tsx             Routes: /:level/:section/:lesson, /:level/flashcards/:deck, /search
+    App.tsx             Routes: /:level/:section/:lesson, /:level/flashcards/:deck, /review, /search
     features/           grammar | vocab | kanji | reading | search | flashcards — page + use*.ts each
     components/common/  Header, Modal (native <dialog>, use for every dialog), ErrorBoundary, MarkdownViewer, FuriganaText
     components/layout/  SectionLayout + sectionTheme: the shell grammar/vocab/kanji render through

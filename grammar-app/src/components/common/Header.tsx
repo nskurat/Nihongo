@@ -1,13 +1,14 @@
 import { useEffect, useRef } from 'react';
-import { Eye, EyeOff, GraduationCap, Bot } from 'lucide-react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { Eye, EyeOff, GraduationCap, Bot, Layers } from 'lucide-react';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { getActiveProviderId, getProvider, getStoredApiKey } from '../../services/ai/registry';
 import { LevelType, SectionType } from '../../types/japanese';
 import { useAppStore } from '../../store/useAppStore';
 import { useAiUiStore } from '../../store/useAiStore';
 import { parseLevel, getDefaultLesson, clampLessonForLevel, isSectionAvailable } from '../../utils/levels';
 import { SECTIONS } from '../../utils/sections';
-import { FLASHCARDS, parseDeck } from '../../utils/decks';
+import { FLASHCARDS, parseDeck, REVIEW_PATH } from '../../utils/decks';
+import { useDueCount } from './useDueCount';
 import HeaderSearch, { MobileSearchButton, type SearchEntryState } from './HeaderSearch';
 import { isSearchPath, SEARCH_PATH } from '../../features/search/searchUrl';
 import { prefetchSearchIndex } from '../../features/search/searchClient';
@@ -23,6 +24,10 @@ export default function Header() {
   const { showTranslations, setShowTranslations, lastLesson, setLastLesson } = useAppStore();
   const { setShowKeyModal } = useAiUiStore();
   const onSearch = isSearchPath(location.pathname);
+  const onReview = location.pathname.replace(/\/+$/, '') === REVIEW_PATH;
+  /** Pages without a level and lesson in their path. */
+  const outsideLessons = onSearch || onReview;
+  const dueCount = useDueCount();
   const isDesktop = useMediaQuery(MD_QUERY);
   const searchInputRef = useRef<HTMLInputElement>(null);
 
@@ -35,14 +40,14 @@ export default function Header() {
   const rawSection = onFlashcards ? 'vocab' : pathSegments[1]?.toLowerCase();
   const rawLesson = onFlashcards ? deck && String(deck.lesson) : pathSegments[2];
 
-  // On /search there is no lesson in the path: the last visited lesson stands in (its level
+  // On /search and /review there is no lesson in the path: the last visited lesson stands in (its level
   // is the ranking level the badge shows, and the pills/tabs navigate relative to it).
-  const activeLevel: LevelType = onSearch ? lastLesson.level : parseLevel(rawLevel);
-  const activeSection: SectionType = onSearch
+  const activeLevel: LevelType = outsideLessons ? lastLesson.level : parseLevel(rawLevel);
+  const activeSection: SectionType = outsideLessons
     ? lastLesson.section
     : ((LESSON_SECTIONS.includes(rawSection) ? rawSection : 'grammar') as SectionType);
-  const activeLesson = onSearch ? String(lastLesson.lesson) : rawLesson || String(getDefaultLesson(activeLevel));
-  const isLessonRoute = !onSearch && /^n[1-5]$/i.test(rawLevel ?? '') && LESSON_SECTIONS.includes(rawSection);
+  const activeLesson = outsideLessons ? String(lastLesson.lesson) : rawLesson || String(getDefaultLesson(activeLevel));
+  const isLessonRoute = !outsideLessons && /^n[1-5]$/i.test(rawLevel ?? '') && LESSON_SECTIONS.includes(rawSection);
 
   useEffect(() => {
     if (!isLessonRoute) return;
@@ -100,7 +105,7 @@ export default function Header() {
   return (
     // A card needs the whole phone screen; the page has its own way back.
     <header
-      className={`bg-indigo-600 text-white shadow-lg sticky top-0 z-20 transition-all ${onFlashcards ? 'max-md:hidden' : ''}`}
+      className={`bg-indigo-600 text-white shadow-lg sticky top-0 z-20 transition-all ${onFlashcards || onReview ? 'max-md:hidden' : ''}`}
     >
       {/* Top Banner */}
       <div
@@ -152,6 +157,20 @@ export default function Header() {
 
         {/* Action Controls */}
         <div className="flex items-center gap-2 w-full md:w-auto justify-end">
+          <Link
+            to={REVIEW_PATH}
+            aria-current={onReview ? 'page' : undefined}
+            aria-label={dueCount > 0 ? `Review ${dueCount} due` : undefined}
+            className="flex items-center gap-1.5 bg-indigo-500 hover:bg-indigo-700 transition-colors px-3 py-1.5 max-md:min-h-10 max-md:mr-auto rounded-full text-xs font-medium border border-indigo-400 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <Layers size={14} aria-hidden="true" />
+            <span>Review</span>
+            {dueCount > 0 && (
+              <span className="px-1.5 rounded-full bg-white text-indigo-700 font-bold">
+                {dueCount}
+              </span>
+            )}
+          </Link>
           <button
             onClick={() => setShowKeyModal(true)}
             className={`flex items-center gap-1.5 px-3 py-1.5 max-md:min-h-10 rounded-full text-xs font-medium border shadow-sm transition-all cursor-pointer ${
@@ -162,7 +181,9 @@ export default function Header() {
             title="Configure AI Provider & API Keys"
           >
             <Bot size={14} />
-            <span>{hasKey ? `${provider.name} Ready` : `Set ${provider.name} Key`}</span>
+            <span className="max-md:hidden">{hasKey ? `${provider.name} Ready` : `Set ${provider.name} Key`}</span>
+            {/* Phones have no room for the provider's name beside Review and Hide English. */}
+            <span className="md:hidden">{hasKey ? 'AI Ready' : 'AI Key'}</span>
           </button>
 
           <button
@@ -183,7 +204,7 @@ export default function Header() {
         >
         {sections.map((sec) => {
           const Icon = sec.icon;
-          const isActive = !onSearch && activeSection === sec.id;
+          const isActive = !outsideLessons && activeSection === sec.id;
           return (
             <button
               key={sec.id}

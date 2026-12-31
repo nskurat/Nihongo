@@ -35,6 +35,9 @@ export function answer({ queue, done }: Session, grade: Grade): Session {
   return { queue: [...rest.slice(0, AGAIN_GAP), current, ...rest.slice(AGAIN_GAP)], done };
 }
 
+export const dueUids = (progress: LevelProgress, today: number): Uid[] =>
+  Object.keys(progress).filter((uid) => isDue(progress[uid], today));
+
 export const countNew = (deck: Uid[], progress: LevelProgress): number => deck.filter((uid) => !progress[uid]).length;
 
 /** The next day anything in the deck is due, or null when nothing has been studied. */

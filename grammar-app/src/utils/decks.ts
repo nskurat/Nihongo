@@ -8,6 +8,7 @@ export interface Deck {
 }
 
 export const FLASHCARDS = 'flashcards';
+export const REVIEW_PATH = '/review';
 
 /** null for anything that is not a deck this level has. */
 export function parseDeck(level: LevelType, raw: string | undefined): Deck | null {
