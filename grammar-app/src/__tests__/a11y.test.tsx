@@ -6,6 +6,8 @@ import { renderWithRouter } from '../test/renderWithRouter';
 import { restoreContentSource, serveFixtureContent } from '../test/fixtures';
 import { axeViolations } from '../test/axe';
 import { readingRepository } from '../services/ai/readingStorage';
+import { progressRepository } from '../services/progress/ProgressStore';
+import { dayNumber } from '../services/progress/srs';
 import { setSearchSource } from '../services/search/SearchSource';
 import { FixtureSearchSource } from '../features/search/__fixtures__/FixtureSearchSource';
 import type { ReadingPracticeData } from '../types/ai';
@@ -66,6 +68,29 @@ describe('axe: pages', () => {
   it('the Story Library, empty and with a story, has no violations', async () => {
     renderWithRouter(<App />, { route: '/n5/reading/1?view=library' });
     await screen.findByText('No Saved Stories Yet');
+    expect(await axeViolations()).toEqual([]);
+  });
+
+  it('flashcards have no violations: front, answer and session end', async () => {
+    const user = userEvent.setup();
+    renderWithRouter(<App />, { route: '/n5/flashcards/vocab-1' });
+    await screen.findByRole('button', { name: 'Show answer' });
+    expect(await axeViolations()).toEqual([]);
+    for (let card = 1; card <= 5; card++) {
+      await user.click(await screen.findByRole('button', { name: 'Show answer' }));
+      if (card === 2) expect(await axeViolations()).toEqual([]);
+      await user.click(screen.getByRole('button', { name: 'I know this' }));
+    }
+    await screen.findByText('5 cards done');
+    expect(await axeViolations()).toEqual([]);
+  });
+
+  it('flashcards with nothing due have no violations', async () => {
+    for (let i = 1; i <= 5; i++) {
+      await progressRepository.recordReview(`n5-vocab-1-${i}`, 'easy', dayNumber(new Date()));
+    }
+    renderWithRouter(<App />, { route: '/n5/flashcards/vocab-1' });
+    await screen.findByText('Nothing to review today');
     expect(await axeViolations()).toEqual([]);
   });
 

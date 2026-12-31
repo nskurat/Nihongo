@@ -5,16 +5,15 @@ out of scope you notice as a short entry: what, where, why.
 
 ## Next: flashcards and quizzes
 
-Design the spec first (tasks, acceptance), then build.
-- `services/progress/` behind an adapter like `readingStorage`: `recordReview(uid, grade)`,
-  `getDue(scope)`, `getStats()`; localStorage now.
-- `srs.ts`: pure, unit-tested scheduling.
-- A deck is a query over `ContentSource` (lesson, level, tag, due). One `Question` type with
-  producers (vocab meaning, kanji reading, grammar cloze, AI reading); one `QuizRunner`.
-  `pos` lets producers pick question types by word class.
-- Routes `/:level/flashcards/:deck`, `/:level/quiz/:mode`; lazy-loaded; axe cases; bundle budget.
-- To decide: SM-2 or FSRS-lite; does a session survive refresh; one progress record per uid
-  or separate; AI-generated or content-only.
+Approved spec: `docs/flashcards-quizzes-spec.md`. Vocabulary flashcards for a lesson are built.
+Next, one PR each, in this order:
+1. `/review`: everything due today at any level, and a header link with the number due.
+2. Progress backup: export and import a file.
+3. Kanji flashcards.
+4. Quiz runner with word meanings.
+5. Reading questions and the kanji quiz.
+6. Grammar fill-in for N3–N1, after a teacher checks 60 generated questions.
+7. Verb and adjective forms.
 
 ## Later: Beyond JLPT
 
@@ -103,6 +102,7 @@ Updated 2026-12-12 (vitest 5, jsdom 31, jest-dom 8, TypeScript 6.0; 0 audit find
 - Lesson ranges live in `utils/levels.ts`. Uids are `{level}-{section}-{lesson}-{n}`.
 - Any change that moves uids ships an AI-cache migration in `store/aiCacheMigration.ts` (bump
   the store version) so paid results follow their item.
+  Review progress (`services/progress/`) is keyed by the same uids and must move with them.
 - Kanji files keep some higher-list kanji where the lesson vocab uses them; moving them would
   renumber studied lessons. A list word taught at a lower level is not repeated higher up.
 - Content is reached only through `contentRepository` (except `utils/tags.ts`). Dialogs use

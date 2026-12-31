@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
-import { ArrowRight, ListFilter } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { ArrowRight, GraduationCap, ListFilter } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
 import { LevelType } from '../../types/japanese';
 import { ContentError } from '../../services/content/ContentSource';
 import { useActiveLessonScroll } from '../../features/useActiveLessonScroll';
@@ -32,6 +32,8 @@ interface SectionLayoutProps {
   totalCount: number;
   /** Under the banner heading, e.g. grammar's lesson blurb and missing-sections notice. */
   bannerExtra?: ReactNode;
+  /** Flashcards for this lesson; the "Study" button shows when the section has them. */
+  studyPath?: string;
   /** Bottom of the sidebar, e.g. grammar's "Browse by function" link. */
   sidebarFooter?: ReactNode;
   /** The section's cards. */
@@ -58,6 +60,7 @@ export default function SectionLayout({
   shownCount,
   totalCount,
   bannerExtra,
+  studyPath,
   sidebarFooter,
   children,
 }: SectionLayoutProps) {
@@ -155,6 +158,14 @@ export default function SectionLayout({
             <div className={`px-3.5 py-1.5 ${c.countBadge} rounded-lg border font-semibold text-xs text-center whitespace-nowrap`}>
               {searchQuery ? `${shownCount} of ${totalCount}` : totalCount} {theme.countNoun}
             </div>
+            {studyPath && totalCount > 0 && (
+              <Link
+                to={studyPath}
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-1.5 max-md:min-h-11 bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg font-bold text-sm whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-indigo-600"
+              >
+                <GraduationCap size={16} aria-hidden="true" /> Study
+              </Link>
+            )}
           </div>
         </div>
 
