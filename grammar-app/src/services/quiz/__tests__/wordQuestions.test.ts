@@ -1,18 +1,21 @@
 import { describe, expect, it } from 'vitest';
 import type { VocabItem } from '../../../types/japanese';
 import { meaningKeys, overlaps, quizMeaning } from '../meaning';
-import { Question, Random, shuffle } from '../question';
+import { Question, shuffle } from '../question';
+import { kanjiReadings } from '../readings';
 import { wordQuestions } from '../wordQuestions';
+import { seeded } from './seeded';
 
-const seeded = (seed = 1): Random => () => (seed = (seed * 48271) % 2147483647) / 2147483647;
 let n = 0;
 const word = (w: string, meaning: string, pos = 'noun', lesson = 1): VocabItem => ({
   uid: `n5-vocab-${lesson}-${++n}`, level: 'N5', section: 'vocab', lesson, word: w, reading: `${w}の読み`, pos, meaning,
 });
+/** Without known kanji no reading is asked, so these test the meaning questions alone. */
+const NO_KANJI = kanjiReadings([]);
 const right = (q: Question) => q.options[q.correct];
 /** Every option offered for `item` over many quizzes. */
 const optionsFor = (item: VocabItem, level: VocabItem[]) =>
-  new Set(Array.from({ length: 60 }, (_, i) => wordQuestions([item], level, seeded(i + 1))).flat().flatMap((q) => q.options));
+  new Set(Array.from({ length: 60 }, (_, i) => wordQuestions([item], level, NO_KANJI, seeded(i + 1))).flat().flatMap((q) => q.options));
 
 const PLAIN = [word('犬', 'dog'), word('猫', 'cat'), word('鳥', 'bird'), word('魚', 'fish'), word('馬', 'horse')];
 
@@ -46,7 +49,7 @@ describe('meaningKeys', () => {
 describe('wordQuestions', () => {
   it('asks each word once, at most ten, with four different options, one of them right', () => {
     const level = Array.from({ length: 26 }, (_, i) => word(`語${i}`, String.fromCharCode(97 + i).repeat(4)));
-    const questions = wordQuestions(level, level, seeded());
+    const questions = wordQuestions(level, level, NO_KANJI, seeded());
     expect(questions).toHaveLength(10);
     expect(new Set(questions.map((q) => q.uid)).size).toBe(10);
     expect(new Set(questions.map((q) => q.kind)).size).toBe(2);
@@ -59,7 +62,7 @@ describe('wordQuestions', () => {
 
   it('asks only the lesson, with wrong options from the whole level', () => {
     const lesson = [word('本', 'book', 'noun', 2)];
-    const questions = wordQuestions(lesson, [...PLAIN, ...lesson], seeded());
+    const questions = wordQuestions(lesson, [...PLAIN, ...lesson], NO_KANJI, seeded());
     expect(questions.map((q) => q.uid)).toEqual([lesson[0].uid]);
   });
 
@@ -88,12 +91,12 @@ describe('wordQuestions', () => {
 
   it('does not offer two wrong options that mean the same', () => {
     const level = [word('本', 'book'), word('犬', 'dog'), word('ワンちゃん', 'dog'), word('猫', 'cat')];
-    expect(wordQuestions([level[0]], level, seeded())).toEqual([]);
+    expect(wordQuestions([level[0]], level, NO_KANJI, seeded())).toEqual([]);
   });
 
   it('leaves out a word whose class is too small', () => {
     const san = word('〜さん', 'Mr., Ms.', 'suffix');
-    expect(wordQuestions([san], [san, ...PLAIN], seeded())).toEqual([]);
+    expect(wordQuestions([san], [san, ...PLAIN], NO_KANJI, seeded())).toEqual([]);
   });
 
   it('keeps loanwords and ます forms from standing out when the level has more of them', () => {

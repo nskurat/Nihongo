@@ -2,10 +2,14 @@ import { useEffect, useState } from 'react';
 import { progressRepository } from '../../services/progress/ProgressStore';
 import { dayNumber } from '../../services/progress/srs';
 import type { Question } from '../../services/quiz/question';
+import { kanjiQuestions } from '../../services/quiz/kanjiQuestions';
+import { KanjiReadings, kanjiReadings } from '../../services/quiz/readings';
 import { wordQuestions } from '../../services/quiz/wordQuestions';
 import type { Uid } from '../../types/content';
-import type { LevelType, VocabItem } from '../../types/japanese';
-import { loadSection } from '../flashcards/loadDeck';
+import type { KanjiItem, LevelType, VocabItem } from '../../types/japanese';
+import type { Deck, DeckSection } from '../../utils/decks';
+import { isSectionAvailable, LESSON_RANGES } from '../../utils/levels';
+import { loadSection, StudyCard } from '../flashcards/loadDeck';
 
 interface Quiz {
   questions: Question[];
@@ -13,31 +17,51 @@ interface Quiz {
   /** The option picked for the question on screen; null until answered. */
   chosen: number | null;
   missed: Uid[];
-  /** Missed words that are waiting in Review. */
+  /** Missed cards that are waiting in Review. */
   toReview: Uid[];
 }
 
 const EMPTY: Quiz = { questions: [], index: 0, chosen: null, missed: [], toReview: [] };
 
-const start = (level: VocabItem[], lesson: number): Quiz => ({
-  ...EMPTY,
-  questions: wordQuestions(level.filter((w) => w.lesson === lesson), level, Math.random),
-});
+interface QuizContent {
+  /** Every card of the level's section, in lesson order. */
+  level: StudyCard[];
+  readings: KanjiReadings;
+}
 
-/** A quiz on one vocabulary lesson. Mount once per lesson. */
-export function useQuiz(level: LevelType, lesson: number) {
-  const [words, setWords] = useState<VocabItem[] | null>(null);
+/** The section's cards, and the readings of every kanji taught up to this level. */
+async function loadContent(level: LevelType, section: DeckSection): Promise<QuizContent> {
+  const levels = Object.keys(LESSON_RANGES) as LevelType[];
+  const upToHere = levels.slice(0, levels.indexOf(level) + 1).filter((l) => isSectionAvailable(l, 'kanji'));
+  const [cards, ...kanji] = await Promise.all([
+    loadSection(level, section),
+    ...upToHere.map((l) => loadSection(l, 'kanji')),
+  ]);
+  return { level: cards, readings: kanjiReadings(kanji.flat() as KanjiItem[]) };
+}
+
+function start({ level, readings }: QuizContent, { section, lesson }: Deck): Quiz {
+  const cards = level.filter((card) => card.lesson === lesson);
+  const questions =
+    section === 'kanji'
+      ? kanjiQuestions(cards as KanjiItem[], level as KanjiItem[], readings, Math.random)
+      : wordQuestions(cards as VocabItem[], level as VocabItem[], readings, Math.random);
+  return { ...EMPTY, questions };
+}
+
+/** A quiz on one lesson. Mount once per lesson. */
+export function useQuiz(level: LevelType, { section, lesson }: Deck) {
+  const [content, setContent] = useState<QuizContent | null>(null);
   const [failed, setFailed] = useState(false);
   const [quiz, setQuiz] = useState<Quiz>(EMPTY);
 
   useEffect(() => {
     let cancelled = false;
-    loadSection(level, 'vocab').then(
-      (cards) => {
+    loadContent(level, section).then(
+      (loaded) => {
         if (cancelled) return;
-        const all = cards as VocabItem[];
-        setWords(all);
-        setQuiz(start(all, lesson));
+        setContent(loaded);
+        setQuiz(start(loaded, { section, lesson }));
       },
       () => {
         if (!cancelled) setFailed(true);
@@ -46,10 +70,10 @@ export function useQuiz(level: LevelType, lesson: number) {
     return () => {
       cancelled = true;
     };
-  }, [level, lesson]);
+  }, [level, section, lesson]);
 
   const question: Question | undefined = quiz.questions[quiz.index];
-  const find = (uid: Uid) => words?.find((w) => w.uid === uid);
+  const find = (uid: Uid) => content?.level.find((card) => card.uid === uid);
 
   const choose = (option: number) => {
     if (!question || quiz.chosen !== null) return;
@@ -63,18 +87,16 @@ export function useQuiz(level: LevelType, lesson: number) {
   };
 
   return {
-    loading: !words && !failed,
+    loading: !content && !failed,
     failed,
     question,
-    /** The word the question is about. */
-    word: question && find(question.uid),
     chosen: quiz.chosen,
     position: quiz.index + 1,
     total: quiz.questions.length,
-    missed: quiz.missed.map(find).filter((w) => w !== undefined),
+    missed: quiz.missed.map(find).filter((card) => card !== undefined),
     toReview: quiz.toReview.length,
     choose,
     next: () => setQuiz((q) => ({ ...q, index: q.index + 1, chosen: null })),
-    restart: () => words && setQuiz(start(words, lesson)),
+    restart: () => content && setQuiz(start(content, { section, lesson })),
   };
 }

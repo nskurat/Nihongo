@@ -3,8 +3,7 @@ import type { Uid } from '../../types/content';
 export const QUESTIONS_PER_QUIZ = 10;
 export const OPTIONS = 4;
 
-/** Which side of the word is asked; more kinds join as question types are added. */
-export type QuestionKind = 'word-to-meaning' | 'meaning-to-word';
+export type QuestionKind = 'word-to-meaning' | 'meaning-to-word' | 'kanji-to-meaning' | 'reading';
 
 /** One multiple-choice question about one item. */
 export interface Question {
@@ -15,10 +14,14 @@ export interface Question {
   options: string[];
   /** Index of the right option. */
   correct: number;
+  /** The word asked about, shown with the answer. */
+  about: { word: string; reading: string; meaning: string };
 }
 
 /** Same contract as `Math.random`; passed in so tests are repeatable. */
 export type Random = () => number;
+
+export const pickOne = <T>(items: readonly T[], random: Random): T => items[Math.floor(random() * items.length)];
 
 export function shuffle<T>(items: readonly T[], random: Random): T[] {
   const out = [...items];

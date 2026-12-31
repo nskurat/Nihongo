@@ -8,7 +8,7 @@ import { axeViolations } from '../../../test/axe';
 import { FIXTURE_CONTENT, restoreContentSource, serveFixtureContent } from '../../../test/fixtures';
 import { mockSpeech } from '../../../test/mockSpeech';
 import { renderWithRouter } from '../../../test/renderWithRouter';
-import type { VocabItem } from '../../../types/japanese';
+import type { KanjiItem, VocabItem } from '../../../types/japanese';
 
 const QUIZ = '/n5/quiz/vocab-1';
 const WORDS: VocabItem[] = [
@@ -16,8 +16,11 @@ const WORDS: VocabItem[] = [
 ].map(([word, reading, meaning], i) => ({
   uid: `n5-vocab-1-${i + 1}`, level: 'N5', section: 'vocab', lesson: 1, word, reading, pos: 'noun', meaning,
 }));
+const KANJI: KanjiItem[] = WORDS.map(({ word, reading, meaning }, i) => ({
+  uid: `n5-kanji-1-${i + 1}`, level: 'N5', section: 'kanji', lesson: 1, kanji: word, meaning, kunyomi: [reading], strokes: 4,
+}));
 const serve = (words: VocabItem[]) =>
-  serveFixtureContent({ ...FIXTURE_CONTENT, N5: { ...FIXTURE_CONTENT.N5, vocab: { 1: words } } });
+  serveFixtureContent({ ...FIXTURE_CONTENT, N5: { ...FIXTURE_CONTENT.N5, vocab: { 1: words }, kanji: {} } });
 
 const today = () => dayNumber(new Date());
 const main = () => within(screen.getByRole('main'));
@@ -44,6 +47,7 @@ beforeEach(() => {
 afterEach(() => {
   restoreContentSource();
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
 });
 
 describe('word quiz', () => {
@@ -123,7 +127,7 @@ describe('word quiz', () => {
       await user.click(read().right);
     }
     await user.click(screen.getByRole('button', { name: 'See result' }));
-    expect(screen.getByText("1 missed word added to today's Review.")).toBeInTheDocument();
+    expect(screen.getByText("1 missed card added to today's Review.")).toBeInTheDocument();
     expect(Object.values(await progressRepository.getLevel('N5')).filter((c) => c.due === today())).toHaveLength(1);
   });
 
@@ -140,9 +144,47 @@ describe('word quiz', () => {
     expect(screen.queryByRole('button', { name: 'New quiz' })).not.toBeInTheDocument();
   });
 
+  it('asks how a word is read, in kana that fits it', async () => {
+    vi.spyOn(Math, 'random').mockReturnValue(0.1);
+    serveFixtureContent({ ...FIXTURE_CONTENT, N5: { ...FIXTURE_CONTENT.N5, vocab: { 1: WORDS }, kanji: { 1: KANJI } } });
+    const { user } = await open();
+    expect(screen.getByText('How is this read?')).toBeInTheDocument();
+    const list = within(screen.getByRole('list', { name: 'How is this read?' }));
+    expect(list.getAllByRole('button').map((b) => b.textContent!.slice(1)).sort()).toEqual(['いぬ', 'うま', 'とり', 'ねこ']);
+    await user.click(list.getAllByRole('button')[0]);
+    const asked = WORDS.find((w) => screen.getByRole('status').textContent!.includes(w.word))!;
+    expect(screen.getByRole('status')).toHaveTextContent(`${asked.word}${asked.reading}${asked.meaning}`);
+  });
+
+  it('quizzes a kanji lesson, links missed kanji and has no axe violations', async () => {
+    mockSpeech();
+    serveFixtureContent({ ...FIXTURE_CONTENT, N5: { ...FIXTURE_CONTENT.N5, kanji: { 1: KANJI } } });
+    const user = userEvent.setup();
+    const { currentPath } = renderWithRouter(<App />, { route: '/n5/kanji/1' });
+    await user.click(await screen.findByRole('link', { name: 'Quiz' }));
+    expect(currentPath()).toBe('/n5/quiz/kanji-1');
+    // These kanji have no example words, so only meanings can be asked.
+    await screen.findByText('What does this kanji mean?');
+    const kanji = KANJI.find((k) => main().queryByText(k.kanji))!;
+    const wrong = within(screen.getByRole('list', { name: 'What does this kanji mean?' }))
+      .getAllByRole('button').find((b) => !b.textContent!.includes(kanji.meaning))!;
+    await user.click(wrong);
+    expect(await axeViolations()).toEqual([]);
+    expect(screen.queryByRole('button', { name: /Play audio/ })).not.toBeInTheDocument();
+    for (let i = 1; i < 4; i++) {
+      await user.click(screen.getByRole('button', { name: 'Next' }));
+      const asked = KANJI.find((k) => main().queryByText(k.kanji))!;
+      await user.click(screen.getByRole('button', { name: asked.meaning }));
+    }
+    await user.click(screen.getByRole('button', { name: 'See result' }));
+    expect(screen.getByText('3 of 4 correct')).toBeInTheDocument();
+    await user.click(main().getByRole('link', { name: new RegExp(kanji.meaning) }));
+    expect(currentPath()).toMatch(/^\/n5\/kanji\/1/);
+  });
+
   it.each([
     ['/n5/quiz/vocab-99', '/n5/vocab/1'],
-    ['/n5/quiz/kanji-1', '/n5/kanji/1'],
+    ['/n5/quiz/kanji-99', '/n5/kanji/1'],
     ['/N5/quiz/vocab-1', QUIZ],
   ])('%s goes to %s', async (from, to) => {
     const { currentPath } = renderWithRouter(<App />, { route: from });

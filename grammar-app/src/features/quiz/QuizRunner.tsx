@@ -4,7 +4,9 @@ import { Link } from 'react-router-dom';
 import SpeakButton from '../../components/common/SpeakButton';
 import type { QuestionKind } from '../../services/quiz/question';
 import { wordSpeech } from '../../services/speech/speechText';
-import type { LevelType, VocabItem } from '../../types/japanese';
+import type { LevelType } from '../../types/japanese';
+import type { Deck } from '../../utils/decks';
+import { isKanji, StudyCard } from '../flashcards/loadDeck';
 import { FOCUS, LINK_BUTTON, PANEL, plural, PRIMARY, SECONDARY } from '../practiceStyles';
 import { itemPath } from '../search/searchUrl';
 import { useQuiz } from './useQuiz';
@@ -12,14 +14,21 @@ import { useQuiz } from './useQuiz';
 const ASK: Record<QuestionKind, string> = {
   'word-to-meaning': 'What does this mean?',
   'meaning-to-word': 'Which word means this?',
+  'kanji-to-meaning': 'What does this kanji mean?',
+  reading: 'How is this read?',
 };
+
+/** Some kanji examples are whole phrases, which need a smaller size to stay on a phone. */
+const promptClass = (text: string, japanese: boolean) =>
+  !japanese ? 'text-2xl text-slate-800' : text.length > 8 ? 'text-2xl text-emerald-950' : 'text-4xl text-emerald-950';
 
 const OPTION = `w-full min-h-12 px-4 py-2 rounded-xl border text-left font-semibold flex items-center gap-3 transition-colors ${FOCUS}`;
 
 /** Ten multiple-choice questions on one lesson, one at a time, then the result. */
-export default function QuizRunner({ level, lesson }: { level: LevelType; lesson: number }) {
-  const q = useQuiz(level, lesson);
-  const { question, word, chosen, choose } = q;
+export default function QuizRunner({ level, deck }: { level: LevelType; deck: Deck }) {
+  const q = useQuiz(level, deck);
+  const { question, chosen, choose } = q;
+  const { section, lesson } = deck;
   const answered = chosen !== null;
   const right = answered && chosen === question?.correct;
   const panelRef = useRef<HTMLDivElement>(null);
@@ -52,12 +61,13 @@ export default function QuizRunner({ level, lesson }: { level: LevelType; lesson
     action();
   };
 
-  const wordFirst = question?.kind === 'word-to-meaning';
-  const back = { to: `/${level.toLowerCase()}/vocab/${lesson}`, label: `Lesson ${lesson}` };
+  const japanesePrompt = question?.kind !== 'meaning-to-word';
+  const japaneseOptions = question?.kind === 'meaning-to-word' || question?.kind === 'reading';
+  const back = { to: `/${level.toLowerCase()}/${section}/${lesson}`, label: `Lesson ${lesson}` };
 
   return (
     <main className="max-w-xl mx-auto w-full p-4 md:py-8 flex flex-col gap-4 max-md:min-h-dvh">
-      <h2 className="sr-only">{`Quiz: ${level} vocabulary, Lesson ${lesson}`}</h2>
+      <h2 className="sr-only">{`Quiz: ${level} ${section === 'kanji' ? 'kanji' : 'vocabulary'}, Lesson ${lesson}`}</h2>
       <div className="flex items-center justify-between min-h-11">
         <Link
           to={back.to}
@@ -85,7 +95,7 @@ export default function QuizRunner({ level, lesson }: { level: LevelType; lesson
         </div>
       )}
 
-      {question && word && (
+      {question && (
         <>
           <div
             ref={panelRef}
@@ -94,8 +104,8 @@ export default function QuizRunner({ level, lesson }: { level: LevelType; lesson
           >
             <p id="quiz-ask" className="text-sm text-slate-600">{ASK[question.kind]}</p>
             <p
-              lang={wordFirst ? 'ja' : undefined}
-              className={`mt-3 font-bold break-words max-w-full ${wordFirst ? 'text-4xl text-emerald-950' : 'text-2xl text-slate-800'}`}
+              lang={japanesePrompt ? 'ja' : undefined}
+              className={`mt-3 font-bold break-words max-w-full ${promptClass(question.prompt, japanesePrompt)}`}
             >
               {question.prompt}
             </p>
@@ -106,7 +116,7 @@ export default function QuizRunner({ level, lesson }: { level: LevelType; lesson
               <li key={option}>
                 <Option
                   number={i + 1}
-                  lang={wordFirst ? undefined : 'ja'}
+                  lang={japaneseOptions ? 'ja' : undefined}
                   state={!answered ? 'open' : i === question.correct ? 'right' : i === chosen ? 'wrong' : 'other'}
                   onClick={() => choose(i)}
                 >
@@ -125,11 +135,17 @@ export default function QuizRunner({ level, lesson }: { level: LevelType; lesson
                       {right ? <Check size={18} aria-hidden="true" /> : <X size={18} aria-hidden="true" />}
                       {right ? 'Correct' : 'Not quite'}
                     </p>
-                    <WordLine word={word} />
+                    <WordLine {...question.about} />
+                    {question.kind === 'reading' && (
+                      <p className="text-sm text-slate-600">{question.about.meaning}</p>
+                    )}
                   </>
                 )}
               </div>
-              {answered && <SpeakButton text={wordSpeech(word.word, word.reading)} label={word.word} />}
+              {/* A kanji on its own has several readings, so there is no one sound to play. */}
+              {answered && question.kind !== 'kanji-to-meaning' && (
+                <SpeakButton text={wordSpeech(question.about.word, question.about.reading)} label={question.about.word} />
+              )}
             </div>
             {answered ? (
               <button ref={nextRef} type="button" onClick={() => go(q.next)} className={`mt-3 w-full ${PRIMARY}`}>
@@ -146,7 +162,7 @@ export default function QuizRunner({ level, lesson }: { level: LevelType; lesson
         <>
           <div ref={panelRef} tabIndex={-1} className={PANEL}>
             {q.total === 0 ? (
-              <p className="text-lg font-bold text-slate-800">This lesson has too few words for a quiz</p>
+              <p className="text-lg font-bold text-slate-800">This lesson has too few {section === 'kanji' ? 'kanji' : 'words'} for a quiz</p>
             ) : (
               <Result total={q.total} missed={q.missed} toReview={q.toReview} />
             )}
@@ -167,11 +183,11 @@ export default function QuizRunner({ level, lesson }: { level: LevelType; lesson
   );
 }
 
-function WordLine({ word }: { word: VocabItem }) {
+function WordLine({ word, reading }: { word: string; reading: string }) {
   return (
     <p lang="ja" className="text-slate-800 break-words">
-      <span className="font-bold">{word.word}</span>
-      {word.reading !== word.word && <span className="ml-2 text-sm text-slate-600">{word.reading}</span>}
+      <span className="font-bold">{word}</span>
+      {reading && reading !== word && <span className="ml-2 text-sm text-slate-600">{reading}</span>}
     </p>
   );
 }
@@ -205,7 +221,7 @@ function Option({ number, lang, state, onClick, children }: OptionProps) {
   );
 }
 
-function Result({ total, missed, toReview }: { total: number; missed: VocabItem[]; toReview: number }) {
+function Result({ total, missed, toReview }: { total: number; missed: StudyCard[]; toReview: number }) {
   return (
     <>
       <p className="text-2xl font-extrabold text-slate-800">
@@ -215,14 +231,18 @@ function Result({ total, missed, toReview }: { total: number; missed: VocabItem[
         <>
           <h3 className="mt-5 self-start font-bold text-slate-800">To look at again</h3>
           <ul className="mt-2 w-full text-left divide-y divide-slate-200 border-y border-slate-200">
-            {missed.map((w) => (
-              <li key={w.uid}>
+            {missed.map((card) => (
+              <li key={card.uid}>
                 <Link
-                  to={itemPath({ type: 'vocab', level: w.level, lesson: w.lesson, uid: w.uid })}
+                  to={itemPath({ type: isKanji(card) ? 'kanji' : 'vocab', level: card.level, lesson: card.lesson, uid: card.uid })}
                   className={`block py-2.5 px-1 rounded-lg hover:bg-slate-50 ${FOCUS}`}
                 >
-                  <WordLine word={w} />
-                  <span className="block text-sm text-slate-600">{w.meaning}</span>
+                  {isKanji(card) ? (
+                    <WordLine word={card.kanji} reading={[...(card.onyomi ?? []), ...(card.kunyomi ?? [])].join('、')} />
+                  ) : (
+                    <WordLine word={card.word} reading={card.reading} />
+                  )}
+                  <span className="block text-sm text-slate-600">{card.meaning}</span>
                 </Link>
               </li>
             ))}
@@ -230,7 +250,7 @@ function Result({ total, missed, toReview }: { total: number; missed: VocabItem[
         </>
       )}
       {toReview > 0 && (
-        <p className="mt-4 text-sm text-slate-700">{plural(toReview, 'missed word')} added to today's Review.</p>
+        <p className="mt-4 text-sm text-slate-700">{plural(toReview, 'missed card')} added to today's Review.</p>
       )}
     </>
   );

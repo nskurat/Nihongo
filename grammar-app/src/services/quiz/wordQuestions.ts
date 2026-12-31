@@ -1,89 +1,76 @@
 import type { VocabItem } from '../../types/japanese';
-import { MeaningKeys, meaningKeys, overlaps, quizMeaning } from './meaning';
-import { OPTIONS, Question, QUESTIONS_PER_QUIZ, QuestionKind, Random, shuffle } from './question';
+import { meaningKeys, quizMeaning } from './meaning';
+import { Candidate, pickWrong } from './meaningOptions';
+import { pickOne, Question, QUESTIONS_PER_QUIZ, QuestionKind, Random, shuffle } from './question';
+import { KanjiReadings, readingOptions, takeApart } from './readings';
 
-/** Questions on what a word means, in both directions. Pure. */
+/** The quiz on a vocabulary lesson: what a word means, which word means this, and how it is read. Pure. */
 
-interface Candidate extends MeaningKeys {
-  item: VocabItem;
-  meaning: string;
-  wordClass: string;
-  /** How the word is written: a lone ます form, 〜 or loanword among the options would give the answer away. */
-  shape: string;
-}
+const SHAPES = [/[〜～]/, /[／/]/, /ます$/, /する$/, /^[ァ-ヶー・]+$/];
+/** Asked for their meaning only: they are not read on their own. */
+const NO_READING = /^(particle|prefix|suffix|expression|pattern)$/;
 
 function toCandidate(item: VocabItem): Candidate {
   const pos = item.pos ?? '';
   return {
-    item,
+    uid: item.uid,
+    text: item.word,
+    reading: item.reading,
     meaning: quizMeaning(item.meaning),
-    wordClass: /^verb-[a-z]+( \/ verb-[a-z]+)*$/.test(pos) ? 'verb' : pos,
-    shape: [/[〜～]/, /[／/]/, /ます$/, /する$/, /^[ァ-ヶー・]+$/].map((re) => (re.test(item.word) ? '1' : '0')).join(''),
+    gloss: item.meaning,
+    group: /^verb-[a-z]+( \/ verb-[a-z]+)*$/.test(pos) ? 'verb' : pos,
+    shape: SHAPES.map((re) => (re.test(item.word) ? '1' : '0')).join(''),
     ...meaningKeys(item.meaning),
   };
 }
 
-/** "same as 質問する" in a gloss names a synonym that the English alone would not show. */
-const mentions = (a: VocabItem, b: VocabItem): boolean => b.word.length > 1 && a.meaning.includes(b.word);
-
-const sameWord = (a: VocabItem, b: VocabItem): boolean => a.word === b.word || a.reading === b.reading;
-
-/** Three wrong options that cannot also be right; null when the level has too few. */
-function pickWrong(answer: Candidate, level: Candidate[], random: Random): Candidate[] | null {
-  // Words that share a sense with the answer lend it their other senses: with "refuse, decline"
-  // in the level, "decline" is not a fair wrong option for "refuse".
-  const stems = new Set(answer.stems);
-  for (const c of level) {
-    if (sameWord(c.item, answer.item) || overlaps(c.senses, answer.senses)) c.stems.forEach((s) => stems.add(s));
-  }
-  const pool = level.filter(
-    (c) =>
-      c.wordClass === answer.wordClass &&
-      !sameWord(c.item, answer.item) &&
-      !overlaps(c.senses, answer.senses) &&
-      !overlaps(c.stems, stems) &&
-      !mentions(c.item, answer.item) &&
-      !mentions(answer.item, c.item)
-  );
-  const mixed = shuffle(pool, random);
-  const wrong: Candidate[] = [];
-  for (const c of [...mixed.filter((m) => m.shape === answer.shape), ...mixed.filter((m) => m.shape !== answer.shape)]) {
-    // Two wrong options that mean the same would rule each other out.
-    if (wrong.some((w) => sameWord(w.item, c.item) || overlaps(w.senses, c.senses) || overlaps(w.stems, c.stems))) continue;
-    wrong.push(c);
-    if (wrong.length === OPTIONS - 1) return wrong;
-  }
-  return null;
-}
-
 /**
- * Up to ten questions on random words of the lesson, about half in each direction. A word that
- * can't get three safe wrong options from its level and word class is left out.
+ * Up to ten questions on random words of the lesson, of mixed kinds. A word that can't get three
+ * safe wrong options of any kind is left out.
  */
 export function wordQuestions(
   lesson: VocabItem[],
   level: VocabItem[],
+  readings: KanjiReadings,
   random: Random,
   count = QUESTIONS_PER_QUIZ
 ): Question[] {
   const candidates = level.map(toCandidate).filter((c) => c.meaning);
-  const byUid = new Map(candidates.map((c) => [c.item.uid, c]));
+  const byUid = new Map(candidates.map((c) => [c.uid, c]));
+  const readable = level
+    .filter((w) => !NO_READING.test(w.pos ?? ''))
+    .map((w) => takeApart(w.word, w.reading))
+    .filter((w) => w !== null);
+
+  const ask = (item: VocabItem, kind: QuestionKind): Question | null => {
+    const about = { word: item.word, reading: item.reading, meaning: quizMeaning(item.meaning) };
+    if (kind === 'reading') {
+      const word = readable.find((w) => w.word === item.word && w.reading === item.reading);
+      const options = word && readingOptions(word, readable, readings, random);
+      return options ? { uid: item.uid, kind, prompt: item.word, ...options, about } : null;
+    }
+    const answer = byUid.get(item.uid);
+    const wrong = answer && pickWrong(answer, candidates, random);
+    if (!answer || !wrong) return null;
+    const toMeaning = kind === 'word-to-meaning';
+    const options = shuffle([answer, ...wrong], random);
+    return {
+      uid: item.uid,
+      kind,
+      prompt: toMeaning ? item.word : answer.meaning,
+      options: options.map((c) => (toMeaning ? c.meaning : c.text)),
+      correct: options.indexOf(answer),
+      about,
+    };
+  };
+
   const questions: Question[] = [];
   for (const item of shuffle(lesson, random)) {
     if (questions.length === count) break;
-    const answer = byUid.get(item.uid);
-    const wrong = answer && pickWrong(answer, candidates, random);
-    if (!answer || !wrong) continue;
-    const kind: QuestionKind = random() < 0.5 ? 'word-to-meaning' : 'meaning-to-word';
-    const text = (c: Candidate) => (kind === 'word-to-meaning' ? c.meaning : c.item.word);
-    const options = shuffle([answer, ...wrong], random);
-    questions.push({
-      uid: item.uid,
-      kind,
-      prompt: kind === 'word-to-meaning' ? answer.item.word : answer.meaning,
-      options: options.map(text),
-      correct: options.indexOf(answer),
-    });
+    const meaningKind = pickOne<QuestionKind>(['word-to-meaning', 'meaning-to-word'], random);
+    const kinds: QuestionKind[] = random() < 1 / 3 ? ['reading', meaningKind] : [meaningKind, 'reading'];
+    const question = ask(item, kinds[0]) ?? ask(item, kinds[1]);
+    if (question) questions.push(question);
   }
   return questions;
 }
