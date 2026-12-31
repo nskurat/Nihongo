@@ -20,6 +20,7 @@ describe('posShortLabel', () => {
     expect(posShortLabel('verb-ichidan / verb-godan')).toBe('Verb · Group II / Group I');
     expect(posShortLabel('na-adjective / i-adjective')).toBe('な-adjective / い-adjective');
     expect(posShortLabel('noun', true)).toBe('Noun · する verb');
+    expect(posShortLabel('na-adjective', true)).toBe('な-adjective · する verb');
     expect(posShortLabel('noun')).toBe('Noun');
   });
 });

@@ -35,8 +35,8 @@ Data in `src/data/*.json` is generated: fix through `scripts/`, never by hand.
   mountain]", "[exports] increase"; N4 core rows capitalised). Rephrase by script, no uid changes.
 - **`pos` gaps**: 127 rows blank on purpose (`scripts/fill-vocab-pos.ts` lists them); 無事 is
   `noun` (な-adjective would teach 無事に better).
-- **する words that aren't nouns**: `suru` marks nouns only (`scripts/mark-suru-nouns.ts`);
-  な-adjectives (心配, 安心, 失礼) and adverbs (びっくり, ゆっくり) that take する are unmarked.
+- **`suru` marks** (`scripts/mark-suru-words.ts`): the exceptions in `scripts/lib/suruWords.ts`
+  need a native speaker's check.
 - **Owner's local runs** (downloads the sandbox can't reach; run all checks before and after):
   - JMdict refresh: add `--simplified` to `fetch-jmdict-pos.ts` (jmdict-simplified release),
     then `fill-vocab-pos.ts --relabel`, which must never touch the 571 hand-labelled N5/N4 rows

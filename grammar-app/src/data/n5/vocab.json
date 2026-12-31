@@ -5994,7 +5994,8 @@
       "pos": "adverb",
       "meaning": "slowly, leisurely",
       "exampleJp": "もう少しゆっくり話してください。",
-      "exampleEn": "Please speak a little more slowly."
+      "exampleEn": "Please speak a little more slowly.",
+      "suru": true
     },
     {
       "uid": "n5-vocab-14-10",
