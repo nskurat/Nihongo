@@ -94,6 +94,18 @@ describe('axe: pages', () => {
     expect(await axeViolations()).toEqual([]);
   });
 
+  it('review, with nothing studied and with a due card, has no violations', async () => {
+    const { unmount } = renderWithRouter(<App />, { route: '/review' });
+    await screen.findByText('Nothing to review yet');
+    expect(await axeViolations()).toEqual([]);
+    unmount();
+    await progressRepository.recordReview('n5-vocab-1-1', 'good', dayNumber(new Date()) - 2);
+    renderWithRouter(<App />, { route: '/review' });
+    await screen.findByRole('button', { name: 'Show answer' });
+    await screen.findByRole('link', { name: 'Review 1 due' });
+    expect(await axeViolations()).toEqual([]);
+  });
+
   it('search results have no violations', async () => {
     renderWithRouter(<App />, { route: '/search?q=より' });
     await waitFor(() => expect(screen.getAllByRole('option').length).toBeGreaterThan(0));
