@@ -291,7 +291,7 @@ export function matchRow(
 const isSuruOnly = (tags: readonly string[]) => tags.includes('vs') && tags.every((t) => t === 'vs' || t === 'vi' || t === 'vt');
 
 /**
- * True when a noun row also makes a verb with する (勉強 → 勉強する): JMdict tags the sense the
+ * True when a row's word also makes a verb with する (勉強 → 勉強する): JMdict tags the sense the
  * row teaches `vs`, or has a separate する sense, in every entry the row can be and for every part of a ／ pair.
  */
 export function takesSuru(

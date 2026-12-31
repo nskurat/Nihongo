@@ -386,7 +386,8 @@
       "word": "凸凹",
       "reading": "でこぼこ",
       "meaning": "unevenness, roughness, ruggedness",
-      "pos": "na-adjective"
+      "pos": "na-adjective",
+      "suru": true
     },
     {
       "uid": "n2-vocab-1-39",
@@ -2305,7 +2306,8 @@
       "word": "はきはき",
       "reading": "はきはき",
       "meaning": "clearly",
-      "pos": "adverb"
+      "pos": "adverb",
+      "suru": true
     },
     {
       "uid": "n2-vocab-4-44",
@@ -3576,7 +3578,8 @@
       "word": "広々",
       "reading": "ひろびろ",
       "meaning": "extensive, spacious",
-      "pos": "na-adjective"
+      "pos": "na-adjective",
+      "suru": true
     },
     {
       "uid": "n2-vocab-6-47",
@@ -4511,7 +4514,8 @@
       "word": "謙遜",
       "reading": "けんそん",
       "meaning": "humble, humility, modesty",
-      "pos": "na-adjective"
+      "pos": "na-adjective",
+      "suru": true
     },
     {
       "uid": "n2-vocab-8-17",
@@ -5127,7 +5131,8 @@
       "word": "孝行",
       "reading": "こうこう",
       "meaning": "filial piety",
-      "pos": "na-adjective"
+      "pos": "na-adjective",
+      "suru": true
     },
     {
       "uid": "n2-vocab-9-17",
@@ -5431,7 +5436,8 @@
       "word": "ふわふわ",
       "reading": "ふわふわ",
       "meaning": "light, soft",
-      "pos": "na-adjective"
+      "pos": "na-adjective",
+      "suru": true
     },
     {
       "uid": "n2-vocab-9-47",
@@ -6964,7 +6970,8 @@
       "word": "恐縮",
       "reading": "きょうしゅく",
       "meaning": "sorry to trouble",
-      "pos": "na-adjective"
+      "pos": "na-adjective",
+      "suru": true
     },
     {
       "uid": "n2-vocab-12-15",
@@ -7322,7 +7329,8 @@
       "word": "まごまご",
       "reading": "まごまご",
       "meaning": "confused, be at a loss",
-      "pos": "adverb"
+      "pos": "adverb",
+      "suru": true
     },
     {
       "uid": "n2-vocab-12-50",
@@ -9364,7 +9372,8 @@
       "word": "一定",
       "reading": "いってい",
       "meaning": "fixed, settled, regular",
-      "pos": "na-adjective"
+      "pos": "na-adjective",
+      "suru": true
     },
     {
       "uid": "n2-vocab-16-7",
@@ -11232,7 +11241,8 @@
       "word": "生き生き",
       "reading": "いきいき",
       "meaning": "vividly, lively",
-      "pos": "adverb"
+      "pos": "adverb",
+      "suru": true
     },
     {
       "uid": "n2-vocab-19-8",
@@ -11834,7 +11844,8 @@
       "word": "うろうろ",
       "reading": "うろうろ",
       "meaning": "loitering, aimless wandering",
-      "pos": "adverb"
+      "pos": "adverb",
+      "suru": true
     },
     {
       "uid": "n2-vocab-20-8",
@@ -13186,7 +13197,8 @@
       "word": "合同",
       "reading": "ごうどう",
       "meaning": "combination, incorporation",
-      "pos": "na-adjective"
+      "pos": "na-adjective",
+      "suru": true
     },
     {
       "uid": "n2-vocab-22-19",
@@ -13206,7 +13218,8 @@
       "word": "しいん",
       "reading": "しいん",
       "meaning": "silent (as the grave), (deathly) quiet",
-      "pos": "adverb"
+      "pos": "adverb",
+      "suru": true
     },
     {
       "uid": "n2-vocab-22-21",
@@ -13448,7 +13461,8 @@
       "word": "のろのろ",
       "reading": "のろのろ",
       "meaning": "slowly, sluggishly",
-      "pos": "adverb"
+      "pos": "adverb",
+      "suru": true
     },
     {
       "uid": "n2-vocab-22-45",
@@ -13947,7 +13961,8 @@
       "word": "すっきり",
       "reading": "すっきり",
       "meaning": "shapely, clear, neat",
-      "pos": "adverb"
+      "pos": "adverb",
+      "suru": true
     },
     {
       "uid": "n2-vocab-23-33",
@@ -14868,7 +14883,8 @@
       "word": "意地悪",
       "reading": "いじわる",
       "meaning": "malicious, ill-tempered, unkind",
-      "pos": "na-adjective"
+      "pos": "na-adjective",
+      "suru": true
     },
     {
       "uid": "n2-vocab-25-2",

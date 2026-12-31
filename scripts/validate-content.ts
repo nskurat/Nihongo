@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { z } from 'zod';
-import { isPosValue } from './lib/vocabPos';
+import { isPosValue, takesSuruMark } from './lib/vocabPos';
 
 type Level = 'N5' | 'N4' | 'N3' | 'N2' | 'N1';
 type ContentSection = 'grammar' | 'vocab' | 'kanji';
@@ -66,7 +66,7 @@ const vocabItemSchema = baseItemSchema.extend({
   meaning: z.string(),
   exampleJp: z.string().optional(),
   exampleEn: z.string().optional(),
-}).refine((v) => !v.suru || v.pos === 'noun', 'suru belongs on noun rows only (scripts/mark-suru-nouns.ts)');
+}).refine((v) => !v.suru || takesSuruMark(v.pos), 'suru belongs on noun, na-adjective and adverb rows (scripts/mark-suru-words.ts)');
 
 const kanjiItemSchema = baseItemSchema.extend({
   kanji: z.string(),

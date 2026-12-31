@@ -576,7 +576,8 @@
       "word": "相応",
       "reading": "そうおう",
       "meaning": "suitability, fitness",
-      "pos": "na-adjective"
+      "pos": "na-adjective",
+      "suru": true
     },
     {
       "uid": "n1-vocab-1-57",
@@ -4518,7 +4519,8 @@
       "word": "ほっと",
       "reading": "ほっと",
       "meaning": "feel relieved",
-      "pos": "adverb"
+      "pos": "adverb",
+      "suru": true
     },
     {
       "uid": "n1-vocab-5-69",
@@ -7953,7 +7955,8 @@
       "word": "ちやほや",
       "reading": "ちやほや",
       "meaning": "pamper, make a fuss of, spoil",
-      "pos": "adverb"
+      "pos": "adverb",
+      "suru": true
     },
     {
       "uid": "n1-vocab-9-46",
@@ -8508,7 +8511,8 @@
       "word": "がっちり",
       "reading": "がっちり",
       "meaning": "solidly built, tightly",
-      "pos": "adverb"
+      "pos": "adverb",
+      "suru": true
     },
     {
       "uid": "n1-vocab-10-11",
@@ -9515,7 +9519,8 @@
       "word": "げっそり",
       "reading": "げっそり",
       "meaning": "being disheartened, losing weight",
-      "pos": "adverb"
+      "pos": "adverb",
+      "suru": true
     },
     {
       "uid": "n1-vocab-11-20",
@@ -10041,7 +10046,8 @@
       "word": "ぶかぶか",
       "reading": "ぶかぶか",
       "meaning": "too big, baggy",
-      "pos": "na-adjective"
+      "pos": "na-adjective",
+      "suru": true
     },
     {
       "uid": "n1-vocab-11-71",
@@ -11312,7 +11318,8 @@
       "word": "くっきり",
       "reading": "くっきり",
       "meaning": "distinctly, clearly, boldly",
-      "pos": "adverb"
+      "pos": "adverb",
+      "suru": true
     },
     {
       "uid": "n1-vocab-13-17",
@@ -12510,7 +12517,8 @@
       "word": "だぶだぶ",
       "reading": "だぶだぶ",
       "meaning": "loose, baggy",
-      "pos": "na-adjective"
+      "pos": "na-adjective",
+      "suru": true
     },
     {
       "uid": "n1-vocab-14-48",
@@ -13882,7 +13890,8 @@
       "word": "おどおど",
       "reading": "おどおど",
       "meaning": "coweringly, hesitantly",
-      "pos": "adverb"
+      "pos": "adverb",
+      "suru": true
     },
     {
       "uid": "n1-vocab-16-5",
@@ -13982,7 +13991,8 @@
       "word": "きちっと",
       "reading": "きちっと",
       "meaning": "exactly, perfectly",
-      "pos": "adverb"
+      "pos": "adverb",
+      "suru": true
     },
     {
       "uid": "n1-vocab-16-15",
@@ -15667,7 +15677,8 @@
       "word": "浮気",
       "reading": "うわき",
       "meaning": "affair, to cheat",
-      "pos": "na-adjective"
+      "pos": "na-adjective",
+      "suru": true
     },
     {
       "uid": "n1-vocab-18-4",
@@ -16351,7 +16362,8 @@
       "word": "非難",
       "reading": "ひなん",
       "meaning": "blame, attack, criticism",
-      "pos": "na-adjective"
+      "pos": "na-adjective",
+      "suru": true
     },
     {
       "uid": "n1-vocab-18-71",
@@ -16727,7 +16739,8 @@
       "word": "きっちり",
       "reading": "きっちり",
       "meaning": "precisely, tightly",
-      "pos": "adverb"
+      "pos": "adverb",
+      "suru": true
     },
     {
       "uid": "n1-vocab-19-19",
@@ -17271,7 +17284,8 @@
       "word": "ぶらぶら",
       "reading": "ぶらぶら",
       "meaning": "dangle heavily, sway to and fro, stroll idly",
-      "pos": "adverb"
+      "pos": "adverb",
+      "suru": true
     },
     {
       "uid": "n1-vocab-19-72",
@@ -17677,7 +17691,8 @@
       "word": "きっぱり",
       "reading": "きっぱり",
       "meaning": "clearly, plainly, distinctly",
-      "pos": "adverb"
+      "pos": "adverb",
+      "suru": true
     },
     {
       "uid": "n1-vocab-20-23",
@@ -19345,7 +19360,8 @@
       "word": "うんざり",
       "reading": "うんざり",
       "meaning": "tedious, boring, being fed up with",
-      "pos": "adverb"
+      "pos": "adverb",
+      "suru": true
     },
     {
       "uid": "n1-vocab-22-9",
@@ -22434,7 +22450,8 @@
       "word": "しーん",
       "reading": "しーん",
       "meaning": "silent (as the grave), (deathly) quiet",
-      "pos": "adverb"
+      "pos": "adverb",
+      "suru": true
     },
     {
       "uid": "n1-vocab-25-45",
@@ -26817,7 +26834,8 @@
       "word": "倹約",
       "reading": "けんやく",
       "meaning": "thrift, economy, frugality",
-      "pos": "na-adjective"
+      "pos": "na-adjective",
+      "suru": true
     },
     {
       "uid": "n1-vocab-30-36",
@@ -28080,7 +28098,8 @@
       "word": "平行",
       "reading": "へいこう",
       "meaning": "(going) side by side, concurrent, abreast, at the same time, occurring together, parallel, parallelism",
-      "pos": "na-adjective"
+      "pos": "na-adjective",
+      "suru": true
     },
     {
       "uid": "n1-vocab-31-73",
@@ -28461,7 +28480,8 @@
       "word": "がっしり",
       "reading": "がっしり",
       "meaning": "firmly, solidly, tough",
-      "pos": "adverb"
+      "pos": "adverb",
+      "suru": true
     },
     {
       "uid": "n1-vocab-32-23",
@@ -28954,7 +28974,8 @@
       "word": "閉口",
       "reading": "へいこう",
       "meaning": "shut mouth",
-      "pos": "na-adjective"
+      "pos": "na-adjective",
+      "suru": true
     },
     {
       "uid": "n1-vocab-32-71",

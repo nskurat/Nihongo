@@ -35,6 +35,9 @@ export function isPosValue(value: string): boolean {
   return value.split(' / ').every((p) => SET.has(p));
 }
 
+/** Word types whose rows may carry `suru: true` (勉強する, 心配する, びっくりする); see scripts/mark-suru-words.ts. */
+export const takesSuruMark = (pos: string | undefined): boolean => pos === 'noun' || pos === 'na-adjective' || pos === 'adverb';
+
 /** Group of a verb from the ます→dictionary rule that produced its lemma. */
 export function verbPosForRule(rule: string): Pos {
   if (rule === 'suru' || rule === 'kuru') return 'verb-irregular';

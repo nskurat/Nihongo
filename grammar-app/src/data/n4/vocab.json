@@ -395,7 +395,8 @@
       "pos": "adverb",
       "meaning": "Clearly",
       "exampleJp": "後ろの席からは、先生の声がはっきり聞こえません。",
-      "exampleEn": "From the back seats you can't hear the teacher clearly."
+      "exampleEn": "From the back seats you can't hear the teacher clearly.",
+      "suru": true
     },
     {
       "uid": "n4-vocab-2-6",
@@ -699,7 +700,8 @@
       "pos": "adverb",
       "meaning": "Regularly, properly",
       "exampleJp": "毎日ちゃんと朝ご飯を食べていますか。",
-      "exampleEn": "Are you eating breakfast properly every day?"
+      "exampleEn": "Are you eating breakfast properly every day?",
+      "suru": true
     },
     {
       "uid": "n4-vocab-3-9",
@@ -735,7 +737,8 @@
       "word": "寝坊",
       "reading": "ねぼう",
       "meaning": "sleeping in late",
-      "pos": "na-adjective"
+      "pos": "na-adjective",
+      "suru": true
     },
     {
       "uid": "n4-vocab-3-12",
@@ -4184,7 +4187,8 @@
       "word": "無理",
       "reading": "むり",
       "meaning": "unreasonable, impossible",
-      "pos": "na-adjective"
+      "pos": "na-adjective",
+      "suru": true
     },
     {
       "uid": "n4-vocab-11-31",
@@ -4718,7 +4722,8 @@
       "meaning": "firmly, steady",
       "exampleJp": "試験の前に、しっかり復習するようにしてください。",
       "exampleEn": "Make sure you review thoroughly before the exam.",
-      "pos": "adverb"
+      "pos": "adverb",
+      "suru": true
     },
     {
       "uid": "n4-vocab-13-10",
@@ -7181,7 +7186,8 @@
       "pos": "na-adjective",
       "meaning": "Worried, anxious",
       "exampleJp": "子どもが一人で旅行に行きたがっているので、心配です。",
-      "exampleEn": "My child wants to travel alone, and I'm worried."
+      "exampleEn": "My child wants to travel alone, and I'm worried.",
+      "suru": true
     },
     {
       "uid": "n4-vocab-20-3",
@@ -7318,7 +7324,8 @@
       "word": "びっくり",
       "reading": "びっくり",
       "meaning": "to be surprised",
-      "pos": "adverb"
+      "pos": "adverb",
+      "suru": true
     },
     {
       "uid": "n4-vocab-20-13",
@@ -7328,7 +7335,8 @@
       "word": "安心",
       "reading": "あんしん",
       "meaning": "peace of mind, relief",
-      "pos": "na-adjective"
+      "pos": "na-adjective",
+      "suru": true
     },
     {
       "uid": "n4-vocab-20-14",
@@ -9165,7 +9173,8 @@
       "word": "じゃま",
       "reading": "じゃま",
       "meaning": "hindrance, intrusion",
-      "pos": "na-adjective"
+      "pos": "na-adjective",
+      "suru": true
     },
     {
       "uid": "n4-vocab-25-25",

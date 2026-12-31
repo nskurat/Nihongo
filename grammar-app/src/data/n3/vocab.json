@@ -1968,7 +1968,8 @@
       "meaning": "prank",
       "exampleJp": "子どもがいたずらをして先生に怒られた。",
       "exampleEn": "The child pulled a prank and was scolded by the teacher.",
-      "pos": "na-adjective"
+      "pos": "na-adjective",
+      "suru": true
     },
     {
       "uid": "n3-vocab-2-10",
@@ -2029,7 +2030,8 @@
       "meaning": "impoliteness",
       "exampleJp": "目上の人に失礼なことを言ってはいけない。",
       "exampleEn": "You must not say impolite things to superiors.",
-      "pos": "na-adjective"
+      "pos": "na-adjective",
+      "suru": true
     },
     {
       "uid": "n3-vocab-2-15",
@@ -2173,7 +2175,8 @@
       "meaning": "careless",
       "exampleJp": "うっかりして、傘を電車に忘れた。",
       "exampleEn": "I was careless and forgot my umbrella on the train.",
-      "pos": "adverb"
+      "pos": "adverb",
+      "suru": true
     },
     {
       "uid": "n3-vocab-2-27",
@@ -2486,7 +2489,8 @@
       "meaning": "sensible",
       "exampleJp": "彼女は若いけれど、とてもしっかりした考えを持っている。",
       "exampleEn": "Even though she is young, she has very sensible thoughts.",
-      "pos": "adverb"
+      "pos": "adverb",
+      "suru": true
     },
     {
       "uid": "n3-vocab-2-53",
@@ -2510,7 +2514,8 @@
       "meaning": "stylish",
       "exampleJp": "彼女はいつもおしゃれな服を着ている。",
       "exampleEn": "She always wears stylish clothes.",
-      "pos": "na-adjective"
+      "pos": "na-adjective",
+      "suru": true
     },
     {
       "uid": "n3-vocab-2-55",
@@ -2930,7 +2935,8 @@
       "word": "のんびり",
       "reading": "のんびり",
       "meaning": "carefree, at leisure",
-      "pos": "adverb"
+      "pos": "adverb",
+      "suru": true
     },
     {
       "uid": "n3-vocab-2-92",
@@ -7178,7 +7184,8 @@
       "word": "損",
       "reading": "そん",
       "meaning": "loss, disadvantage",
-      "pos": "na-adjective"
+      "pos": "na-adjective",
+      "suru": true
     },
     {
       "uid": "n3-vocab-6-81",
@@ -7312,7 +7319,8 @@
       "word": "贅沢",
       "reading": "ぜいたく",
       "meaning": "luxury, extravagance",
-      "pos": "na-adjective"
+      "pos": "na-adjective",
+      "suru": true
     },
     {
       "uid": "n3-vocab-6-94",
@@ -24789,7 +24797,8 @@
       "meaning": "somehow or other",
       "exampleJp": "試験にどうにか合格できた。",
       "exampleEn": "I somehow managed to pass the exam.",
-      "pos": "adverb"
+      "pos": "adverb",
+      "suru": true
     },
     {
       "uid": "n3-vocab-18-37",
@@ -25173,7 +25182,8 @@
       "meaning": "easily",
       "exampleJp": "彼はあっさりと間違いを認めた。",
       "exampleEn": "He admitted his mistake easily.",
-      "pos": "adverb"
+      "pos": "adverb",
+      "suru": true
     },
     {
       "uid": "n3-vocab-18-69",
@@ -25197,7 +25207,8 @@
       "meaning": "easily",
       "exampleJp": "会議の提案がすんなりと通った。",
       "exampleEn": "The proposal in the meeting passed easily.",
-      "pos": "adverb"
+      "pos": "adverb",
+      "suru": true
     },
     {
       "uid": "n3-vocab-18-71",
@@ -25761,7 +25772,8 @@
       "word": "何とか",
       "reading": "なんとか",
       "meaning": "somehow, anyhow, one way or another",
-      "pos": "adverb"
+      "pos": "adverb",
+      "suru": true
     },
     {
       "uid": "n3-vocab-18-123",
@@ -26015,7 +26027,8 @@
       "word": "きちんと",
       "reading": "きちんと",
       "meaning": "precisely, accurately",
-      "pos": "adverb"
+      "pos": "adverb",
+      "suru": true
     },
     {
       "uid": "n3-vocab-18-148",
@@ -26811,7 +26824,8 @@
       "meaning": "be proficient at, enjoy to the full",
       "exampleJp": "美味しいフランス料理を堪能した。",
       "exampleEn": "I enjoyed delicious French food to the full.",
-      "pos": "na-adjective"
+      "pos": "na-adjective",
+      "suru": true
     },
     {
       "uid": "n3-vocab-19-39",
@@ -26847,7 +26861,8 @@
       "meaning": "smile",
       "exampleJp": "子供がにこにこしながら走ってきた。",
       "exampleEn": "The child came running while smiling.",
-      "pos": "adverb"
+      "pos": "adverb",
+      "suru": true
     },
     {
       "uid": "n3-vocab-19-42",
@@ -26928,7 +26943,8 @@
       "word": "さっぱり",
       "reading": "さっぱり",
       "meaning": "feeling refreshed, neat",
-      "pos": "adverb"
+      "pos": "adverb",
+      "suru": true
     },
     {
       "uid": "n3-vocab-19-49",
@@ -27136,7 +27152,8 @@
       "word": "がっかり",
       "reading": "がっかり",
       "meaning": "feel disappointed, be dejected, lose heart",
-      "pos": "adverb"
+      "pos": "adverb",
+      "suru": true
     },
     {
       "uid": "n3-vocab-19-69",
@@ -27196,7 +27213,8 @@
       "word": "満足",
       "reading": "まんぞく",
       "meaning": "satisfaction",
-      "pos": "na-adjective"
+      "pos": "na-adjective",
+      "suru": true
     },
     {
       "uid": "n3-vocab-19-75",
@@ -27206,7 +27224,8 @@
       "word": "にっこり",
       "reading": "にっこり",
       "meaning": "smile sweetly, smile, grin",
-      "pos": "adverb"
+      "pos": "adverb",
+      "suru": true
     },
     {
       "uid": "n3-vocab-19-76",
@@ -28919,7 +28938,8 @@
       "word": "退屈",
       "reading": "たいくつ",
       "meaning": "tedium, boring",
-      "pos": "na-adjective"
+      "pos": "na-adjective",
+      "suru": true
     },
     {
       "uid": "n3-vocab-20-138",
@@ -30066,7 +30086,8 @@
       "meaning": "glancingly",
       "exampleJp": "授業中、時計をちらちら見る。",
       "exampleEn": "Glancingly look at the clock during class.",
-      "pos": "adverb"
+      "pos": "adverb",
+      "suru": true
     },
     {
       "uid": "n3-vocab-21-66",
@@ -30748,7 +30769,8 @@
       "word": "じっと",
       "reading": "じっと",
       "meaning": "patiently, quietly",
-      "pos": "adverb"
+      "pos": "adverb",
+      "suru": true
     },
     {
       "uid": "n3-vocab-21-128",
@@ -31391,7 +31413,8 @@
       "meaning": "nuisance, trouble",
       "exampleJp": "人に迷惑をかけてはいけません。",
       "exampleEn": "You must not cause trouble for people.",
-      "pos": "na-adjective"
+      "pos": "na-adjective",
+      "suru": true
     },
     {
       "uid": "n3-vocab-22-18",
@@ -32028,7 +32051,8 @@
       "word": "邪魔",
       "reading": "じゃま",
       "meaning": "hindrance, intrusion",
-      "pos": "na-adjective"
+      "pos": "na-adjective",
+      "suru": true
     },
     {
       "uid": "n3-vocab-22-75",
@@ -32933,7 +32957,8 @@
       "meaning": "be common to",
       "exampleJp": "二人には音楽という共通する趣味がある。",
       "exampleEn": "The two have a hobby common to them called music.",
-      "pos": "na-adjective"
+      "pos": "na-adjective",
+      "suru": true
     },
     {
       "uid": "n3-vocab-23-60",
@@ -33017,7 +33042,8 @@
       "meaning": "unfree",
       "exampleJp": "言葉が通じない国での生活は不自由だ。",
       "exampleEn": "Life in a country where the language isn't understood is unfree/inconvenient.",
-      "pos": "na-adjective"
+      "pos": "na-adjective",
+      "suru": true
     },
     {
       "uid": "n3-vocab-23-67",
@@ -33357,7 +33383,8 @@
       "word": "不足",
       "reading": "ふそく",
       "meaning": "insufficiency, shortage",
-      "pos": "na-adjective"
+      "pos": "na-adjective",
+      "suru": true
     },
     {
       "uid": "n3-vocab-23-101",
@@ -33597,7 +33624,8 @@
       "word": "安定",
       "reading": "あんてい",
       "meaning": "stability, equilibrium",
-      "pos": "na-adjective"
+      "pos": "na-adjective",
+      "suru": true
     },
     {
       "uid": "n3-vocab-23-125",
@@ -33997,7 +34025,8 @@
       "meaning": "just right",
       "exampleJp": "この靴は私の足にぴったりだ。",
       "exampleEn": "These shoes are just right for my feet.",
-      "pos": "adverb"
+      "pos": "adverb",
+      "suru": true
     },
     {
       "uid": "n3-vocab-24-32",
@@ -35364,7 +35393,8 @@
       "word": "ぼんやり",
       "reading": "ぼんやり",
       "meaning": "dim, faint, vague",
-      "pos": "adverb"
+      "pos": "adverb",
+      "suru": true
     },
     {
       "uid": "n3-vocab-24-153",
