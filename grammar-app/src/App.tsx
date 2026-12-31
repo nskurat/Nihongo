@@ -5,8 +5,6 @@ import ErrorBoundary from './components/common/ErrorBoundary';
 import GrammarSection from './features/grammar/GrammarSection';
 import VocabSection from './features/vocab/VocabSection';
 import KanjiSection from './features/kanji/KanjiSection';
-import ReadingSection from './features/reading/ReadingSection';
-import AiSettingsModal from './components/common/AiSettingsModal';
 
 import { useAiUiStore } from './store/useAiStore';
 import { SectionType } from './types/japanese';
@@ -16,11 +14,12 @@ import { FLASHCARDS, REVIEW_PATH } from './utils/decks';
 
 const DEFAULT_ROUTE = '/n3/grammar/1';
 
-// The results page is its own chunk: lesson pages pay nothing for it.
+// Pages and dialogs that most visits never open are their own chunks: lesson pages pay nothing for them.
 const SearchPage = lazy(() => import('./features/search/SearchPage'));
+const ReadingSection = lazy(() => import('./features/reading/ReadingSection'));
+const AiSettingsModal = lazy(() => import('./components/common/AiSettingsModal'));
 const FlashcardsPage = lazy(() => import('./features/flashcards/FlashcardsPage'));
 const ReviewPage = lazy(() => import('./features/flashcards/ReviewPage'));
-// Opened from the footer only: loaded on first open, not on every page load.
 const SourcesModal = lazy(() => import('./components/common/SourcesModal'));
 
 // Wrap the route contents to extract URL params and sync with UI
@@ -54,7 +53,11 @@ function ContentWrapper() {
       {parsedSection === 'kanji' && (
         <KanjiSection activeLevel={parsedLevel} activeLesson={parsedLesson} />
       )}
-      {parsedSection === 'reading' && <ReadingSection activeLevel={parsedLevel} />}
+      {parsedSection === 'reading' && (
+        <Suspense fallback={<div className="max-w-6xl mx-auto p-6" aria-busy="true" />}>
+          <ReadingSection activeLevel={parsedLevel} />
+        </Suspense>
+      )}
     </>
   );
 }
@@ -139,17 +142,15 @@ export default function App() {
         </div>
       </footer>
 
-      {showSources && (
+      {/* Outside the page's boundary: a dialog that fails to load must not take the app down. */}
+      <ErrorBoundary resetKey={`${pathname} ${showKeyModal} ${showSources}`}>
         <Suspense fallback={null}>
-          <SourcesModal isOpen onClose={() => setShowSources(false)} />
+          {showSources && <SourcesModal isOpen onClose={() => setShowSources(false)} />}
+          {showKeyModal && (
+            <AiSettingsModal isOpen onClose={() => setShowKeyModal(false)} initialError={apiError} />
+          )}
         </Suspense>
-      )}
-
-      <AiSettingsModal
-        isOpen={showKeyModal}
-        onClose={() => setShowKeyModal(false)}
-        initialError={apiError}
-      />
+      </ErrorBoundary>
     </div>
   );
 }

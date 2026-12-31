@@ -80,8 +80,8 @@ per-level furigana/English toggles; filter the library by in-progress.
 ## Dependencies
 
 Updated 2026-12-12 (vitest 5, jsdom 31, jest-dom 8, TypeScript 6.0; 0 audit findings). Held back:
-- React 19.3 adds ~8.5 KB gzipped and pushes the initial load past the 200 KB budget; stays on
-  `~19.2`. Update with a budget review or by lazy-loading `marked`/`dompurify` (MarkdownViewer).
+- React 19.3 adds ~8.5 KB gzipped; stays on `~19.2`. It fits the 200 KB budget again since Reading
+  Practice and AI settings load on demand (185 KB), but the quizzes need part of that room first.
 - TypeScript 7: typescript-eslint supports TypeScript below 6.1 only; update when it does.
 - `@types/node` stays on 22 to match the Node 22 runtime (CI and `engines`).
 - npm 10 (Node 22) fails on a fresh resolve (`edgesOut` error in vitest's peer set); `npm ci`

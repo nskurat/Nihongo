@@ -125,7 +125,7 @@ describe('axe: dialogs', () => {
     renderWithRouter(<App />, { route: '/n5/grammar/1' });
     await lessonLoaded();
     await user.click(screen.getByRole('button', { name: /Key|Ready/ }));
-    expect(await axeViolations(screen.getByRole('dialog'))).toEqual([]);
+    expect(await axeViolations(await screen.findByRole('dialog'))).toEqual([]);
   });
 
   it('Sources & licences has no violations', async () => {
