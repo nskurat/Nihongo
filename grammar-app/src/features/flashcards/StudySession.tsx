@@ -64,8 +64,9 @@ export default function StudySession({ load, title, back, showSource = false, em
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (!item || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
-      // Any control with focus keeps its own keys; so does an open dialog.
-      if ((e.target as Element).closest?.('a, button, input, select, textarea, dialog')) return;
+      // Any control with focus keeps its own keys, and an open dialog keeps them all.
+      if ((e.target as Element).closest?.('a, button, input, select, textarea')) return;
+      if (document.querySelector('dialog[open]')) return;
       if (!revealed && e.key === ' ') {
         e.preventDefault();
         reveal();

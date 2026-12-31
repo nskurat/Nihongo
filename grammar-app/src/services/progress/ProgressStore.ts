@@ -22,6 +22,8 @@ export abstract class BaseProgressStore {
   abstract recordReview(uid: Uid, grade: Grade, today: number): Promise<ReviewResult>;
   /** Puts a record back as it was (null: never studied). Resolves to whether it was saved. */
   abstract restore(uid: Uid, record: CardProgress | null): Promise<boolean>;
+  /** Writes many records at once, of any level, over the ones there. Resolves to whether all were saved. */
+  abstract putRecords(records: LevelProgress): Promise<boolean>;
 }
 
 type KeyValueStorage = Pick<Storage, 'getItem' | 'setItem'>;
@@ -32,7 +34,7 @@ const FIELDS = ['due', 'last', 'stability', 'difficulty', 'reps', 'lapses'] as c
 export const progressKey = (level: string): string => `nihongo_progress_${level.toLowerCase()}`;
 const keyOfUid = (uid: Uid): string => progressKey(uid.split('-')[0]);
 
-function isCardProgress(value: unknown): value is CardProgress {
+export function isCardProgress(value: unknown): value is CardProgress {
   if (typeof value !== 'object' || value === null) return false;
   const record = value as Record<string, unknown>;
   return FIELDS.every((f) => Number.isFinite(record[f])) && (record.stability as number) > 0;
@@ -114,6 +116,17 @@ export class LocalStorageProgressStore extends BaseProgressStore {
     else delete cards[uid];
     return this.write(key, cards);
   }
+
+  async putRecords(records: LevelProgress): Promise<boolean> {
+    const byKey = new Map<string, LevelProgress>();
+    for (const [uid, record] of Object.entries(records)) {
+      const key = keyOfUid(uid);
+      if (!byKey.has(key)) byKey.set(key, {});
+      byKey.get(key)![uid] = record;
+    }
+    const saved = [...byKey].map(([key, cards]) => this.write(key, { ...this.read(key), ...cards }));
+    return saved.every(Boolean);
+  }
 }
 
 let currentStore: BaseProgressStore = new LocalStorageProgressStore();
@@ -146,6 +159,11 @@ export const progressRepository = {
   },
   async restore(uid: Uid, record: CardProgress | null): Promise<boolean> {
     const saved = await currentStore.restore(uid, record);
+    notify();
+    return saved;
+  },
+  async putRecords(records: LevelProgress): Promise<boolean> {
+    const saved = await currentStore.putRecords(records);
     notify();
     return saved;
   },
