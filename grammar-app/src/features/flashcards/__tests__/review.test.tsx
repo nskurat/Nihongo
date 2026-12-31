@@ -58,6 +58,17 @@ describe('review', () => {
     expect(screen.getByRole('link', { name: 'Back to N5 Lesson 1' })).toHaveAttribute('href', '/n5/vocab/1');
   });
 
+  it('mixes words and kanji', async () => {
+    await learnedDaysAgo('n5-kanji-1-1', 4);
+    await learnedDaysAgo('n5-vocab-1-1', 2);
+    const user = userEvent.setup();
+    renderWithRouter(<App />, { route: '/review' });
+    await user.click(await screen.findByRole('button', { name: 'Show answer' }));
+    expect(main().getByText('day, sun')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Got it' }));
+    expect(await screen.findByText('学生')).toBeInTheDocument();
+  });
+
   it('downloads only levels with something due', async () => {
     await learnedDaysAgo('n4-vocab-2-1', 3);
     await learnedDaysAgo('n5-vocab-1-1', 0);

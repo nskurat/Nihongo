@@ -1,9 +1,11 @@
 import type { LevelType } from '../types/japanese';
 import { LESSON_RANGES } from './levels';
 
-/** The `:deck` part of `/:level/flashcards/:deck`: one lesson of one section, `vocab-3`. */
+export type DeckSection = 'vocab' | 'kanji';
+
+/** The `:deck` part of `/:level/flashcards/:deck`: one lesson of one section, `vocab-3` or `kanji-3`. */
 export interface Deck {
-  section: 'vocab';
+  section: DeckSection;
   lesson: number;
 }
 
@@ -12,11 +14,11 @@ export const REVIEW_PATH = '/review';
 
 /** null for anything that is not a deck this level has. */
 export function parseDeck(level: LevelType, raw: string | undefined): Deck | null {
-  const match = /^vocab-([1-9]\d*)$/.exec(raw ?? '');
+  const match = /^(vocab|kanji)-([1-9]\d*)$/.exec(raw ?? '');
   if (!match) return null;
-  const lesson = Number(match[1]);
+  const lesson = Number(match[2]);
   const { min, max } = LESSON_RANGES[level];
-  return lesson >= min && lesson <= max ? { section: 'vocab', lesson } : null;
+  return lesson >= min && lesson <= max ? { section: match[1] as DeckSection, lesson } : null;
 }
 
 export const deckPath = (level: LevelType, { section, lesson }: Deck): string =>

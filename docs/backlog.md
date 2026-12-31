@@ -5,13 +5,12 @@ out of scope you notice as a short entry: what, where, why.
 
 ## Next: flashcards and quizzes
 
-Approved spec: `docs/flashcards-quizzes-spec.md`. Built: vocabulary flashcards for a lesson,
+Approved spec: `docs/flashcards-quizzes-spec.md`. Built: vocabulary and kanji flashcards,
 `/review` for everything due, and progress backup. Next, one PR each, in this order:
-1. Kanji flashcards.
-2. Quiz runner with word meanings.
-3. Reading questions and the kanji quiz.
-4. Grammar fill-in for N3–N1, after a teacher checks 60 generated questions.
-5. Verb and adjective forms.
+1. Quiz runner with word meanings.
+2. Reading questions and the kanji quiz.
+3. Grammar fill-in for N3–N1, after a teacher checks 60 generated questions.
+4. Verb and adjective forms.
 
 ## Later: Beyond JLPT
 

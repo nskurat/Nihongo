@@ -5,6 +5,7 @@ describe('decks', () => {
   it('round-trips a lesson deck', () => {
     expect(deckPath('N5', { section: 'vocab', lesson: 3 })).toBe('/n5/flashcards/vocab-3');
     expect(parseDeck('N5', 'vocab-3')).toEqual({ section: 'vocab', lesson: 3 });
+    expect(parseDeck('N5', 'kanji-25')).toEqual({ section: 'kanji', lesson: 25 });
   });
 
   it("knows each level's last lesson", () => {
