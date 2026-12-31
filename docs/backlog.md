@@ -35,12 +35,18 @@ opens from any level. Write the spec first. In order:
 ## Accessibility
 
 - Contrast: `text-slate-400` helper text on white (≈2.6:1) in `GeneratorPanel.tsx` and the
-  `SectionLayout.tsx` subtitle; `text-indigo-200` on `bg-indigo-600` (4.32:1). A palette call.
+  `SectionLayout.tsx` subtitle; `text-indigo-200` on `bg-indigo-600` (4.32:1); idle lesson counts
+  (4.34:1); white on `bg-emerald-600` for the active vocab lesson (3.65:1); grammar's
+  `bg-slate-200/60` labels (4.12:1). A palette call. When a page passes, remove its
+  `skip: 'contrast'` in `e2e/pages.spec.ts`.
 - Manual pass never run: keyboard-only walk, screen-reader spot check (landmarks, dialog
   titles, tab announcements), 200% zoom and 320 px, reduced motion.
 
 ## Search
 
+- `/search` scrolls sideways on phones (58 px at 390 px, 127 px at 320 px): the `sr-only` spans in
+  the filter chips are positioned outside their scrolling strip (`SearchFilters.tsx`); `relative`
+  on the strip should hold them. Then remove `skip: 'sideways scroll'` in `e2e/pages.spec.ts`.
 - Radical filter for kanji.
 - Respellings 斯う/然る (old kanji for こう/しかる) as search aliases.
 

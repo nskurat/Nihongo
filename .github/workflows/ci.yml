@@ -46,3 +46,35 @@ jobs:
 
       - name: Check bundle size
         run: npm run check:bundle
+
+  # The production build in real browsers, at phone and desktop widths (e2e/).
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install browsers
+        run: npx playwright install --with-deps --only-shell chromium webkit
+
+      - name: Browser smoke test
+        run: npm run test:e2e
+
+      - name: Upload traces and screenshots
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-failures
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 7

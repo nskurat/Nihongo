@@ -20,6 +20,7 @@ Run from the repo root (`Nihongo/`). There is no nested `package.json`.
 | `npm run build` | Builds into `dist/` |
 | `npm test` | Vitest, run once: `node` project (`*.test.ts`) + `jsdom` project (`*.test.tsx`) |
 | `npm run test:node` / `test:coverage` | Fast logic tests only / coverage report |
+| `npm run test:e2e` | Builds, then Playwright smoke tests of `dist/` (first time: `npx playwright install chromium webkit`) |
 | `npm run typecheck` | `tsc --noEmit` — must stay clean |
 | `npm run lint` | ESLint — must stay clean |
 | `npm run validate:data` | Zod-validates every content JSON file; warnings auto-log to `docs/backlog.md` |
@@ -29,6 +30,7 @@ Run from the repo root (`Nihongo/`). There is no nested `package.json`.
 
 ```
 vite.config.js          Vite + vitest config (root: grammar-app)
+e2e/                    Playwright smoke tests; `fixtures.ts` blocks other hosts and fails on console errors
 grammar-app/
   index.html            Single entry point
   src/
@@ -64,7 +66,11 @@ grammar-app/
 - State that belongs in the URL stays in the URL (level, section, lesson). zustand is
   for genuine cross-cutting UI state only.
 - Accessibility is gated: a new page or dialog gets an `axeViolations()` case in
-  `src/__tests__/a11y.test.tsx`; contrast and screen-reader checks are manual.
+  `src/__tests__/a11y.test.tsx`; `e2e/` checks contrast; screen-reader checks are manual.
+- The `smoke` job runs `test:e2e` on every PR: each page from a cold link under `/Nihongo/`,
+  navigation, search and a flashcard session, in Chromium at 390 px, 320 px and desktop and in
+  WebKit at phone size (not real Safari). Rely on it instead of repeating those checks by hand.
+  A new page adds a line to `PAGES` in `e2e/pages.spec.ts`.
 - New external data or storage goes behind an adapter interface — see
   `services/ai/readingStorage.ts` and `services/content/ContentSource.ts` for the pattern.
 
