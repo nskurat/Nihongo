@@ -3,23 +3,16 @@ import { ArrowLeft, Undo2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { NEW_PER_SESSION } from '../../services/progress/session';
 import type { Grade } from '../../services/progress/srs';
+import { FOCUS, LINK_BUTTON, PANEL, plural, PRIMARY, SECONDARY } from '../practiceStyles';
 import Flashcard from './Flashcard';
 import type { StudyDeck } from './loadDeck';
 import { useFlashcards } from './useFlashcards';
-
-const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-indigo-600';
-const BUTTON = `min-h-12 px-3 rounded-xl font-bold text-sm border cursor-pointer transition-colors ${FOCUS}`;
-const PRIMARY = `${BUTTON} bg-emerald-700 hover:bg-emerald-800 border-emerald-700 text-white`;
-const SECONDARY = `${BUTTON} bg-white hover:bg-slate-100 border-slate-300 text-slate-800`;
-const LINK_BUTTON = 'inline-flex items-center justify-center';
 
 const GRADES: Array<{ grade: Grade; label: string; key: string; className: string }> = [
   { grade: 'again', label: 'Again', key: '1', className: SECONDARY },
   { grade: 'good', label: 'Got it', key: '2', className: PRIMARY },
   { grade: 'easy', label: 'I know this', key: '3', className: SECONDARY },
 ];
-
-const plural = (n: number, noun: string) => `${n} ${noun}${n === 1 ? '' : 's'}`;
 
 interface StudySessionProps {
   /** Loads the cards; must keep its identity between renders. */
@@ -88,7 +81,6 @@ export default function StudySession({ load, title, back, showSource = false, em
       <Undo2 size={16} aria-hidden="true" /> Undo
     </button>
   );
-  const panel = 'flex-1 md:flex-none md:min-h-80 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col items-center justify-center text-center focus:outline-none';
 
   return (
     <main className="max-w-xl mx-auto w-full p-4 md:py-8 flex flex-col gap-4 max-md:min-h-dvh">
@@ -115,10 +107,10 @@ export default function StudySession({ load, title, back, showSource = false, em
         </p>
       )}
 
-      {s.loading && <div className={panel} aria-busy="true">Loading cards…</div>}
+      {s.loading && <div className={PANEL} aria-busy="true">Loading cards…</div>}
 
       {s.error && (
-        <div className={panel}>
+        <div className={PANEL}>
           <p className="text-lg font-bold text-red-700">Couldn't load these cards</p>
           {/* A failed chunk can only be fetched again by a reload (see SectionLayout). */}
           <button type="button" onClick={() => window.location.reload()} className={`mt-4 ${SECONDARY}`}>
@@ -129,7 +121,7 @@ export default function StudySession({ load, title, back, showSource = false, em
 
       {item && (
         <>
-          <div ref={panelRef} tabIndex={-1} className={panel}>
+          <div ref={panelRef} tabIndex={-1} className={PANEL}>
             <Flashcard item={item} revealed={revealed} hasTwin={s.hasTwin} showSource={showSource} />
           </div>
           <div className="flex justify-end min-h-11">{undoButton}</div>
@@ -156,7 +148,7 @@ export default function StudySession({ load, title, back, showSource = false, em
 
       {!s.loading && !s.error && !item && (
         <>
-          <div ref={panelRef} tabIndex={-1} className={panel}>
+          <div ref={panelRef} tabIndex={-1} className={PANEL}>
             {s.deckSize === 0 && s.nextDueIn === null ? empty : <SessionEnd {...s} />}
           </div>
           <div className="flex justify-end min-h-11">{undoButton}</div>

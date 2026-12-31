@@ -4,7 +4,7 @@ import AiErrorNote from '../../components/common/AiErrorNote';
 import SpeakButton from '../../components/common/SpeakButton';
 import { sentenceSpeech, wordSpeech } from '../../services/speech/speechText';
 import { irregularDictionaryForm, isVerb, posShortLabel } from '../../utils/pos';
-import { deckPath } from '../../utils/decks';
+import { deckPath, quizPath } from '../../utils/decks';
 import { LevelType } from '../../types/japanese';
 import { useVocab } from './useVocab';
 import { useAppStore } from '../../store/useAppStore';
@@ -52,6 +52,7 @@ export default function VocabSection({ activeLevel, activeLesson }: VocabSection
       shownCount={filteredContent.length}
       totalCount={currentContent.length}
       studyPath={deckPath(activeLevel, { section: 'vocab', lesson: activeLesson })}
+      quizPath={quizPath(activeLevel, { section: 'vocab', lesson: activeLesson })}
     >
       {/* Vocabulary Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

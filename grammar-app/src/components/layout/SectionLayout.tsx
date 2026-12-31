@@ -1,5 +1,5 @@
 import { ReactNode } from 'react';
-import { ArrowRight, GraduationCap, ListFilter } from 'lucide-react';
+import { ArrowRight, GraduationCap, ListChecks, ListFilter } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { LevelType } from '../../types/japanese';
 import { ContentError } from '../../services/content/ContentSource';
@@ -15,6 +15,9 @@ import { sectionTheme, sidebarHeading, StudySection } from './sectionTheme';
  * Reloading is the only retry that can work, and it keeps the URL, so the same lesson opens.
  */
 const reloadPage = () => window.location.reload();
+
+const BANNER_LINK =
+  'flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-1.5 max-md:min-h-11 border rounded-lg font-bold text-sm whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-indigo-600';
 
 interface SectionLayoutProps {
   section: StudySection;
@@ -34,6 +37,8 @@ interface SectionLayoutProps {
   bannerExtra?: ReactNode;
   /** Flashcards for this lesson; the "Study" button shows when the section has them. */
   studyPath?: string;
+  /** The lesson's quiz, beside "Study". */
+  quizPath?: string;
   /** Bottom of the sidebar, e.g. grammar's "Browse by function" link. */
   sidebarFooter?: ReactNode;
   /** The section's cards. */
@@ -61,6 +66,7 @@ export default function SectionLayout({
   totalCount,
   bannerExtra,
   studyPath,
+  quizPath,
   sidebarFooter,
   children,
 }: SectionLayoutProps) {
@@ -129,9 +135,9 @@ export default function SectionLayout({
         <SearchReturnBar />
         {/* Banner */}
         <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-200 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-          <div>
+          <div className={studyPath ? 'md:shrink-0' : ''}>
             <div className="flex items-center gap-2">
-              <span className={`px-2.5 py-0.5 ${c.levelBadge} text-xs font-bold rounded-md uppercase tracking-wide`}>
+              <span className={`px-2.5 py-0.5 ${c.levelBadge} text-xs font-bold rounded-md uppercase tracking-wide whitespace-nowrap`}>
                 {level} Level
               </span>
               <span className="text-xs text-slate-400">• {theme.subtitle}</span>
@@ -142,7 +148,11 @@ export default function SectionLayout({
             {bannerExtra}
           </div>
 
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto">
+          <div
+            className={`flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto ${
+              studyPath ? 'sm:flex-wrap md:justify-end' : ''
+            }`}
+          >
             {/* Per-lesson filter (global search lives in the header) */}
             <div className="relative">
               <ListFilter size={16} aria-hidden="true" className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
@@ -159,12 +169,16 @@ export default function SectionLayout({
               {searchQuery ? `${shownCount} of ${totalCount}` : totalCount} {theme.countNoun}
             </div>
             {studyPath && totalCount > 0 && (
-              <Link
-                to={studyPath}
-                className={`inline-flex items-center justify-center gap-1.5 px-4 py-1.5 max-md:min-h-11 ${c.study} text-white rounded-lg font-bold text-sm whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-indigo-600`}
-              >
-                <GraduationCap size={16} aria-hidden="true" /> Study
-              </Link>
+              <div className="flex gap-2">
+                <Link to={studyPath} className={`${BANNER_LINK} ${c.study} border-transparent text-white`}>
+                  <GraduationCap size={16} aria-hidden="true" /> Study
+                </Link>
+                {quizPath && (
+                  <Link to={quizPath} className={`${BANNER_LINK} bg-white hover:bg-slate-100 border-slate-300 text-slate-800`}>
+                    <ListChecks size={16} aria-hidden="true" /> Quiz
+                  </Link>
+                )}
+              </div>
             )}
           </div>
         </div>

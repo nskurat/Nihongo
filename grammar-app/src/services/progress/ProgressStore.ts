@@ -1,6 +1,6 @@
 import type { Level, Uid } from '../../types/content';
 import { LESSON_RANGES } from '../../utils/levels';
-import { CardProgress, Grade, review } from './srs';
+import { CardProgress, Grade, isDue, review } from './srs';
 
 /** Review records by item uid. An item never studied has no entry. */
 export type LevelProgress = Record<Uid, CardProgress>;
@@ -161,6 +161,16 @@ export const progressRepository = {
     const saved = await currentStore.restore(uid, record);
     notify();
     return saved;
+  },
+  /**
+   * After a wrong quiz answer: a card already in review becomes due today, its memory estimate
+   * unchanged. Resolves to whether the card is now waiting in Review; a card never studied is not.
+   */
+  async makeDue(uid: Uid, today: number): Promise<boolean> {
+    const record = (await currentStore.getLevel(uid.split('-')[0].toUpperCase() as Level))[uid];
+    if (!record) return false;
+    if (isDue(record, today)) return true;
+    return progressRepository.putRecords({ [uid]: { ...record, due: today } });
   },
   async putRecords(records: LevelProgress): Promise<boolean> {
     const saved = await currentStore.putRecords(records);

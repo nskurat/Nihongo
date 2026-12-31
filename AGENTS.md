@@ -33,8 +33,8 @@ grammar-app/
   index.html            Single entry point
   src/
     main.tsx            BrowserRouter mount
-    App.tsx             Routes: /:level/:section/:lesson, /:level/flashcards/:deck, /review, /search
-    features/           grammar | vocab | kanji | reading | search | flashcards — page + use*.ts each
+    App.tsx             Routes: /:level/:section/:lesson, /:level/flashcards/:deck, /:level/quiz/:deck, /review, /search
+    features/           grammar | vocab | kanji | reading | search | flashcards | quiz — page + use*.ts each
     components/common/  Header, Modal (native <dialog>, use for every dialog), ErrorBoundary, MarkdownViewer, FuriganaText
     components/layout/  SectionLayout + sectionTheme: the shell grammar/vocab/kanji render through
     services/ai/        Provider registry, prompts, parsers, model catalog, AiError, artifact cache
@@ -44,6 +44,7 @@ grammar-app/
                         (index built by scripts/build-search-index.ts)
     services/speech/    Browser text-to-speech (Web Speech API): voice choice, display text → spoken text;
                         used through components/common/SpeakButton
+    services/quiz/      Pure question producers: safe wrong options, random source passed in
     services/progress/  Review progress: srs.ts (FSRS scheduling), session.ts (what to study now),
                         ProgressStore (localStorage, one key per level),
                         backup.ts (export/import file)
