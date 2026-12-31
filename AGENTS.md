@@ -33,8 +33,8 @@ grammar-app/
   index.html            Single entry point
   src/
     main.tsx            BrowserRouter mount
-    App.tsx             Routes: /:level/:section/:lesson
-    features/           grammar | vocab | kanji | reading | search — Section.tsx + use*.ts each
+    App.tsx             Routes: /:level/:section/:lesson, /:level/flashcards/:deck, /search
+    features/           grammar | vocab | kanji | reading | search | flashcards — page + use*.ts each
     components/common/  Header, Modal (native <dialog>, use for every dialog), ErrorBoundary, MarkdownViewer, FuriganaText
     components/layout/  SectionLayout + sectionTheme: the shell grammar/vocab/kanji render through
     services/ai/        Provider registry, prompts, parsers, model catalog, AiError, artifact cache
@@ -44,6 +44,8 @@ grammar-app/
                         (index built by scripts/build-search-index.ts)
     services/speech/    Browser text-to-speech (Web Speech API): voice choice, display text → spoken text;
                         used through components/common/SpeakButton
+    services/progress/  Review progress: srs.ts (FSRS scheduling), session.ts (what to study now),
+                        ProgressStore (localStorage, one key per level)
     store/              zustand: useAppStore (UI prefs), useAiStore (AI artifacts + request status)
     data/{n5..n1}/      grammar|vocab|kanji.json, keyed by lesson number. A section shows wherever
                         its data file exists (utils/levels.ts)
@@ -92,5 +94,5 @@ grammar-app/
 
 ## Next up
 
-Flashcards and quizzes — design first; the shape and open decisions are section 1 of
+Flashcards and quizzes: spec in `docs/flashcards-quizzes-spec.md`, order of work in section 1 of
 `docs/backlog.md`. Out-of-scope things you notice go in the backlog, not fixed in passing.

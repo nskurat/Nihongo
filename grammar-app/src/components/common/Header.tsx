@@ -7,6 +7,7 @@ import { useAppStore } from '../../store/useAppStore';
 import { useAiUiStore } from '../../store/useAiStore';
 import { parseLevel, getDefaultLesson, clampLessonForLevel, isSectionAvailable } from '../../utils/levels';
 import { SECTIONS } from '../../utils/sections';
+import { FLASHCARDS, parseDeck } from '../../utils/decks';
 import HeaderSearch, { MobileSearchButton, type SearchEntryState } from './HeaderSearch';
 import { isSearchPath, SEARCH_PATH } from '../../features/search/searchUrl';
 import { prefetchSearchIndex } from '../../features/search/searchClient';
@@ -28,8 +29,11 @@ export default function Header() {
   // Extract route parameters directly from location.pathname
   const pathSegments = location.pathname.split('/').filter(Boolean);
   const rawLevel = pathSegments[0]?.toUpperCase();
-  const rawSection = pathSegments[1]?.toLowerCase();
-  const rawLesson = pathSegments[2];
+  // Flashcards belong to a lesson: its section and number stand in for the deck's.
+  const onFlashcards = pathSegments[1]?.toLowerCase() === FLASHCARDS;
+  const deck = onFlashcards ? parseDeck(parseLevel(rawLevel), pathSegments[2]) : null;
+  const rawSection = onFlashcards ? 'vocab' : pathSegments[1]?.toLowerCase();
+  const rawLesson = onFlashcards ? deck && String(deck.lesson) : pathSegments[2];
 
   // On /search there is no lesson in the path: the last visited lesson stands in (its level
   // is the ranking level the badge shows, and the pills/tabs navigate relative to it).
@@ -94,7 +98,10 @@ export default function Header() {
   };
 
   return (
-    <header className="bg-indigo-600 text-white shadow-lg sticky top-0 z-20 transition-all">
+    // A card needs the whole phone screen; the page has its own way back.
+    <header
+      className={`bg-indigo-600 text-white shadow-lg sticky top-0 z-20 transition-all ${onFlashcards ? 'max-md:hidden' : ''}`}
+    >
       {/* Top Banner */}
       <div
         className={`max-w-6xl mx-auto px-4 py-3 md:py-4 flex flex-col md:flex-row justify-between items-center gap-3 border-b border-indigo-500/50 ${
