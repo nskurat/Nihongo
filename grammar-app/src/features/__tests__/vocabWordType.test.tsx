@@ -13,6 +13,7 @@ describe('word type on vocab cards', () => {
     renderWithRouter(<App />, { route: '/n5/vocab/1' });
     expect(await screen.findAllByText('Noun')).toHaveLength(1);
     expect(screen.getByText('先生')).toBeInTheDocument();
+    expect(screen.getByText('Noun · する verb')).toBeInTheDocument();
   });
 
   it('shows the verb group, and the dictionary form only where the group misleads', async () => {

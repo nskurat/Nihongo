@@ -34,6 +34,7 @@ const N5_VOCAB: Record<number, VocabItem[]> = {
     { uid: 'n5-vocab-1-2', level: 'N5', section: 'vocab', lesson: 1, word: '先生', reading: 'せんせい', meaning: 'teacher' },
     { uid: 'n5-vocab-1-3', level: 'N5', section: 'vocab', lesson: 1, word: '起きます', reading: 'おきます', pos: 'verb-ichidan', lemma: '起きる', meaning: 'get up' },
     { uid: 'n5-vocab-1-4', level: 'N5', section: 'vocab', lesson: 1, word: 'なさいます', reading: 'なさいます', pos: 'verb-godan', lemma: 'なさる', meaning: 'do (honorific)' },
+    { uid: 'n5-vocab-1-5', level: 'N5', section: 'vocab', lesson: 1, word: '勉強', reading: 'べんきょう', pos: 'noun', suru: true, meaning: 'study' },
   ],
 };
 

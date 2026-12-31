@@ -60,12 +60,13 @@ const vocabItemSchema = baseItemSchema.extend({
   reading: z.string(),
   romaji: z.string().optional(),
   pos: z.string().refine(isPosValue, 'pos must be from scripts/lib/vocabPos.ts POS_VALUES').optional(),
+  suru: z.literal(true).optional(),
   lemma: z.string().optional(),
   lemmaReading: z.string().optional(),
   meaning: z.string(),
   exampleJp: z.string().optional(),
   exampleEn: z.string().optional(),
-});
+}).refine((v) => !v.suru || v.pos === 'noun', 'suru belongs on noun rows only (scripts/mark-suru-nouns.ts)');
 
 const kanjiItemSchema = baseItemSchema.extend({
   kanji: z.string(),

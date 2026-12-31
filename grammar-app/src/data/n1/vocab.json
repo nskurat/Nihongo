@@ -88,7 +88,8 @@
       "word": "応募",
       "reading": "おうぼ",
       "meaning": "subscription, application",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-1-10",
@@ -108,7 +109,8 @@
       "word": "確保",
       "reading": "かくほ",
       "meaning": "guarantee, insure, secure",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-1-12",
@@ -148,7 +150,8 @@
       "word": "監視",
       "reading": "かんし",
       "meaning": "observation, guarding, surveillance",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-1-16",
@@ -198,7 +201,8 @@
       "word": "救援",
       "reading": "きゅうえん",
       "meaning": "relief, rescue, reinforcement",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-1-21",
@@ -258,7 +262,8 @@
       "word": "結晶",
       "reading": "けっしょう",
       "meaning": "crystal, crystallization",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-1-27",
@@ -268,7 +273,8 @@
       "word": "結成",
       "reading": "けっせい",
       "meaning": "formation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-1-28",
@@ -278,7 +284,8 @@
       "word": "結束",
       "reading": "けっそく",
       "meaning": "union, unity",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-1-29",
@@ -288,7 +295,8 @@
       "word": "結合",
       "reading": "けつごう",
       "meaning": "combination, union",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-1-30",
@@ -308,7 +316,8 @@
       "word": "誇張",
       "reading": "こちょう",
       "meaning": "exaggeration",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-1-32",
@@ -328,7 +337,8 @@
       "word": "護衛",
       "reading": "ごえい",
       "meaning": "guard, convoy, escort",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-1-34",
@@ -368,7 +378,8 @@
       "word": "施行",
       "reading": "しぎょう",
       "meaning": "1. execution, enforcing, carrying out",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-1-38",
@@ -378,7 +389,8 @@
       "word": "視察",
       "reading": "しさつ",
       "meaning": "inspection, observation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-1-39",
@@ -438,7 +450,8 @@
       "word": "証言",
       "reading": "しょうげん",
       "meaning": "evidence, testimony",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-1-45",
@@ -468,7 +481,8 @@
       "word": "審議",
       "reading": "しんぎ",
       "meaning": "deliberation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-1-48",
@@ -478,7 +492,8 @@
       "word": "審査",
       "reading": "しんさ",
       "meaning": "judging, inspection, examination",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-1-49",
@@ -488,7 +503,8 @@
       "word": "進展",
       "reading": "しんてん",
       "meaning": "progress, development",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-1-50",
@@ -518,7 +534,8 @@
       "word": "制裁",
       "reading": "せいさい",
       "meaning": "restraint, sanctions, punishment",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-1-53",
@@ -538,7 +555,8 @@
       "word": "選挙",
       "reading": "せんきょ",
       "meaning": "election",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-1-55",
@@ -568,7 +586,8 @@
       "word": "訴訟",
       "reading": "そしょう",
       "meaning": "litigation, lawsuit",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-1-58",
@@ -578,7 +597,8 @@
       "word": "対応",
       "reading": "たいおう",
       "meaning": "dealing with",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-1-59",
@@ -628,7 +648,8 @@
       "word": "妥結",
       "reading": "だけつ",
       "meaning": "agreement",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-1-64",
@@ -638,7 +659,8 @@
       "word": "団結",
       "reading": "だんけつ",
       "meaning": "unity, union, solidarity",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-1-65",
@@ -658,7 +680,8 @@
       "word": "提供",
       "reading": "ていきょう",
       "meaning": "offer, program sponsoring",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-1-67",
@@ -668,7 +691,8 @@
       "word": "定義",
       "reading": "ていぎ",
       "meaning": "definition",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-1-68",
@@ -678,7 +702,8 @@
       "word": "提携",
       "reading": "ていけい",
       "meaning": "cooperation, tie-up, joint business",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-1-69",
@@ -698,7 +723,8 @@
       "word": "提示",
       "reading": "ていじ",
       "meaning": "presentation, exhibit, suggest, citation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-1-71",
@@ -708,7 +734,8 @@
       "word": "適応",
       "reading": "てきおう",
       "meaning": "adaptation, accommodation, conformity",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-1-72",
@@ -718,7 +745,8 @@
       "word": "展示",
       "reading": "てんじ",
       "meaning": "exhibition, display",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-1-73",
@@ -738,7 +766,8 @@
       "word": "展望",
       "reading": "てんぼう",
       "meaning": "view, outlook, prospect",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-1-75",
@@ -748,7 +777,8 @@
       "word": "統合",
       "reading": "とうごう",
       "meaning": "integration, unification, synthesis",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-1-76",
@@ -758,7 +788,8 @@
       "word": "統治",
       "reading": "とうじ",
       "meaning": "rule, reign, government, governing",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-1-77",
@@ -768,7 +799,8 @@
       "word": "統制",
       "reading": "とうせい",
       "meaning": "regulation, control",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-1-78",
@@ -778,7 +810,8 @@
       "word": "統率",
       "reading": "とうそつ",
       "meaning": "command, generalship, leadership",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-1-79",
@@ -788,7 +821,8 @@
       "word": "独裁",
       "reading": "どくさい",
       "meaning": "dictatorship, despotism",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-1-80",
@@ -798,7 +832,8 @@
       "word": "独占",
       "reading": "どくせん",
       "meaning": "monopoly",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-1-81",
@@ -808,7 +843,8 @@
       "word": "独創",
       "reading": "どくそう",
       "meaning": "originality",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-1-82",
@@ -838,7 +874,8 @@
       "word": "反応",
       "reading": "はんのう",
       "meaning": "reaction, response",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-1-85",
@@ -858,7 +895,8 @@
       "word": "保育",
       "reading": "ほいく",
       "meaning": "nursing, nurturing, rearing",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-1-87",
@@ -888,7 +926,8 @@
       "word": "保温",
       "reading": "ほおん",
       "meaning": "retaining warmth, keeping heat in, heat insulation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-1-90",
@@ -898,7 +937,8 @@
       "word": "保管",
       "reading": "ほかん",
       "meaning": "custody, safekeeping, storage",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-1-91",
@@ -918,7 +958,8 @@
       "word": "保護",
       "reading": "ほご",
       "meaning": "care, protection, shelter, guardianship, favor, patronage",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-1-93",
@@ -928,7 +969,8 @@
       "word": "保守",
       "reading": "ほしゅ",
       "meaning": "conservative, maintaining",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-1-94",
@@ -938,7 +980,8 @@
       "word": "保障",
       "reading": "ほしょう",
       "meaning": "guarantee, security, assurance, pledge, warranty",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-1-95",
@@ -968,7 +1011,8 @@
       "word": "保養",
       "reading": "ほよう",
       "meaning": "health preservation, recuperation, recreation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-1-98",
@@ -978,7 +1022,8 @@
       "word": "防衛",
       "reading": "ぼうえい",
       "meaning": "defense, protection, self-defense",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-1-99",
@@ -1060,7 +1105,8 @@
       "word": "異動",
       "reading": "いどう",
       "meaning": "a change",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-2-5",
@@ -1100,7 +1146,8 @@
       "word": "開催",
       "reading": "かいさい",
       "meaning": "holding a meeting, open an exhibition",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-2-9",
@@ -1110,7 +1157,8 @@
       "word": "改修",
       "reading": "かいしゅう",
       "meaning": "repair, improvement",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-2-10",
@@ -1130,7 +1178,8 @@
       "word": "拡散",
       "reading": "かくさん",
       "meaning": "scattering, diffusion",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-2-12",
@@ -1140,7 +1189,8 @@
       "word": "干渉",
       "reading": "かんしょう",
       "meaning": "interference, intervention",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-2-13",
@@ -1150,7 +1200,8 @@
       "word": "勘弁",
       "reading": "かんべん",
       "meaning": "pardon, forgiveness, forbearance",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-2-14",
@@ -1240,7 +1291,8 @@
       "word": "激励",
       "reading": "げきれい",
       "meaning": "encouragement",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-2-23",
@@ -1250,7 +1302,8 @@
       "word": "交渉",
       "reading": "こうしょう",
       "meaning": "negotiation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-2-24",
@@ -1299,7 +1352,8 @@
       "word": "指摘",
       "reading": "してき",
       "meaning": "pointing out, identification",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-2-29",
@@ -1309,7 +1363,8 @@
       "word": "修学",
       "reading": "しゅうがく",
       "meaning": "learning",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-2-30",
@@ -1319,7 +1374,8 @@
       "word": "襲撃",
       "reading": "しゅうげき",
       "meaning": "attack, charge, raid",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-2-31",
@@ -1339,7 +1395,8 @@
       "word": "修飾",
       "reading": "しゅうしょく",
       "meaning": "ornamentation, embellishment, decoration, adornment, polish up (writing), modification (gram)",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-2-33",
@@ -1349,7 +1406,8 @@
       "word": "修了",
       "reading": "しゅうりょう",
       "meaning": "completion (of a course)",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-2-34",
@@ -1359,7 +1417,8 @@
       "word": "修行",
       "reading": "しゅぎょう",
       "meaning": "pursuit of knowledge, training, ascetic practice",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-2-35",
@@ -1369,7 +1428,8 @@
       "word": "主催",
       "reading": "しゅさい",
       "meaning": "organization, sponsorship, to host",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-2-36",
@@ -1419,7 +1479,8 @@
       "word": "従事",
       "reading": "じゅうじ",
       "meaning": "engaging, pursuing, following",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-2-41",
@@ -1439,7 +1500,8 @@
       "word": "推進",
       "reading": "すいしん",
       "meaning": "propulsion, driving force",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-2-43",
@@ -1449,7 +1511,8 @@
       "word": "推測",
       "reading": "すいそく",
       "meaning": "guess, conjecture",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-2-44",
@@ -1459,7 +1522,8 @@
       "word": "推理",
       "reading": "すいり",
       "meaning": "reasoning, inference, mystery or detective genre",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-2-45",
@@ -1489,7 +1553,8 @@
       "word": "整列",
       "reading": "せいれつ",
       "meaning": "stand in a row, form a line",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-2-48",
@@ -1509,7 +1574,8 @@
       "word": "専修",
       "reading": "せんしゅう",
       "meaning": "specialization",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-2-50",
@@ -1519,7 +1585,8 @@
       "word": "代弁",
       "reading": "だいべん",
       "meaning": "speak for another",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-2-51",
@@ -1549,7 +1616,8 @@
       "word": "追及",
       "reading": "ついきゅう",
       "meaning": "investigation, inquiry",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-2-54",
@@ -1579,7 +1647,8 @@
       "word": "討議",
       "reading": "とうぎ",
       "meaning": "debate, discussion",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-2-57",
@@ -1589,7 +1658,8 @@
       "word": "討論",
       "reading": "とうろん",
       "meaning": "discussion; debate",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-2-58",
@@ -1619,7 +1689,8 @@
       "word": "同盟",
       "reading": "どうめい",
       "meaning": "alliance, union, league",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-2-61",
@@ -1639,7 +1710,8 @@
       "word": "反響",
       "reading": "はんきょう",
       "meaning": "echo, reverberation, repercussion",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-2-63",
@@ -1649,7 +1721,8 @@
       "word": "反撃",
       "reading": "はんげき",
       "meaning": "counterattack, counteroffensive, counterblow",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-2-64",
@@ -1679,7 +1752,8 @@
       "word": "分離",
       "reading": "ぶんり",
       "meaning": "separation, detachment, segregation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-2-67",
@@ -1699,7 +1773,8 @@
       "word": "弁解",
       "reading": "べんかい",
       "meaning": "explanation, justification, excuse",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-2-69",
@@ -1709,7 +1784,8 @@
       "word": "弁護",
       "reading": "べんご",
       "meaning": "defense, pleading, advocacy",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-2-70",
@@ -1719,7 +1795,8 @@
       "word": "弁償",
       "reading": "べんしょう",
       "meaning": "compensation, reparation, reimbursement",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-2-71",
@@ -1729,7 +1806,8 @@
       "word": "弁論",
       "reading": "べんろん",
       "meaning": "discussion, debate, argument",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-2-72",
@@ -1779,7 +1857,8 @@
       "word": "融資",
       "reading": "ゆうし",
       "meaning": "financing, loan",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-2-77",
@@ -1789,7 +1868,8 @@
       "word": "融通",
       "reading": "ゆうずう",
       "meaning": "adaptability, versatility, finance",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-2-78",
@@ -1809,7 +1889,8 @@
       "word": "要請",
       "reading": "ようせい",
       "meaning": "claim, demand, request, application",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-2-80",
@@ -1859,7 +1940,8 @@
       "word": "アンコール",
       "reading": "アンコール",
       "meaning": "encore",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-2-85",
@@ -2051,7 +2133,8 @@
       "word": "抗議",
       "reading": "こうぎ",
       "meaning": "protest, objection",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-3-15",
@@ -2061,7 +2144,8 @@
       "word": "興業",
       "reading": "こうぎょう",
       "meaning": "starting a business; industry",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-3-16",
@@ -2071,7 +2155,8 @@
       "word": "抗争",
       "reading": "こうそう",
       "meaning": "dispute, resistance",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-3-17",
@@ -2081,7 +2166,8 @@
       "word": "興奮",
       "reading": "こうふん",
       "meaning": "excitement, stimulation, agitation, arousal",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-3-18",
@@ -2151,7 +2237,8 @@
       "word": "振興",
       "reading": "しんこう",
       "meaning": "promotion, encouragement",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-3-25",
@@ -2191,7 +2278,8 @@
       "word": "盛装",
       "reading": "せいそう",
       "meaning": "be dressed up, wear rich clothes",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-3-29",
@@ -2221,7 +2309,8 @@
       "word": "宣教",
       "reading": "せんきょう",
       "meaning": "religious mission",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-3-32",
@@ -2231,7 +2320,8 @@
       "word": "宣言",
       "reading": "せんげん",
       "meaning": "declaration, proclamation, announcement",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-3-33",
@@ -2241,7 +2331,8 @@
       "word": "戦闘",
       "reading": "せんとう",
       "meaning": "battle, fight, combat",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-3-34",
@@ -2271,7 +2362,8 @@
       "word": "創刊",
       "reading": "そうかん",
       "meaning": "launching (e.g., newspaper, first issue)",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-3-37",
@@ -2281,7 +2373,8 @@
       "word": "創造",
       "reading": "そうぞう",
       "meaning": "creation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-3-38",
@@ -2291,7 +2384,8 @@
       "word": "創立",
       "reading": "そうりつ",
       "meaning": "establishment, founding",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-3-39",
@@ -2331,7 +2425,8 @@
       "word": "対抗",
       "reading": "たいこう",
       "meaning": "opposition, antagonism",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-3-43",
@@ -2351,7 +2446,8 @@
       "word": "中継",
       "reading": "ちゅうけい",
       "meaning": "relay, hook-up",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-3-45",
@@ -2411,7 +2507,8 @@
       "word": "廃棄",
       "reading": "はいき",
       "meaning": "disposal, abandon, discarding",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-3-51",
@@ -2421,7 +2518,8 @@
       "word": "廃止",
       "reading": "はいし",
       "meaning": "abolition, repeal",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-3-52",
@@ -2431,7 +2529,8 @@
       "word": "派遣",
       "reading": "はけん",
       "meaning": "dispatch, send",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-3-53",
@@ -2461,7 +2560,8 @@
       "word": "繁盛",
       "reading": "はんじょう",
       "meaning": "prosperity, flourishing, thriving",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-3-56",
@@ -2501,7 +2601,8 @@
       "word": "復興",
       "reading": "ふっこう",
       "meaning": "revival, renaissance, reconstruction",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-3-60",
@@ -2511,7 +2612,8 @@
       "word": "奮闘",
       "reading": "ふんとう",
       "meaning": "hard struggle, strenuous effort",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-3-61",
@@ -2521,7 +2623,8 @@
       "word": "崩壊",
       "reading": "ほうかい",
       "meaning": "collapse, decay (physics), crumbling",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-3-62",
@@ -2541,7 +2644,8 @@
       "word": "前売り",
       "reading": "まえうり",
       "meaning": "advance sale, booking",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-3-64",
@@ -2571,7 +2675,8 @@
       "word": "無駄遣い",
       "reading": "むだづかい",
       "meaning": "waste money on, squander money on",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-3-67",
@@ -2611,7 +2716,8 @@
       "word": "模索",
       "reading": "もさく",
       "meaning": "groping (for)",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-3-71",
@@ -2631,7 +2737,8 @@
       "word": "模倣",
       "reading": "もほう",
       "meaning": "imitation, copying",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-3-73",
@@ -2793,7 +2900,8 @@
       "word": "圧迫",
       "reading": "あっぱく",
       "meaning": "pressure, coercion, oppression",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-4-2",
@@ -2843,7 +2951,8 @@
       "word": "合致",
       "reading": "がっち",
       "meaning": "agreement, concurrence, conforming to",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-4-7",
@@ -2853,7 +2962,8 @@
       "word": "記載",
       "reading": "きさい",
       "meaning": "mention, entry",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-4-8",
@@ -2873,7 +2983,8 @@
       "word": "救済",
       "reading": "きゅうさい",
       "meaning": "relief, aid, rescue",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-4-10",
@@ -2883,7 +2994,8 @@
       "word": "脅迫",
       "reading": "きょうはく",
       "meaning": "threat, coercion",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-4-11",
@@ -2963,7 +3075,8 @@
       "word": "採択",
       "reading": "さいたく",
       "meaning": "adoption, selection, choice",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-4-19",
@@ -2983,7 +3096,8 @@
       "word": "志向",
       "reading": "しこう",
       "meaning": "intention, aim",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-4-21",
@@ -2993,7 +3107,8 @@
       "word": "志望",
       "reading": "しぼう",
       "meaning": "wish, desire, ambition",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-4-22",
@@ -3013,7 +3128,8 @@
       "word": "執着",
       "reading": "しゅうじゃく",
       "meaning": "attachment, adhesion, tenacity",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-4-24",
@@ -3023,7 +3139,8 @@
       "word": "象徴",
       "reading": "しょうちょう",
       "meaning": "symbol",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-4-25",
@@ -3073,7 +3190,8 @@
       "word": "措置",
       "reading": "そち",
       "meaning": "measure, step",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-4-30",
@@ -3083,7 +3201,8 @@
       "word": "脱出",
       "reading": "だっしゅつ",
       "meaning": "escape",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-4-31",
@@ -3103,7 +3222,8 @@
       "word": "脱退",
       "reading": "だったい",
       "meaning": "secession, withdrawal",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-4-33",
@@ -3123,7 +3243,8 @@
       "word": "中傷",
       "reading": "ちゅうしょう",
       "meaning": "slander, libel, defamation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-4-35",
@@ -3143,7 +3264,8 @@
       "word": "聴講",
       "reading": "ちょうこう",
       "meaning": "lecture attendance, auditing",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-4-37",
@@ -3153,7 +3275,8 @@
       "word": "徴収",
       "reading": "ちょうしゅう",
       "meaning": "collection, levy",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-4-38",
@@ -3163,7 +3286,8 @@
       "word": "治療",
       "reading": "ちりょう",
       "meaning": "medical treatment",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-4-39",
@@ -3183,7 +3307,8 @@
       "word": "手分け",
       "reading": "てわけ",
       "meaning": "division of labor",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-4-41",
@@ -3213,7 +3338,8 @@
       "word": "戸締り",
       "reading": "とじまり",
       "meaning": "closing up, locking the doors",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-4-44",
@@ -3303,7 +3429,8 @@
       "word": "任命",
       "reading": "にんめい",
       "meaning": "appointment, nomination, ordination",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-4-53",
@@ -3323,7 +3450,8 @@
       "word": "迫害",
       "reading": "はくがい",
       "meaning": "persecution",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-4-55",
@@ -3353,7 +3481,8 @@
       "word": "判決",
       "reading": "はんけつ",
       "meaning": "judicial decision, judgment, sentence, decree",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-4-58",
@@ -3363,7 +3492,8 @@
       "word": "賠償",
       "reading": "ばいしょう",
       "meaning": "reparations, indemnity, compensation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-4-59",
@@ -3413,7 +3543,8 @@
       "word": "描写",
       "reading": "びょうしゃ",
       "meaning": "depiction, description, portrayal",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-4-64",
@@ -3423,7 +3554,8 @@
       "word": "負傷",
       "reading": "ふしょう",
       "meaning": "injury, wound",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-4-65",
@@ -3453,7 +3585,8 @@
       "word": "補償",
       "reading": "ほしょう",
       "meaning": "compensation, reparation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-4-68",
@@ -3473,7 +3606,8 @@
       "word": "前置き",
       "reading": "まえおき",
       "meaning": "preface, introduction",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-4-70",
@@ -3493,7 +3627,8 @@
       "word": "密集",
       "reading": "みっしゅう",
       "meaning": "crowd, close formation, dense",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-4-72",
@@ -3553,7 +3688,8 @@
       "word": "誘惑",
       "reading": "ゆうわく",
       "meaning": "temptation, allurement, lure",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-4-78",
@@ -3573,7 +3709,8 @@
       "word": "抑圧",
       "reading": "よくあつ",
       "meaning": "restraint, oppression, suppression",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-4-80",
@@ -3583,7 +3720,8 @@
       "word": "抑制",
       "reading": "よくせい",
       "meaning": "control, restraint, suppression",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-4-81",
@@ -3603,7 +3741,8 @@
       "word": "類似",
       "reading": "るいじ",
       "meaning": "analogous",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-4-83",
@@ -3663,7 +3802,8 @@
       "word": "ファイル",
       "reading": "ファイル",
       "meaning": "file; portfolio",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-4-89",
@@ -3715,7 +3855,8 @@
       "word": "獲得",
       "reading": "かくとく",
       "meaning": "acquisition, possession",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-5-5",
@@ -3725,7 +3866,8 @@
       "word": "還元",
       "reading": "かんげん",
       "meaning": "resolution, reduction, return",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-5-6",
@@ -3745,7 +3887,8 @@
       "word": "緩和",
       "reading": "かんわ",
       "meaning": "relief, mitigation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-5-8",
@@ -3765,7 +3908,8 @@
       "word": "合併",
       "reading": "がっぺい",
       "meaning": "combination, amalgamation, merger",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-5-10",
@@ -3775,7 +3919,8 @@
       "word": "棄権",
       "reading": "きけん",
       "meaning": "abstain from voting, renunciation of a right",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-5-11",
@@ -3825,7 +3970,8 @@
       "word": "購読",
       "reading": "こうどく",
       "meaning": "subscription",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-5-16",
@@ -3835,7 +3981,8 @@
       "word": "購買",
       "reading": "こうばい",
       "meaning": "purchase, buy",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-5-17",
@@ -3875,7 +4022,8 @@
       "word": "指揮",
       "reading": "しき",
       "meaning": "command, direction",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-5-21",
@@ -3885,7 +4033,8 @@
       "word": "所属",
       "reading": "しょぞく",
       "meaning": "attached to, belong to",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-5-22",
@@ -3955,7 +4104,8 @@
       "word": "短縮",
       "reading": "たんしゅく",
       "meaning": "shortening, abbreviation, reduction",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-5-29",
@@ -3995,7 +4145,8 @@
       "word": "着陸",
       "reading": "ちゃくりく",
       "meaning": "landing, touch down",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-5-33",
@@ -4015,7 +4166,8 @@
       "word": "沈殿",
       "reading": "ちんでん",
       "meaning": "precipitation, deposition, settlement",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-5-35",
@@ -4065,7 +4217,8 @@
       "word": "点火",
       "reading": "てんか",
       "meaning": "ignition, lighting, set fire to",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-5-40",
@@ -4085,7 +4238,8 @@
       "word": "登校",
       "reading": "とうこう",
       "meaning": "attendance (at school)",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-5-42",
@@ -4164,7 +4318,8 @@
       "word": "配慮",
       "reading": "はいりょ",
       "meaning": "consideration, concern, forethought",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-5-50",
@@ -4174,7 +4329,8 @@
       "word": "破棄",
       "reading": "はき",
       "meaning": "revocation, annulment, breaking (e.g., treaty)",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-5-51",
@@ -4194,7 +4350,8 @@
       "word": "反射",
       "reading": "はんしゃ",
       "meaning": "reflection, reverberation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-5-53",
@@ -4234,7 +4391,8 @@
       "word": "暴露",
       "reading": "ばくろ",
       "meaning": "disclosure, exposure, revelation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-5-57",
@@ -4264,7 +4422,8 @@
       "word": "付属",
       "reading": "ふぞく",
       "meaning": "attached, belonging, affiliated, annexed, associated, subordinate, incidental, dependent, auxiliary",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-5-60",
@@ -4274,7 +4433,8 @@
       "word": "扶養",
       "reading": "ふよう",
       "meaning": "support, maintenance",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-5-61",
@@ -4304,7 +4464,8 @@
       "word": "返還",
       "reading": "へんかん",
       "meaning": "return, restoration",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-5-64",
@@ -4314,7 +4475,8 @@
       "word": "放射",
       "reading": "ほうしゃ",
       "meaning": "radiation, emission",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-5-65",
@@ -4334,7 +4496,8 @@
       "word": "捕獲",
       "reading": "ほかく",
       "meaning": "capture, seizure",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-5-67",
@@ -4344,7 +4507,8 @@
       "word": "補充",
       "reading": "ほじゅう",
       "meaning": "supplementation, replenishment, replenishing",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-5-68",
@@ -4464,7 +4628,8 @@
       "word": "養護",
       "reading": "ようご",
       "meaning": "protection, nursing, protective care",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-5-80",
@@ -4474,7 +4639,8 @@
       "word": "養成",
       "reading": "ようせい",
       "meaning": "training, development",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-5-81",
@@ -4484,7 +4650,8 @@
       "word": "来場",
       "reading": "らいじょう",
       "meaning": "attendance",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-5-82",
@@ -4494,7 +4661,8 @@
       "word": "冷蔵",
       "reading": "れいぞう",
       "meaning": "refrigeration",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-5-83",
@@ -4595,7 +4763,8 @@
       "word": "委託",
       "reading": "いたく",
       "meaning": "consign (goods (for sale) to a firm), entrust",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-6-4",
@@ -4615,7 +4784,8 @@
       "word": "一括",
       "reading": "いっかつ",
       "meaning": "all together, batch",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-6-6",
@@ -4684,7 +4854,8 @@
       "word": "駆けっこ",
       "reading": "かけっこ",
       "meaning": "(foot) race",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-6-13",
@@ -4704,7 +4875,8 @@
       "word": "勧誘",
       "reading": "かんゆう",
       "meaning": "invitation, canvassing, inducement",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-6-15",
@@ -4714,7 +4886,8 @@
       "word": "携帯",
       "reading": "けいたい",
       "meaning": "carrying something",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-6-16",
@@ -4734,7 +4907,8 @@
       "word": "控除",
       "reading": "こうじょ",
       "meaning": "subsidy, deduction",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-6-18",
@@ -4764,7 +4938,8 @@
       "word": "謝絶",
       "reading": "しゃぜつ",
       "meaning": "refusal",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-6-21",
@@ -4784,7 +4959,8 @@
       "word": "侵略",
       "reading": "しんりゃく",
       "meaning": "aggression, invasion, raid",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-6-23",
@@ -4794,7 +4970,8 @@
       "word": "診療",
       "reading": "しんりょう",
       "meaning": "medical examination and treatment",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-6-24",
@@ -4804,7 +4981,8 @@
       "word": "自首",
       "reading": "じしゅ",
       "meaning": "surrender, give oneself up",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-6-25",
@@ -4824,7 +5002,8 @@
       "word": "樹立",
       "reading": "じゅりつ",
       "meaning": "establish, create",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-6-27",
@@ -4843,7 +5022,8 @@
       "word": "譲歩",
       "reading": "じょうほ",
       "meaning": "concession, conciliation, compromise",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-6-29",
@@ -4873,7 +5053,8 @@
       "word": "設立",
       "reading": "せつりつ",
       "meaning": "establishment, foundation, institution",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-6-32",
@@ -4883,7 +5064,8 @@
       "word": "操縦",
       "reading": "そうじゅう",
       "meaning": "management, handling, control, manipulation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-6-33",
@@ -4893,7 +5075,8 @@
       "word": "装備",
       "reading": "そうび",
       "meaning": "equipment",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-6-34",
@@ -4903,7 +5086,8 @@
       "word": "促進",
       "reading": "そくしん",
       "meaning": "promotion, acceleration, encouragement",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-6-35",
@@ -4913,7 +5097,8 @@
       "word": "退学",
       "reading": "たいがく",
       "meaning": "dropping out of school",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-6-36",
@@ -4923,7 +5108,8 @@
       "word": "滞納",
       "reading": "たいのう",
       "meaning": "non-payment, default",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-6-37",
@@ -4973,7 +5159,8 @@
       "word": "着工",
       "reading": "ちゃっこう",
       "meaning": "start of (construction) work",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-6-42",
@@ -4983,7 +5170,8 @@
       "word": "宙返り",
       "reading": "ちゅうがえり",
       "meaning": "somersault, looping-the-loop",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-6-43",
@@ -4993,7 +5181,8 @@
       "word": "挑戦",
       "reading": "ちょうせん",
       "meaning": "challenge, defiance",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-6-44",
@@ -5003,7 +5192,8 @@
       "word": "沈黙",
       "reading": "ちんもく",
       "meaning": "silence, reticence",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-6-45",
@@ -5043,7 +5233,8 @@
       "word": "転回",
       "reading": "てんかい",
       "meaning": "revolution, rotation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-6-49",
@@ -5053,7 +5244,8 @@
       "word": "投資",
       "reading": "とうし",
       "meaning": "investment",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-6-50",
@@ -5123,7 +5315,8 @@
       "word": "納入",
       "reading": "のうにゅう",
       "meaning": "payment, supply",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-6-57",
@@ -5143,7 +5336,8 @@
       "word": "把握",
       "reading": "はあく",
       "meaning": "grasp, catch, understanding",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-6-59",
@@ -5153,7 +5347,8 @@
       "word": "破損",
       "reading": "はそん",
       "meaning": "damage",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-6-60",
@@ -5163,7 +5358,8 @@
       "word": "破裂",
       "reading": "はれつ",
       "meaning": "explosion, rupture, break off",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-6-61",
@@ -5173,7 +5369,8 @@
       "word": "判定",
       "reading": "はんてい",
       "meaning": "judgment, decision, award, verdict",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-6-62",
@@ -5243,7 +5440,8 @@
       "word": "紛失",
       "reading": "ふんしつ",
       "meaning": "losing something",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-6-69",
@@ -5253,7 +5451,8 @@
       "word": "紛争",
       "reading": "ふんそう",
       "meaning": "dispute, trouble, strife",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-6-70",
@@ -5263,7 +5462,8 @@
       "word": "分裂",
       "reading": "ぶんれつ",
       "meaning": "split, division, break up",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-6-71",
@@ -5343,7 +5543,8 @@
       "word": "面会",
       "reading": "めんかい",
       "meaning": "interview",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-6-79",
@@ -5363,7 +5564,8 @@
       "word": "誘導",
       "reading": "ゆうどう",
       "meaning": "guidance, leading, inducement",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-6-81",
@@ -5383,7 +5585,8 @@
       "word": "落下",
       "reading": "らっか",
       "meaning": "fall, drop, come down",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-6-83",
@@ -5393,7 +5596,8 @@
       "word": "恋愛",
       "reading": "れんあい",
       "meaning": "love, romance",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-6-84",
@@ -5433,7 +5637,8 @@
       "word": "デザイン",
       "reading": "デザイン",
       "meaning": "design",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-6-88",
@@ -5485,7 +5690,8 @@
       "word": "隠居",
       "reading": "いんきょ",
       "meaning": "retirement; retired person",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-7-4",
@@ -5525,7 +5731,8 @@
       "word": "勧告",
       "reading": "かんこく",
       "meaning": "advice, counsel",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-7-8",
@@ -5535,7 +5742,8 @@
       "word": "看護",
       "reading": "かんご",
       "meaning": "nursing",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-7-9",
@@ -5595,7 +5803,8 @@
       "word": "警戒",
       "reading": "けいかい",
       "meaning": "warning, admonition, vigilance",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-7-15",
@@ -5635,7 +5844,8 @@
       "word": "交付",
       "reading": "こうふ",
       "meaning": "delivering, furnishing (with copies)",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-7-19",
@@ -5655,7 +5865,8 @@
       "word": "合意",
       "reading": "ごうい",
       "meaning": "agreement, consent, mutual understanding",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-7-21",
@@ -5715,7 +5926,8 @@
       "word": "収容",
       "reading": "しゅうよう",
       "meaning": "accommodation; seating; custody",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-7-27",
@@ -5725,7 +5937,8 @@
       "word": "祝賀",
       "reading": "しゅくが",
       "meaning": "celebration, congratulations",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-7-28",
@@ -5735,7 +5948,8 @@
       "word": "消去",
       "reading": "しょうきょ",
       "meaning": "elimination, erasing",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-7-29",
@@ -5765,7 +5979,8 @@
       "word": "辞職",
       "reading": "じしょく",
       "meaning": "resignation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-7-32",
@@ -5805,7 +6020,8 @@
       "word": "制定",
       "reading": "せいてい",
       "meaning": "enactment, establishment, creation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-7-36",
@@ -5825,7 +6041,8 @@
       "word": "是正",
       "reading": "ぜせい",
       "meaning": "correction, revision",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-7-38",
@@ -5845,7 +6062,8 @@
       "word": "束縛",
       "reading": "そくばく",
       "meaning": "restraint, restriction, confinement",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-7-40",
@@ -5885,7 +6103,8 @@
       "word": "妥協",
       "reading": "だきょう",
       "meaning": "compromise, giving in",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-7-44",
@@ -5905,7 +6124,8 @@
       "word": "追跡",
       "reading": "ついせき",
       "meaning": "pursuit",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-7-46",
@@ -5925,7 +6145,8 @@
       "word": "転換",
       "reading": "てんかん",
       "meaning": "convert, divert",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-7-48",
@@ -5935,7 +6156,8 @@
       "word": "当選",
       "reading": "とうせん",
       "meaning": "being elected, winning the prize",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-7-49",
@@ -5975,7 +6197,8 @@
       "word": "同意",
       "reading": "どうい",
       "meaning": "agreement, consent; same meaning",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-7-53",
@@ -5985,7 +6208,8 @@
       "word": "動揺",
       "reading": "どうよう",
       "meaning": "disturbance, unrest, shaking, trembling, pitching, rolling, oscillation, agitation, excitement, commotion",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-7-54",
@@ -6035,7 +6259,8 @@
       "word": "排除",
       "reading": "はいじょ",
       "meaning": "exclusion, removal, rejection",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-7-59",
@@ -6075,7 +6300,8 @@
       "word": "反発",
       "reading": "はんぱつ",
       "meaning": "repelling, rebound, oppose",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-7-63",
@@ -6135,7 +6361,8 @@
       "word": "辟易",
       "reading": "へきえき",
       "meaning": "wince, shrink back, succumbing to, being frightened",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-7-69",
@@ -6205,7 +6432,8 @@
       "word": "免除",
       "reading": "めんじょ",
       "meaning": "exemption, exoneration, discharge",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-7-76",
@@ -6275,7 +6503,8 @@
       "word": "楽観",
       "reading": "らっかん",
       "meaning": "optimism",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-7-83",
@@ -6305,7 +6534,8 @@
       "word": "コンタクト",
       "reading": "コンタクト",
       "meaning": "contact, contact lens",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-7-86",
@@ -6467,7 +6697,8 @@
       "word": "合唱",
       "reading": "がっしょう",
       "meaning": "chorus, singing in a chorus",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-8-13",
@@ -6477,7 +6708,8 @@
       "word": "気兼ね",
       "reading": "きがね",
       "meaning": "hesitance, diffidence, feeling constraint",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-8-14",
@@ -6487,7 +6719,8 @@
       "word": "兼業",
       "reading": "けんぎょう",
       "meaning": "holding two jobs at the same time",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-8-15",
@@ -6497,7 +6730,8 @@
       "word": "兼用",
       "reading": "けんよう",
       "meaning": "multi-use, combined use",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-8-16",
@@ -6507,7 +6741,8 @@
       "word": "公募",
       "reading": "こうぼ",
       "meaning": "public appeal, public contribution",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-8-17",
@@ -6557,7 +6792,8 @@
       "word": "合議",
       "reading": "ごうぎ",
       "meaning": "consultation, conference",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-8-22",
@@ -6597,7 +6833,8 @@
       "word": "失格",
       "reading": "しっかく",
       "meaning": "disqualification, elimination, incapacity (legal)",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-8-26",
@@ -6607,7 +6844,8 @@
       "word": "主演",
       "reading": "しゅえん",
       "meaning": "starring, playing the leading part",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-8-27",
@@ -6627,7 +6865,8 @@
       "word": "照合",
       "reading": "しょうごう",
       "meaning": "check, verification",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-8-29",
@@ -6637,7 +6876,8 @@
       "word": "進化",
       "reading": "しんか",
       "meaning": "evolution, progress",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-8-30",
@@ -6727,7 +6967,8 @@
       "word": "先行",
       "reading": "せんこう",
       "meaning": "preceding, going first",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-8-39",
@@ -6737,7 +6978,8 @@
       "word": "捜索",
       "reading": "そうさく",
       "meaning": "search (esp. for someone or something missing, investigation)",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-8-40",
@@ -6777,7 +7019,8 @@
       "word": "対決",
       "reading": "たいけつ",
       "meaning": "confrontation, showdown",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-8-44",
@@ -6827,7 +7070,8 @@
       "word": "忠告",
       "reading": "ちゅうこく",
       "meaning": "advice, warning",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-8-49",
@@ -6877,7 +7121,8 @@
       "word": "転居",
       "reading": "てんきょ",
       "meaning": "moving, changing residence",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-8-54",
@@ -6887,7 +7132,8 @@
       "word": "逃走",
       "reading": "とうそう",
       "meaning": "flight, desertion, escape",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-8-55",
@@ -6917,7 +7163,8 @@
       "word": "動員",
       "reading": "どういん",
       "meaning": "mobilization",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-8-58",
@@ -6957,7 +7204,8 @@
       "word": "乗り換え",
       "reading": "のりかえ",
       "meaning": "transfer (trains buses etc.)",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-8-62",
@@ -6977,7 +7225,8 @@
       "word": "反乱",
       "reading": "はんらん",
       "meaning": "rebellion, revolt, uprising",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-8-64",
@@ -7007,7 +7256,8 @@
       "word": "微笑",
       "reading": "びしょう",
       "meaning": "smile",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-8-67",
@@ -7097,7 +7347,8 @@
       "word": "麻痺",
       "reading": "まひ",
       "meaning": "paralysis, palsy, numbness",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-8-76",
@@ -7217,7 +7468,8 @@
       "word": "デッサン",
       "reading": "デッサン",
       "meaning": "rough sketch (FRE: dessin)",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-8-88",
@@ -7319,7 +7571,8 @@
       "word": "脚色",
       "reading": "きゃくしょく",
       "meaning": "dramatization (e.g., film",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-9-9",
@@ -7329,7 +7582,8 @@
       "word": "偽造",
       "reading": "ぎぞう",
       "meaning": "forgery, fabrication, counterfeiting",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-9-10",
@@ -7439,7 +7693,8 @@
       "word": "孤立",
       "reading": "こりつ",
       "meaning": "isolation, helplessness",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-9-21",
@@ -7479,7 +7734,8 @@
       "word": "酸化",
       "reading": "さんか",
       "meaning": "oxidation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-9-25",
@@ -7489,7 +7745,8 @@
       "word": "産出",
       "reading": "さんしゅつ",
       "meaning": "yield, produce",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-9-26",
@@ -7549,7 +7806,8 @@
       "word": "昇進",
       "reading": "しょうしん",
       "meaning": "promotion",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-9-32",
@@ -7559,7 +7817,8 @@
       "word": "処罰",
       "reading": "しょばつ",
       "meaning": "punishment",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-9-33",
@@ -7619,7 +7878,8 @@
       "word": "選考",
       "reading": "せんこう",
       "meaning": "selection, screening",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-9-39",
@@ -7629,7 +7889,8 @@
       "word": "全滅",
       "reading": "ぜんめつ",
       "meaning": "annihilation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-9-40",
@@ -7639,7 +7900,8 @@
       "word": "装飾",
       "reading": "そうしょく",
       "meaning": "ornament",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-9-41",
@@ -7659,7 +7921,8 @@
       "word": "体験",
       "reading": "たいけん",
       "meaning": "personal experience",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-9-43",
@@ -7669,7 +7932,8 @@
       "word": "達成",
       "reading": "たっせい",
       "meaning": "achievement",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-9-44",
@@ -7699,7 +7963,8 @@
       "word": "追放",
       "reading": "ついほう",
       "meaning": "exile, banishment",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-9-47",
@@ -7739,7 +8004,8 @@
       "word": "転勤",
       "reading": "てんきん",
       "meaning": "transfer (to another office of a company)",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-9-51",
@@ -7749,7 +8015,8 @@
       "word": "到達",
       "reading": "とうたつ",
       "meaning": "reaching, attaining, arrival",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-9-52",
@@ -7769,7 +8036,8 @@
       "word": "同感",
       "reading": "どうかん",
       "meaning": "agreement, same opinion, same feeling",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-9-54",
@@ -7839,7 +8107,8 @@
       "word": "繁栄",
       "reading": "はんえい",
       "meaning": "prospering, prosperity, flourishing",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-9-61",
@@ -7849,7 +8118,8 @@
       "word": "繁殖",
       "reading": "はんしょく",
       "meaning": "breed, multiply, propagation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-9-62",
@@ -7879,7 +8149,8 @@
       "word": "匹敵",
       "reading": "ひってき",
       "meaning": "comparing with, rival, equal",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-9-65",
@@ -7919,7 +8190,8 @@
       "word": "腐敗",
       "reading": "ふはい",
       "meaning": "decay, depravity",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-9-69",
@@ -7989,7 +8261,8 @@
       "word": "見合い",
       "reading": "みあい",
       "meaning": "formal marriage interview",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-9-76",
@@ -8009,7 +8282,8 @@
       "word": "滅亡",
       "reading": "めつぼう",
       "meaning": "downfall, collapse, destruction",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-9-78",
@@ -8069,7 +8343,8 @@
       "word": "連帯",
       "reading": "れんたい",
       "meaning": "solidarity",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-9-84",
@@ -8099,7 +8374,8 @@
       "word": "セックス",
       "reading": "セックス",
       "meaning": "sex",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-9-87",
@@ -8191,7 +8467,8 @@
       "word": "確信",
       "reading": "かくしん",
       "meaning": "conviction, confidence",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-10-7",
@@ -8281,7 +8558,8 @@
       "word": "協定",
       "reading": "きょうてい",
       "meaning": "arrangement, pact, agreement",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-10-16",
@@ -8291,7 +8569,8 @@
       "word": "勤務",
       "reading": "きんむ",
       "meaning": "service, duty, work",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-10-17",
@@ -8341,7 +8620,8 @@
       "word": "小売",
       "reading": "こうり",
       "meaning": "retail",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-10-22",
@@ -8391,7 +8671,8 @@
       "word": "参照",
       "reading": "さんしょう",
       "meaning": "reference, consultation, consultation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-10-27",
@@ -8421,7 +8702,8 @@
       "word": "嫉妬",
       "reading": "しっと",
       "meaning": "jealousy",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-10-30",
@@ -8451,7 +8733,8 @@
       "word": "奨励",
       "reading": "しょうれい",
       "meaning": "encouragement, promotion",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-10-33",
@@ -8461,7 +8744,8 @@
       "word": "進行",
       "reading": "しんこう",
       "meaning": "advance",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-10-34",
@@ -8491,7 +8775,8 @@
       "word": "上演",
       "reading": "じょうえん",
       "meaning": "art performance",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-10-37",
@@ -8541,7 +8826,8 @@
       "word": "阻止",
       "reading": "そし",
       "meaning": "obstruction, check, hindrance",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-10-42",
@@ -8581,7 +8867,8 @@
       "word": "中断",
       "reading": "ちゅうだん",
       "meaning": "interruption, suspension, break",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-10-46",
@@ -8621,7 +8908,8 @@
       "word": "点検",
       "reading": "てんけん",
       "meaning": "inspection, examination, checking",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-10-50",
@@ -8641,7 +8929,8 @@
       "word": "突破",
       "reading": "とっぱ",
       "meaning": "breaking through, breakthrough, penetration",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-10-52",
@@ -8651,7 +8940,8 @@
       "word": "共稼ぎ",
       "reading": "ともかせぎ",
       "meaning": "working together, (husband and wife) earning a living together",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-10-53",
@@ -8741,7 +9031,8 @@
       "word": "爆破",
       "reading": "ばくは",
       "meaning": "blast, explosion, blow up",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-10-62",
@@ -8771,7 +9062,8 @@
       "word": "封鎖",
       "reading": "ふうさ",
       "meaning": "blockade, freezing (funds)",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-10-65",
@@ -8791,7 +9083,8 @@
       "word": "噴出",
       "reading": "ふんしゅつ",
       "meaning": "spewing, gushing, spouting",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-10-67",
@@ -8811,7 +9104,8 @@
       "word": "閉鎖",
       "reading": "へいさ",
       "meaning": "closing, closure, shutdown",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-10-69",
@@ -8821,7 +9115,8 @@
       "word": "変革",
       "reading": "へんかく",
       "meaning": "change, reform(the) Reformation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-10-70",
@@ -8841,7 +9136,8 @@
       "word": "膨脹",
       "reading": "ぼうちょう",
       "meaning": "expansion, swelling, increase, growth",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-10-72",
@@ -8871,7 +9167,8 @@
       "word": "瞬き",
       "reading": "またたき",
       "meaning": "wink, twinkling (of stars), flicker (of light)",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-10-75",
@@ -8981,7 +9278,8 @@
       "word": "コントロール",
       "reading": "コントロール",
       "meaning": "control",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-10-86",
@@ -9043,7 +9341,8 @@
       "word": "革新",
       "reading": "かくしん",
       "meaning": "reform, innovation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-11-3",
@@ -9093,7 +9392,8 @@
       "word": "概説",
       "reading": "がいせつ",
       "meaning": "general statement, outline",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-11-8",
@@ -9133,7 +9433,8 @@
       "word": "記述",
       "reading": "きじゅつ",
       "meaning": "describing, descriptor",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-11-12",
@@ -9163,7 +9464,8 @@
       "word": "共鳴",
       "reading": "きょうめい",
       "meaning": "resonance, sympathy",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-11-15",
@@ -9233,7 +9535,8 @@
       "word": "拘束",
       "reading": "こうそく",
       "meaning": "restriction, restraint",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-11-22",
@@ -9293,7 +9596,8 @@
       "word": "削減",
       "reading": "さくげん",
       "meaning": "cut, reduction",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-11-28",
@@ -9313,7 +9617,8 @@
       "word": "参上",
       "reading": "さんじょう",
       "meaning": "calling on, visiting",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-11-30",
@@ -9333,7 +9638,8 @@
       "word": "質疑",
       "reading": "しつぎ",
       "meaning": "question",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-11-32",
@@ -9363,7 +9669,8 @@
       "word": "申告",
       "reading": "しんこく",
       "meaning": "report, statement, filing a return, notification",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-11-35",
@@ -9373,7 +9680,8 @@
       "word": "持続",
       "reading": "じぞく",
       "meaning": "continuation, endurance",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-11-36",
@@ -9413,7 +9721,8 @@
       "word": "潜水",
       "reading": "せんすい",
       "meaning": "diving",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-11-40",
@@ -9433,7 +9742,8 @@
       "word": "潜入",
       "reading": "せんにゅう",
       "meaning": "infiltration, sneaking in",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-11-42",
@@ -9463,7 +9773,8 @@
       "word": "待遇",
       "reading": "たいぐう",
       "meaning": "treatment, reception",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-11-45",
@@ -9473,7 +9784,8 @@
       "word": "対処",
       "reading": "たいしょ",
       "meaning": "deal with, cope",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-11-46",
@@ -9533,7 +9845,8 @@
       "word": "陳列",
       "reading": "ちんれつ",
       "meaning": "exhibition, display, show",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-11-52",
@@ -9563,7 +9876,8 @@
       "word": "転校",
       "reading": "てんこう",
       "meaning": "change schools",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-11-55",
@@ -9583,7 +9897,8 @@
       "word": "投入",
       "reading": "とうにゅう",
       "meaning": "throw, investment, making (an electrical circuit)",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-11-57",
@@ -9603,7 +9918,8 @@
       "word": "同居",
       "reading": "どうきょ",
       "meaning": "living together",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-11-59",
@@ -9653,7 +9969,8 @@
       "word": "配給",
       "reading": "はいきゅう",
       "meaning": "distribution (e.g., films, rice",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-11-64",
@@ -9683,7 +10000,8 @@
       "word": "発生",
       "reading": "はっせい",
       "meaning": "outbreak, spring forth, occurrence",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-11-67",
@@ -9753,7 +10071,8 @@
       "word": "返済",
       "reading": "へんさい",
       "meaning": "repayment",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-11-74",
@@ -9945,7 +10264,8 @@
       "word": "感染",
       "reading": "かんせん",
       "meaning": "infection, contagion",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-12-4",
@@ -9975,7 +10295,8 @@
       "word": "規制",
       "reading": "きせい",
       "meaning": "regulation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-12-7",
@@ -10024,7 +10345,8 @@
       "word": "勤労",
       "reading": "きんろう",
       "meaning": "labor, exertion, diligent service",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-12-12",
@@ -10064,7 +10386,8 @@
       "word": "軽蔑",
       "reading": "けいべつ",
       "meaning": "scorn, disdain",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-12-16",
@@ -10154,7 +10477,8 @@
       "word": "賛美",
       "reading": "さんび",
       "meaning": "praise, adoration, glorification",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-12-25",
@@ -10164,7 +10488,8 @@
       "word": "飼育",
       "reading": "しいく",
       "meaning": "breeding, raising, rearing",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-12-26",
@@ -10214,7 +10539,8 @@
       "word": "進出",
       "reading": "しんしゅつ",
       "meaning": "advancement",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-12-31",
@@ -10254,7 +10580,8 @@
       "word": "成熟",
       "reading": "せいじゅく",
       "meaning": "maturity, ripeness",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-12-35",
@@ -10294,7 +10621,8 @@
       "word": "退職",
       "reading": "たいしょく",
       "meaning": "retirement (from office)",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-12-39",
@@ -10314,7 +10642,8 @@
       "word": "代用",
       "reading": "だいよう",
       "meaning": "substitution",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-12-41",
@@ -10324,7 +10653,8 @@
       "word": "中毒",
       "reading": "ちゅうどく",
       "meaning": "poisoning",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-12-42",
@@ -10334,7 +10664,8 @@
       "word": "沈没",
       "reading": "ちんぼつ",
       "meaning": "sinking, foundering",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-12-43",
@@ -10344,7 +10675,8 @@
       "word": "痛感",
       "reading": "つうかん",
       "meaning": "feeling keenly, fully realizing",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-12-44",
@@ -10434,7 +10766,8 @@
       "word": "妊娠",
       "reading": "にんしん",
       "meaning": "conception, pregnancy",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-12-53",
@@ -10514,7 +10847,8 @@
       "word": "発足",
       "reading": "はっそく",
       "meaning": "starting, inauguration",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-12-61",
@@ -10554,7 +10888,8 @@
       "word": "覆面",
       "reading": "ふくめん",
       "meaning": "mask, veil, disguise",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-12-65",
@@ -10564,7 +10899,8 @@
       "word": "武装",
       "reading": "ぶそう",
       "meaning": "arms, armament, armed",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-12-66",
@@ -10584,7 +10920,8 @@
       "word": "返答",
       "reading": "へんとう",
       "meaning": "reply",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-12-68",
@@ -10594,7 +10931,8 @@
       "word": "舗装",
       "reading": "ほそう",
       "meaning": "pavement, road surface",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-12-69",
@@ -10614,7 +10952,8 @@
       "word": "没収",
       "reading": "ぼっしゅう",
       "meaning": "forfeited",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-12-71",
@@ -10624,7 +10963,8 @@
       "word": "没落",
       "reading": "ぼつらく",
       "meaning": "ruin, fall, collapse",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-12-72",
@@ -10734,7 +11074,8 @@
       "word": "朗読",
       "reading": "ろうどく",
       "meaning": "reading aloud, recitation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-12-83",
@@ -10836,7 +11177,8 @@
       "word": "介抱",
       "reading": "かいほう",
       "meaning": "nursing, looking after",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-13-4",
@@ -10846,7 +11188,8 @@
       "word": "確定",
       "reading": "かくてい",
       "meaning": "fixed, decision",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-13-5",
@@ -10906,7 +11249,8 @@
       "word": "寄贈",
       "reading": "きそう",
       "meaning": "donation, presentation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-13-11",
@@ -10936,7 +11280,8 @@
       "word": "休戦",
       "reading": "きゅうせん",
       "meaning": "truce, armistice",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-13-14",
@@ -10956,7 +11301,8 @@
       "word": "議決",
       "reading": "ぎけつ",
       "meaning": "resolution, decision, vote",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-13-16",
@@ -10976,7 +11322,8 @@
       "word": "屈折",
       "reading": "くっせつ",
       "meaning": "bending, indentation, refraction",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-13-18",
@@ -11006,7 +11353,8 @@
       "word": "後悔",
       "reading": "こうかい",
       "meaning": "regret, repentance",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-13-21",
@@ -11036,7 +11384,8 @@
       "word": "固定",
       "reading": "こてい",
       "meaning": "fixation, fixing (e.g., salary, capital)",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-13-24",
@@ -11046,7 +11395,8 @@
       "word": "栽培",
       "reading": "さいばい",
       "meaning": "cultivation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-13-25",
@@ -11096,7 +11446,8 @@
       "word": "取材",
       "reading": "しゅざい",
       "meaning": "coverage, collecting data",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-13-30",
@@ -11106,7 +11457,8 @@
       "word": "照明",
       "reading": "しょうめい",
       "meaning": "illumination",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-13-31",
@@ -11126,7 +11478,8 @@
       "word": "辞退",
       "reading": "じたい",
       "meaning": "refusal",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-13-33",
@@ -11206,7 +11559,8 @@
       "word": "退治",
       "reading": "たいじ",
       "meaning": "extermination",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-13-41",
@@ -11236,7 +11590,8 @@
       "word": "打開",
       "reading": "だかい",
       "meaning": "solution, breakthrough",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-13-44",
@@ -11256,7 +11611,8 @@
       "word": "墜落",
       "reading": "ついらく",
       "meaning": "falling, crashing",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-13-46",
@@ -11296,7 +11652,8 @@
       "word": "逃亡",
       "reading": "とうぼう",
       "meaning": "escape",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-13-50",
@@ -11326,7 +11683,8 @@
       "word": "同情",
       "reading": "どうじょう",
       "meaning": "sympathy, compassion, sympathize",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-13-53",
@@ -11446,7 +11804,8 @@
       "word": "沸騰",
       "reading": "ふっとう",
       "meaning": "boiling, seething",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-13-65",
@@ -11466,7 +11825,8 @@
       "word": "変動",
       "reading": "へんどう",
       "meaning": "change, fluctuation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-13-67",
@@ -11576,7 +11936,8 @@
       "word": "立法",
       "reading": "りっぽう",
       "meaning": "legislation, lawmaking",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-13-78",
@@ -11596,7 +11957,8 @@
       "word": "老衰",
       "reading": "ろうすい",
       "meaning": "senility, senile decay",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-13-80",
@@ -11606,7 +11968,8 @@
       "word": "論議",
       "reading": "ろんぎ",
       "meaning": "discussion",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-13-81",
@@ -11688,7 +12051,8 @@
       "word": "閲覧",
       "reading": "えつらん",
       "meaning": "inspection, reference, browse",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-14-3",
@@ -11698,7 +12062,8 @@
       "word": "回覧",
       "reading": "かいらん",
       "meaning": "circulation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-14-4",
@@ -11718,7 +12083,8 @@
       "word": "観覧",
       "reading": "かんらん",
       "meaning": "viewing",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-14-6",
@@ -11748,7 +12114,8 @@
       "word": "局限",
       "reading": "きょくげん",
       "meaning": "limit, localize",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-14-9",
@@ -11778,7 +12145,8 @@
       "word": "傾斜",
       "reading": "けいしゃ",
       "meaning": "inclination, slope, dip",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-14-12",
@@ -11948,7 +12316,8 @@
       "word": "承諾",
       "reading": "しょうだく",
       "meaning": "consent, agreement",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-14-29",
@@ -11958,7 +12327,8 @@
       "word": "勝利",
       "reading": "しょうり",
       "meaning": "victory, triumph, win",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-14-30",
@@ -11998,7 +12368,8 @@
       "word": "徐行",
       "reading": "じょこう",
       "meaning": "going slowly",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-14-34",
@@ -12088,7 +12459,8 @@
       "word": "対談",
       "reading": "たいだん",
       "meaning": "talk, dialogue",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-14-43",
@@ -12178,7 +12550,8 @@
       "word": "手当て",
       "reading": "てあて",
       "meaning": "allowance, compensation, treatment, medical care",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-14-52",
@@ -12198,7 +12571,8 @@
       "word": "冬眠",
       "reading": "とうみん",
       "meaning": "hibernation, winter sleep",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-14-54",
@@ -12388,7 +12762,8 @@
       "word": "妨害",
       "reading": "ぼうがい",
       "meaning": "disturbance, obstruction, interference",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-14-73",
@@ -12478,7 +12853,8 @@
       "word": "浪費",
       "reading": "ろうひ",
       "meaning": "waste, extravagance",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-14-82",
@@ -12610,7 +12986,8 @@
       "word": "開拓",
       "reading": "かいたく",
       "meaning": "cultivation, pioneer",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-15-6",
@@ -12709,7 +13086,8 @@
       "word": "居住",
       "reading": "きょじゅう",
       "meaning": "residence",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-15-16",
@@ -12779,7 +13157,8 @@
       "word": "工作",
       "reading": "こうさく",
       "meaning": "handicraft, maneuvering",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-15-23",
@@ -12909,7 +13288,8 @@
       "word": "心中",
       "reading": "しんじゅう",
       "meaning": "double suicide",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-15-36",
@@ -12919,7 +13299,8 @@
       "word": "進呈",
       "reading": "しんてい",
       "meaning": "presentation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-15-37",
@@ -12949,7 +13330,8 @@
       "word": "実践",
       "reading": "じっせん",
       "meaning": "practice, put into practice",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-15-40",
@@ -12989,7 +13371,8 @@
       "word": "征服",
       "reading": "せいふく",
       "meaning": "conquest, subjugation, overcoming",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-15-44",
@@ -12999,7 +13382,8 @@
       "word": "声明",
       "reading": "せいめい",
       "meaning": "declaration, statement, proclamation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-15-45",
@@ -13009,7 +13393,8 @@
       "word": "先着",
       "reading": "せんちゃく",
       "meaning": "first arrival",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-15-46",
@@ -13019,7 +13404,8 @@
       "word": "遭難",
       "reading": "そうなん",
       "meaning": "disaster, shipwreck, accident",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-15-47",
@@ -13159,7 +13545,8 @@
       "word": "登録",
       "reading": "とうろく",
       "meaning": "registration, register, record",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-15-61",
@@ -13179,7 +13566,8 @@
       "word": "同調",
       "reading": "どうちょう",
       "meaning": "sympathy, agree with, alignment",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-15-63",
@@ -13239,7 +13627,8 @@
       "word": "拝借",
       "reading": "はいしゃく",
       "meaning": "(humble) (polite) borrowing",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-15-69",
@@ -13249,7 +13638,8 @@
       "word": "発育",
       "reading": "はついく",
       "meaning": "(physical) growth, development",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-15-70",
@@ -13359,7 +13749,8 @@
       "word": "野生",
       "reading": "やせい",
       "meaning": "wild",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-15-81",
@@ -13601,7 +13992,8 @@
       "word": "起伏",
       "reading": "きふく",
       "meaning": "undulation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-16-16",
@@ -13621,7 +14013,8 @@
       "word": "拒絶",
       "reading": "きょぜつ",
       "meaning": "refusal, rejection",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-16-18",
@@ -13631,7 +14024,8 @@
       "word": "逆転",
       "reading": "ぎゃくてん",
       "meaning": "(sudden) change, reversal, turn-around",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-16-19",
@@ -13671,7 +14065,8 @@
       "word": "耕作",
       "reading": "こうさく",
       "meaning": "cultivation, farming",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-16-23",
@@ -13681,7 +14076,8 @@
       "word": "降伏",
       "reading": "こうふく",
       "meaning": "capitulation, surrender, submission",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-16-24",
@@ -13731,7 +14127,8 @@
       "word": "指図",
       "reading": "さしず",
       "meaning": "instruction, mandate",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-16-29",
@@ -13821,7 +14218,8 @@
       "word": "上陸",
       "reading": "じょうりく",
       "meaning": "landing, disembarkation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-16-38",
@@ -13871,7 +14269,8 @@
       "word": "対比",
       "reading": "たいひ",
       "meaning": "contrast, comparison",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-16-43",
@@ -13901,7 +14300,8 @@
       "word": "断言",
       "reading": "だんげん",
       "meaning": "assertion, declaration, affirmation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-16-46",
@@ -13921,7 +14321,8 @@
       "word": "中和",
       "reading": "ちゅうわ",
       "meaning": "neutralize, counteract",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-16-48",
@@ -13941,7 +14342,8 @@
       "word": "停滞",
       "reading": "ていたい",
       "meaning": "stagnation, tie-up, congestion, retention",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-16-50",
@@ -13951,7 +14353,8 @@
       "word": "転転",
       "reading": "てんてん",
       "meaning": "rolling about, moving from place to place, being passed around repeatedly",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-16-51",
@@ -14021,7 +14424,8 @@
       "word": "値引き",
       "reading": "ねびき",
       "meaning": "price reduction, discount",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-16-58",
@@ -14031,7 +14435,8 @@
       "word": "敗戦",
       "reading": "はいせん",
       "meaning": "defeat, losing a war",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-16-59",
@@ -14041,7 +14446,8 @@
       "word": "発言",
       "reading": "はつげん",
       "meaning": "utterance, speech, proposal",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-16-60",
@@ -14141,7 +14547,8 @@
       "word": "奉仕",
       "reading": "ほうし",
       "meaning": "attendance, service",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-16-70",
@@ -14151,7 +14558,8 @@
       "word": "防火",
       "reading": "ぼうか",
       "meaning": "fire prevention, fire fighting, fire proof",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-16-71",
@@ -14241,7 +14649,8 @@
       "word": "要望",
       "reading": "ようぼう",
       "meaning": "demand for, request",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-16-80",
@@ -14251,7 +14660,8 @@
       "word": "略奪",
       "reading": "りゃくだつ",
       "meaning": "pillage, looting, robbery",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-16-81",
@@ -14363,7 +14773,8 @@
       "word": "運搬",
       "reading": "うんぱん",
       "meaning": "transport, carriage",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-17-3",
@@ -14433,7 +14844,8 @@
       "word": "改良",
       "reading": "かいりょう",
       "meaning": "improvement, reform",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-17-10",
@@ -14443,7 +14855,8 @@
       "word": "確立",
       "reading": "かくりつ",
       "meaning": "establishment",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-17-11",
@@ -14493,7 +14906,8 @@
       "word": "該当",
       "reading": "がいとう",
       "meaning": "corresponding, answering to, coming under",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-17-16",
@@ -14523,7 +14937,8 @@
       "word": "窮乏",
       "reading": "きゅうぼう",
       "meaning": "poverty",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-17-19",
@@ -14553,7 +14968,8 @@
       "word": "拒否",
       "reading": "きょひ",
       "meaning": "denial, rejection, refusal",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-17-22",
@@ -14603,7 +15019,8 @@
       "word": "欠乏",
       "reading": "けつぼう",
       "meaning": "shortage",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-17-27",
@@ -14623,7 +15040,8 @@
       "word": "講習",
       "reading": "こうしゅう",
       "meaning": "short course, training",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-17-29",
@@ -14633,7 +15051,8 @@
       "word": "告白",
       "reading": "こくはく",
       "meaning": "confession, acknowledgment",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-17-30",
@@ -14643,7 +15062,8 @@
       "word": "再会",
       "reading": "さいかい",
       "meaning": "meeting again, reunion",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-17-31",
@@ -14703,7 +15123,8 @@
       "word": "出血",
       "reading": "しゅっけつ",
       "meaning": "bleeding",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-17-37",
@@ -14723,7 +15144,8 @@
       "word": "新築",
       "reading": "しんちく",
       "meaning": "new building, new construction",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-17-39",
@@ -14743,7 +15165,8 @@
       "word": "蒸留",
       "reading": "じょうりゅう",
       "meaning": "distillation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-17-41",
@@ -14763,7 +15186,8 @@
       "word": "制約",
       "reading": "せいやく",
       "meaning": "limitation, constraints",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-17-43",
@@ -14773,7 +15197,8 @@
       "word": "専用",
       "reading": "せんよう",
       "meaning": "exclusive use, personal use",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-17-44",
@@ -14943,7 +15368,8 @@
       "word": "根回し",
       "reading": "ねまわし",
       "meaning": "making necessary arrangements",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-17-61",
@@ -14953,7 +15379,8 @@
       "word": "配置",
       "reading": "はいち",
       "meaning": "arrangement (of resources), disposition",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-17-62",
@@ -14963,7 +15390,8 @@
       "word": "発病",
       "reading": "はつびょう",
       "meaning": "attack, to become sick",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-17-63",
@@ -14983,7 +15411,8 @@
       "word": "避難",
       "reading": "ひなん",
       "meaning": "taking refuge, finding shelter",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-17-65",
@@ -15003,7 +15432,8 @@
       "word": "複合",
       "reading": "ふくごう",
       "meaning": "composite, complex",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-17-67",
@@ -15013,7 +15443,8 @@
       "word": "赴任",
       "reading": "ふにん",
       "meaning": "(proceeding to) new appointment",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-17-68",
@@ -15113,7 +15544,8 @@
       "word": "予感",
       "reading": "よかん",
       "meaning": "presentiment, premonition",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-17-78",
@@ -15295,7 +15727,8 @@
       "word": "改訂",
       "reading": "かいてい",
       "meaning": "revision",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-18-10",
@@ -15385,7 +15818,8 @@
       "word": "許容",
       "reading": "きょよう",
       "meaning": "permission, pardon",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-18-19",
@@ -15425,7 +15859,8 @@
       "word": "決行",
       "reading": "けっこう",
       "meaning": "doing (with resolve), carrying out (i.e. a plan)",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-18-23",
@@ -15435,7 +15870,8 @@
       "word": "現像",
       "reading": "げんぞう",
       "meaning": "developing (film)",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-18-24",
@@ -15445,7 +15881,8 @@
       "word": "行進",
       "reading": "こうしん",
       "meaning": "march, parade",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-18-25",
@@ -15505,7 +15942,8 @@
       "word": "細工",
       "reading": "さいく",
       "meaning": "work, craftsmanship, trick",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-18-31",
@@ -15555,7 +15993,8 @@
       "word": "出社",
       "reading": "しゅっしゃ",
       "meaning": "come to work",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-18-36",
@@ -15615,7 +16054,8 @@
       "word": "除外",
       "reading": "じょがい",
       "meaning": "exception, exclusion",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-18-42",
@@ -15655,7 +16095,8 @@
       "word": "占領",
       "reading": "せんりょう",
       "meaning": "occupation, possession, have a room to oneself",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-18-46",
@@ -15745,7 +16186,8 @@
       "word": "訂正",
       "reading": "ていせい",
       "meaning": "correction, revision",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-18-55",
@@ -15765,7 +16207,8 @@
       "word": "転任",
       "reading": "てんにん",
       "meaning": "change of post",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-18-57",
@@ -15795,7 +16238,8 @@
       "word": "共働き",
       "reading": "ともばたらき",
       "meaning": "dual income (husband and wife both working)",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-18-60",
@@ -15865,7 +16309,8 @@
       "word": "配布",
       "reading": "はいふ",
       "meaning": "distribution",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-18-67",
@@ -15875,7 +16320,8 @@
       "word": "発芽",
       "reading": "はつが",
       "meaning": "germination",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-18-68",
@@ -16025,7 +16471,8 @@
       "word": "流通",
       "reading": "りゅうつう",
       "meaning": "circulation of money or goods, distribution",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-18-83",
@@ -16127,7 +16574,8 @@
       "word": "一敗",
       "reading": "いっぱい",
       "meaning": "one defeat",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-19-4",
@@ -16167,7 +16615,8 @@
       "word": "演習",
       "reading": "えんしゅう",
       "meaning": "practice, exercises, manoeuvers",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-19-8",
@@ -16257,7 +16706,8 @@
       "word": "関与",
       "reading": "かんよ",
       "meaning": "participation, taking part in",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-19-17",
@@ -16287,7 +16737,8 @@
       "word": "共感",
       "reading": "きょうかん",
       "meaning": "sympathy, response",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-19-20",
@@ -16297,7 +16748,8 @@
       "word": "寄与",
       "reading": "きよ",
       "meaning": "contribution, service",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-19-21",
@@ -16337,7 +16789,8 @@
       "word": "限定",
       "reading": "げんてい",
       "meaning": "limit, restriction",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-19-25",
@@ -16397,7 +16850,8 @@
       "word": "採掘",
       "reading": "さいくつ",
       "meaning": "mining",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-19-31",
@@ -16427,7 +16881,8 @@
       "word": "錯覚",
       "reading": "さっかく",
       "meaning": "optical illusion, hallucination",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-19-34",
@@ -16467,7 +16922,8 @@
       "word": "出生",
       "reading": "しゅっしょう",
       "meaning": "birth",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-19-38",
@@ -16477,7 +16933,8 @@
       "word": "所在",
       "reading": "しょざい",
       "meaning": "whereabouts",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-19-39",
@@ -16497,7 +16954,8 @@
       "word": "自転",
       "reading": "じてん",
       "meaning": "rotation, spin",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-19-41",
@@ -16507,7 +16965,8 @@
       "word": "助言",
       "reading": "じょげん",
       "meaning": "advice, suggestion",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-19-42",
@@ -16577,7 +17036,8 @@
       "word": "待望",
       "reading": "たいぼう",
       "meaning": "long-expected, waiting",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-19-49",
@@ -16657,7 +17117,8 @@
       "word": "転落",
       "reading": "てんらく",
       "meaning": "fall, degradation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-19-57",
@@ -16687,7 +17148,8 @@
       "word": "導入",
       "reading": "どうにゅう",
       "meaning": "introduction, bringing in, leading in",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-19-60",
@@ -16747,7 +17209,8 @@
       "word": "配分",
       "reading": "はいぶん",
       "meaning": "distribution, allotment",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-19-66",
@@ -16797,7 +17260,8 @@
       "word": "侮辱",
       "reading": "ぶじょく",
       "meaning": "insult, contempt, slight",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-19-71",
@@ -16827,7 +17291,8 @@
       "word": "放出",
       "reading": "ほうしゅつ",
       "meaning": "release, emit",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-19-74",
@@ -16977,7 +17442,8 @@
       "word": "ボイコット",
       "reading": "ボイコット",
       "meaning": "boycott",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-19-89",
@@ -17019,7 +17485,8 @@
       "word": "一変",
       "reading": "いっぺん",
       "meaning": "complete change",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-20-4",
@@ -17079,7 +17546,8 @@
       "word": "演出",
       "reading": "えんしゅつ",
       "meaning": "production (erg. play, direction)",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-20-10",
@@ -17119,7 +17587,8 @@
       "word": "改悪",
       "reading": "かいあく",
       "meaning": "deterioration, changing for the worse",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-20-14",
@@ -17218,7 +17687,8 @@
       "word": "共学",
       "reading": "きょうがく",
       "meaning": "coeducation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-20-24",
@@ -17278,7 +17748,8 @@
       "word": "口述",
       "reading": "こうじゅつ",
       "meaning": "verbal statement",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-20-30",
@@ -17318,7 +17789,8 @@
       "word": "採決",
       "reading": "さいけつ",
       "meaning": "vote, roll call",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-20-34",
@@ -17348,7 +17820,8 @@
       "word": "思考",
       "reading": "しこう",
       "meaning": "thought",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-20-37",
@@ -17368,7 +17841,8 @@
       "word": "出世",
       "reading": "しゅっせ",
       "meaning": "promotion, successful career, eminence",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-20-39",
@@ -17378,7 +17852,8 @@
       "word": "所持",
       "reading": "しょじ",
       "meaning": "possession, owning",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-20-40",
@@ -17388,7 +17863,8 @@
       "word": "振動",
       "reading": "しんどう",
       "meaning": "oscillation, vibration",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-20-41",
@@ -17458,7 +17934,8 @@
       "word": "対面",
       "reading": "たいめん",
       "meaning": "interview, meeting",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-20-48",
@@ -17488,7 +17965,8 @@
       "word": "窒息",
       "reading": "ちっそく",
       "meaning": "suffocation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-20-51",
@@ -17518,7 +17996,8 @@
       "word": "調印",
       "reading": "ちょういん",
       "meaning": "signature, sign, sealing",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-20-54",
@@ -17578,7 +18057,8 @@
       "word": "同封",
       "reading": "どうふう",
       "meaning": "enclosure (e.g., in a letter)",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-20-60",
@@ -17618,7 +18098,8 @@
       "word": "配列",
       "reading": "はいれつ",
       "meaning": "arrangement, array (programming)",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-20-64",
@@ -17657,7 +18138,8 @@
       "word": "悲観",
       "reading": "ひかん",
       "meaning": "pessimism, disappointment",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-20-68",
@@ -17677,7 +18159,8 @@
       "word": "布告",
       "reading": "ふこく",
       "meaning": "edict, ordinance, proclamation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-20-70",
@@ -17707,7 +18190,8 @@
       "word": "飽和",
       "reading": "ほうわ",
       "meaning": "saturation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-20-73",
@@ -17827,7 +18311,8 @@
       "word": "カット",
       "reading": "カット",
       "meaning": "cut, cutting",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-20-85",
@@ -17919,7 +18404,8 @@
       "word": "意図",
       "reading": "いと",
       "meaning": "intention, aim, design",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-21-5",
@@ -17949,7 +18435,8 @@
       "word": "運営",
       "reading": "うんえい",
       "meaning": "management, administration, operation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-21-8",
@@ -18089,7 +18576,8 @@
       "word": "規定",
       "reading": "きてい",
       "meaning": "regulation, provisions",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-21-22",
@@ -18099,7 +18587,8 @@
       "word": "協議",
       "reading": "きょうぎ",
       "meaning": "conference, consultation, discussion, negotiation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-21-23",
@@ -18119,7 +18608,8 @@
       "word": "均衡",
       "reading": "きんこう",
       "meaning": "equilibrium, balance",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-21-25",
@@ -18149,7 +18639,8 @@
       "word": "決意",
       "reading": "けつい",
       "meaning": "decision, determination",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-21-28",
@@ -18159,7 +18650,8 @@
       "word": "減点",
       "reading": "げんてん",
       "meaning": "subtract, give a demerit",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-21-29",
@@ -18169,7 +18661,8 @@
       "word": "向上",
       "reading": "こうじょう",
       "meaning": "rise, improvement, progress",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-21-30",
@@ -18199,7 +18692,8 @@
       "word": "再建",
       "reading": "さいけん",
       "meaning": "(temple or shrine) rebuilding",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-21-33",
@@ -18249,7 +18743,8 @@
       "word": "始末",
       "reading": "しまつ",
       "meaning": "disposal; cleaning up afterwards",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-21-38",
@@ -18259,7 +18754,8 @@
       "word": "出費",
       "reading": "しゅっぴ",
       "meaning": "expenses, disbursements",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-21-39",
@@ -18269,7 +18765,8 @@
       "word": "処置",
       "reading": "しょち",
       "meaning": "treatment",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-21-40",
@@ -18279,7 +18776,8 @@
       "word": "信任",
       "reading": "しんにん",
       "meaning": "trust, confidence, credence",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-21-41",
@@ -18509,7 +19007,8 @@
       "word": "話し合い",
       "reading": "はなしあい",
       "meaning": "discussion, conference",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-21-64",
@@ -18559,7 +19058,8 @@
       "word": "憤慨",
       "reading": "ふんがい",
       "meaning": "indignation, resentment",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-21-69",
@@ -18588,7 +19088,8 @@
       "word": "紡績",
       "reading": "ぼうせき",
       "meaning": "spinning",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-21-72",
@@ -18688,7 +19189,8 @@
       "word": "了解",
       "reading": "りょうかい",
       "meaning": "comprehension, consent, understanding",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-21-82",
@@ -18780,7 +19282,8 @@
       "word": "家出",
       "reading": "いえで",
       "meaning": "running away from home",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-22-3",
@@ -18790,7 +19293,8 @@
       "word": "移行",
       "reading": "いこう",
       "meaning": "switching over to",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-22-4",
@@ -18800,7 +19304,8 @@
       "word": "一別",
       "reading": "いちべつ",
       "meaning": "parting",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-22-5",
@@ -18889,7 +19394,8 @@
       "word": "改革",
       "reading": "かいかく",
       "meaning": "reform, reformation, innovation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-22-14",
@@ -18909,7 +19415,8 @@
       "word": "解剖",
       "reading": "かいぼう",
       "meaning": "dissection, autopsy",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-22-16",
@@ -18999,7 +19506,8 @@
       "word": "教訓",
       "reading": "きょうくん",
       "meaning": "lesson, precept, moral instruction",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-22-25",
@@ -19009,7 +19517,8 @@
       "word": "享受",
       "reading": "きょうじゅ",
       "meaning": "reception, acceptance, enjoyment, being given",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-22-26",
@@ -19059,7 +19568,8 @@
       "word": "群集",
       "reading": "ぐんしゅう",
       "meaning": "(social) group, crowd, mob",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-22-31",
@@ -19069,7 +19579,8 @@
       "word": "決議",
       "reading": "けつぎ",
       "meaning": "resolution, vote, decision",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-22-32",
@@ -19119,7 +19630,8 @@
       "word": "再現",
       "reading": "さいげん",
       "meaning": "reproduction, return, revival",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-22-37",
@@ -19149,7 +19661,8 @@
       "word": "刺繍",
       "reading": "ししゅう",
       "meaning": "embroidery",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-22-40",
@@ -19179,7 +19692,8 @@
       "word": "出品",
       "reading": "しゅっぴん",
       "meaning": "exhibit, display",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-22-43",
@@ -19199,7 +19713,8 @@
       "word": "辛抱",
       "reading": "しんぼう",
       "meaning": "patience, endurance",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-22-45",
@@ -19239,7 +19754,8 @@
       "word": "生育",
       "reading": "せいいく",
       "meaning": "growth, development, breeding",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-22-49",
@@ -19269,7 +19785,8 @@
       "word": "絶望",
       "reading": "ぜつぼう",
       "meaning": "despair, hopelessness",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-22-52",
@@ -19299,7 +19816,8 @@
       "word": "対話",
       "reading": "たいわ",
       "meaning": "conversation, dialogue",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-22-55",
@@ -19429,7 +19947,8 @@
       "word": "燃焼",
       "reading": "ねんしょう",
       "meaning": "burning, combustion",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-22-68",
@@ -19499,7 +20018,8 @@
       "word": "放置",
       "reading": "ほうち",
       "meaning": "leave as is, leave alone, neglect",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-22-75",
@@ -19509,7 +20029,8 @@
       "word": "募金",
       "reading": "ぼきん",
       "meaning": "fund-raising, collection of funds",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-22-76",
@@ -19569,7 +20090,8 @@
       "word": "予想",
       "reading": "よそう",
       "meaning": "expectation, anticipation, prediction, forecast",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-22-82",
@@ -19599,7 +20121,8 @@
       "word": "カムバック",
       "reading": "カムバック",
       "meaning": "comeback",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-22-85",
@@ -19741,7 +20264,8 @@
       "word": "運送",
       "reading": "うんそう",
       "meaning": "shipping, freight",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-23-10",
@@ -19781,7 +20305,8 @@
       "word": "おまけ",
       "reading": "おまけ",
       "meaning": "1. a discount, a prize, 2. something additional, bonus, an extra, 3. an exaggeration",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-23-14",
@@ -19791,7 +20316,8 @@
       "word": "会見",
       "reading": "かいけん",
       "meaning": "interview, conference",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-23-15",
@@ -19821,7 +20347,8 @@
       "word": "加工",
       "reading": "かこう",
       "meaning": "manufacturing, processing, treatment",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-23-18",
@@ -19930,7 +20457,8 @@
       "word": "決断",
       "reading": "けつだん",
       "meaning": "decision, determination",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-23-29",
@@ -20020,7 +20548,8 @@
       "word": "雑談",
       "reading": "ざつだん",
       "meaning": "chatting, idle talk",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-23-38",
@@ -20030,7 +20559,8 @@
       "word": "指示",
       "reading": "しじ",
       "meaning": "indication, instruction, directions",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-23-39",
@@ -20050,7 +20580,8 @@
       "word": "出演",
       "reading": "しゅつえん",
       "meaning": "leading performer, stage appearance",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-23-41",
@@ -20090,7 +20621,8 @@
       "word": "自立",
       "reading": "じりつ",
       "meaning": "independence, self-reliance",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-23-45",
@@ -20100,7 +20632,8 @@
       "word": "崇拝",
       "reading": "すうはい",
       "meaning": "worship, adoration",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-23-46",
@@ -20110,7 +20643,8 @@
       "word": "正解",
       "reading": "せいかい",
       "meaning": "correct, right answer, solution",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-23-47",
@@ -20190,7 +20724,8 @@
       "word": "調停",
       "reading": "ちょうてい",
       "meaning": "arbitration, conciliation, mediation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-23-55",
@@ -20360,7 +20895,8 @@
       "word": "分業",
       "reading": "ぶんぎょう",
       "meaning": "division of labor, specialization, assembly-line production",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-23-72",
@@ -20370,7 +20906,8 @@
       "word": "変遷",
       "reading": "へんせん",
       "meaning": "change, transition, vicissitudes",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-23-73",
@@ -20450,7 +20987,8 @@
       "word": "優越",
       "reading": "ゆうえつ",
       "meaning": "supremacy, predominance, being superior to",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-23-81",
@@ -20460,7 +20998,8 @@
       "word": "余所見",
       "reading": "よそみ",
       "meaning": "looking away, looking aside",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-23-82",
@@ -20480,7 +21019,8 @@
       "word": "割り算",
       "reading": "わりざん",
       "meaning": "division (math)",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-23-84",
@@ -20601,7 +21141,8 @@
       "word": "一目",
       "reading": "いちもく",
       "meaning": "a glance, a look, a glimpse",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-24-7",
@@ -20711,7 +21252,8 @@
       "word": "介護",
       "reading": "かいご",
       "meaning": "nursing",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-24-18",
@@ -20731,7 +21273,8 @@
       "word": "化合",
       "reading": "かごう",
       "meaning": "chemical combination",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-24-20",
@@ -20741,7 +21284,8 @@
       "word": "加入",
       "reading": "かにゅう",
       "meaning": "becoming a member, admission",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-24-21",
@@ -20801,7 +21345,8 @@
       "word": "強行",
       "reading": "きょうこう",
       "meaning": "forcing, enforcement",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-24-27",
@@ -20861,7 +21406,8 @@
       "word": "下痢",
       "reading": "げり",
       "meaning": "diarrhea",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-24-33",
@@ -20881,7 +21427,8 @@
       "word": "構想",
       "reading": "こうそう",
       "meaning": "plan, plot, idea, conception",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-24-35",
@@ -20901,7 +21448,8 @@
       "word": "雇用",
       "reading": "こよう",
       "meaning": "employment (long term), hire",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-24-37",
@@ -20911,7 +21459,8 @@
       "word": "採集",
       "reading": "さいしゅう",
       "meaning": "collecting, gathering",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-24-38",
@@ -20941,7 +21490,8 @@
       "word": "支持",
       "reading": "しじ",
       "meaning": "support",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-24-41",
@@ -20961,7 +21511,8 @@
       "word": "出題",
       "reading": "しゅつだい",
       "meaning": "proposing a question",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-24-43",
@@ -21041,7 +21592,8 @@
       "word": "全快",
       "reading": "ぜんかい",
       "meaning": "complete recovery of health",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-24-51",
@@ -21081,7 +21633,8 @@
       "word": "蓄積",
       "reading": "ちくせき",
       "meaning": "accumulation, accumulate, store",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-24-55",
@@ -21241,7 +21794,8 @@
       "word": "日焼け",
       "reading": "ひやけ",
       "meaning": "sunburn",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-24-71",
@@ -21251,7 +21805,8 @@
       "word": "負担",
       "reading": "ふたん",
       "meaning": "burden; load",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-24-72",
@@ -21633,7 +22188,8 @@
       "word": "回収",
       "reading": "かいしゅう",
       "meaning": "collection, recovery",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-25-21",
@@ -21663,7 +22219,8 @@
       "word": "予言",
       "reading": "かねごと",
       "meaning": "prediction, promise, prognostication",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-25-24",
@@ -21773,7 +22330,8 @@
       "word": "後退",
       "reading": "こうたい",
       "meaning": "retreat, backspace",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-25-35",
@@ -21803,7 +22361,8 @@
       "word": "再生",
       "reading": "さいせい",
       "meaning": "playback, regeneration, resuscitation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-25-38",
@@ -21853,7 +22412,8 @@
       "word": "出動",
       "reading": "しゅつどう",
       "meaning": "mobilization, action",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-25-43",
@@ -21863,7 +22423,8 @@
       "word": "書評",
       "reading": "しょひょう",
       "meaning": "book review",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-25-44",
@@ -21923,7 +22484,8 @@
       "word": "切開",
       "reading": "せっかい",
       "meaning": "opening up, cutting through",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-25-50",
@@ -21943,7 +22505,8 @@
       "word": "存続",
       "reading": "そんぞく",
       "meaning": "duration, continuance",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-25-52",
@@ -21983,7 +22546,8 @@
       "word": "調和",
       "reading": "ちょうわ",
       "meaning": "harmony",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-25-56",
@@ -22013,7 +22577,8 @@
       "word": "出直し",
       "reading": "でなおし",
       "meaning": "adjustment, touch up",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-25-59",
@@ -22023,7 +22588,8 @@
       "word": "特集",
       "reading": "とくしゅう",
       "meaning": "feature (e.g., newspaper, special edition, report)",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-25-60",
@@ -22063,7 +22629,8 @@
       "word": "荷造り",
       "reading": "にづくり",
       "meaning": "packing, baling, crating",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-25-64",
@@ -22133,7 +22700,8 @@
       "word": "分散",
       "reading": "ぶんさん",
       "meaning": "dispersion, decentralization, variance (statistics)",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-25-71",
@@ -22153,7 +22721,8 @@
       "word": "補給",
       "reading": "ほきゅう",
       "meaning": "supply, supplying, replenishment",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-25-73",
@@ -22385,7 +22954,8 @@
       "word": "暗殺",
       "reading": "あんさつ",
       "meaning": "assassination",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-26-8",
@@ -22405,7 +22975,8 @@
       "word": "移住",
       "reading": "いじゅう",
       "meaning": "migration, immigration",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-26-10",
@@ -22504,7 +23075,8 @@
       "word": "解除",
       "reading": "かいじょ",
       "meaning": "cancellation, release, cancel",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-26-20",
@@ -22534,7 +23106,8 @@
       "word": "下番",
       "reading": "かばん",
       "meaning": "going off duty",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-26-23",
@@ -22564,7 +23137,8 @@
       "word": "帰京",
       "reading": "ききょう",
       "meaning": "returning to Tokyo",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-26-26",
@@ -22663,7 +23237,8 @@
       "word": "混血",
       "reading": "こんけつ",
       "meaning": "mixed race, mixed parentage",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-26-36",
@@ -22673,7 +23248,8 @@
       "word": "再発",
       "reading": "さいはつ",
       "meaning": "return, relapse, reoccurrence",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-26-37",
@@ -22743,7 +23319,8 @@
       "word": "主導",
       "reading": "しゅどう",
       "meaning": "main leadership",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-26-44",
@@ -22753,7 +23330,8 @@
       "word": "処分",
       "reading": "しょぶん",
       "meaning": "disposal, dealing, punishment",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-26-45",
@@ -22763,7 +23341,8 @@
       "word": "自覚",
       "reading": "じかく",
       "meaning": "self-conscious",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-26-46",
@@ -22793,7 +23372,8 @@
       "word": "清算",
       "reading": "せいさん",
       "meaning": "liquidation, settlement",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-26-49",
@@ -22803,7 +23383,8 @@
       "word": "接触",
       "reading": "せっしょく",
       "meaning": "touch, contact",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-26-50",
@@ -22833,7 +23414,8 @@
       "word": "焚火",
       "reading": "たきび",
       "meaning": "(open) fire",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-26-53",
@@ -22883,7 +23465,8 @@
       "word": "手配",
       "reading": "てはい",
       "meaning": "arrangement, search (by police)",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-26-58",
@@ -22903,7 +23486,8 @@
       "word": "得点",
       "reading": "とくてん",
       "meaning": "score, points made",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-26-60",
@@ -23003,7 +23587,8 @@
       "word": "復活",
       "reading": "ふっかつ",
       "meaning": "revival (e.g., musical), restoration",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-26-70",
@@ -23023,7 +23608,8 @@
       "word": "補強",
       "reading": "ほきょう",
       "meaning": "reinforcement",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-26-72",
@@ -23123,7 +23709,8 @@
       "word": "了承",
       "reading": "りょうしょう",
       "meaning": "acknowledgment, understanding",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-26-82",
@@ -23143,7 +23730,8 @@
       "word": "カンニング",
       "reading": "カンニング",
       "meaning": "cunning, cheat",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-26-84",
@@ -23255,7 +23843,8 @@
       "word": "暗算",
       "reading": "あんざん",
       "meaning": "mental arithmetic",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-27-8",
@@ -23325,7 +23914,8 @@
       "word": "運用",
       "reading": "うんよう",
       "meaning": "making use of, application, practical use",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-27-15",
@@ -23374,7 +23964,8 @@
       "word": "回送",
       "reading": "かいそう",
       "meaning": "forwarding",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-27-20",
@@ -23454,7 +24045,8 @@
       "word": "教習",
       "reading": "きょうしゅう",
       "meaning": "training, instruction",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-27-28",
@@ -23474,7 +24066,8 @@
       "word": "区画",
       "reading": "くかく",
       "meaning": "division, section, area",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-27-30",
@@ -23484,7 +24077,8 @@
       "word": "経過",
       "reading": "けいか",
       "meaning": "passage, progress",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-27-31",
@@ -23544,7 +24138,8 @@
       "word": "採用",
       "reading": "さいよう",
       "meaning": "use, adopt",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-27-37",
@@ -23584,7 +24179,8 @@
       "word": "就業",
       "reading": "しゅうぎょう",
       "meaning": "employment, starting work",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-27-41",
@@ -23654,7 +24250,8 @@
       "word": "設置",
       "reading": "せっち",
       "meaning": "establishment, institution",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-27-48",
@@ -23664,7 +24261,8 @@
       "word": "折衷",
       "reading": "せっちゅう",
       "meaning": "compromise, cross, blending, eclecticism",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-27-49",
@@ -23684,7 +24282,8 @@
       "word": "増強",
       "reading": "ぞうきょう",
       "meaning": "reinforce, increase",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-27-51",
@@ -23734,7 +24333,8 @@
       "word": "直面",
       "reading": "ちょくめん",
       "meaning": "confrontation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-27-56",
@@ -23784,7 +24384,8 @@
       "word": "特派",
       "reading": "とくは",
       "meaning": "send specially, special envoy",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-27-61",
@@ -23794,7 +24395,8 @@
       "word": "取り引き",
       "reading": "とりひき",
       "meaning": "transactions, dealings, business",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-27-62",
@@ -23824,7 +24426,8 @@
       "word": "入賞",
       "reading": "にゅうしょう",
       "meaning": "winning a prize or place (in a contest",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-27-65",
@@ -23884,7 +24487,8 @@
       "word": "比例",
       "reading": "ひれい",
       "meaning": "proportion",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-27-71",
@@ -23894,7 +24498,8 @@
       "word": "復旧",
       "reading": "ふっきゅう",
       "meaning": "restoration, restitution, rehabilitation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-27-72",
@@ -24044,7 +24649,8 @@
       "word": "ダウン",
       "reading": "ダウン",
       "meaning": "down",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-27-87",
@@ -24064,7 +24670,8 @@
       "word": "マッサージ",
       "reading": "マッサージ",
       "meaning": "massage",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     }
   ],
   "28": [
@@ -24166,7 +24773,8 @@
       "word": "暗示",
       "reading": "あんじ",
       "meaning": "hint, suggestion",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-28-11",
@@ -24206,7 +24814,8 @@
       "word": "移民",
       "reading": "いみん",
       "meaning": "emigrant, immigrant",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-28-15",
@@ -24336,7 +24945,8 @@
       "word": "刊行",
       "reading": "かんこう",
       "meaning": "publication, issue",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-28-28",
@@ -24456,7 +25066,8 @@
       "word": "混同",
       "reading": "こんどう",
       "meaning": "confusion, mixing, merger",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-28-40",
@@ -24506,7 +25117,8 @@
       "word": "集計",
       "reading": "しゅうけい",
       "meaning": "totalization, aggregate",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-28-45",
@@ -24526,7 +25138,8 @@
       "word": "私用",
       "reading": "しよう",
       "meaning": "personal use, private business",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-28-47",
@@ -24576,7 +25189,8 @@
       "word": "設定",
       "reading": "せってい",
       "meaning": "establishment, creation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-28-52",
@@ -24636,7 +25250,8 @@
       "word": "貯蓄",
       "reading": "ちょちく",
       "meaning": "savings",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-28-58",
@@ -24656,7 +25271,8 @@
       "word": "手引き",
       "reading": "てびき",
       "meaning": "guidance, guide, introduction",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-28-60",
@@ -24696,7 +25312,8 @@
       "word": "度忘れ",
       "reading": "どわすれ",
       "meaning": "lapse of memory, forget for a moment",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-28-64",
@@ -24716,7 +25333,8 @@
       "word": "入浴",
       "reading": "にゅうよく",
       "meaning": "bathe, bathing",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-28-66",
@@ -24736,7 +25354,8 @@
       "word": "白状",
       "reading": "はくじょう",
       "meaning": "confession",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-28-68",
@@ -24756,7 +25375,8 @@
       "word": "否決",
       "reading": "ひけつ",
       "meaning": "rejection, negation, voting down",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-28-70",
@@ -24766,7 +25386,8 @@
       "word": "疲労",
       "reading": "ひろう",
       "meaning": "fatigue, weariness",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-28-71",
@@ -24786,7 +25407,8 @@
       "word": "分担",
       "reading": "ぶんたん",
       "meaning": "apportionment, sharing",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-28-73",
@@ -24856,7 +25478,8 @@
       "word": "優先",
       "reading": "ゆうせん",
       "meaning": "preference, priority",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-28-80",
@@ -24866,7 +25489,8 @@
       "word": "夜更かし",
       "reading": "よふかし",
       "meaning": "staying up late, keeping late hours, sitting up late at night, nighthawk",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-28-81",
@@ -24886,7 +25510,8 @@
       "word": "アプローチ",
       "reading": "アプローチ",
       "meaning": "approach (in golf)",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-28-83",
@@ -24896,7 +25521,8 @@
       "word": "ガイド",
       "reading": "ガイド",
       "meaning": "guide",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-28-84",
@@ -24936,7 +25562,8 @@
       "word": "マーク",
       "reading": "マーク",
       "meaning": "mark",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     }
   ],
   "29": [
@@ -25118,7 +25745,8 @@
       "word": "会談",
       "reading": "かいだん",
       "meaning": "conversation, interview",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-29-19",
@@ -25188,7 +25816,8 @@
       "word": "記名",
       "reading": "きめい",
       "meaning": "signature, register",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-29-26",
@@ -25248,7 +25877,8 @@
       "word": "交易",
       "reading": "こうえき",
       "meaning": "trade, commerce",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-29-32",
@@ -25258,7 +25888,8 @@
       "word": "講読",
       "reading": "こうどく",
       "meaning": "reading",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-29-33",
@@ -25358,7 +25989,8 @@
       "word": "守備",
       "reading": "しゅび",
       "meaning": "defense",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-29-43",
@@ -25388,7 +26020,8 @@
       "word": "重複",
       "reading": "じゅうふく",
       "meaning": "duplication, repetition, overlapping",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-29-46",
@@ -25408,7 +26041,8 @@
       "word": "静止",
       "reading": "せいし",
       "meaning": "stillness, repose, standing still",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-29-48",
@@ -25418,7 +26052,8 @@
       "word": "説得",
       "reading": "せっとく",
       "meaning": "persuasion",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-29-49",
@@ -25428,7 +26063,8 @@
       "word": "送金",
       "reading": "そうきん",
       "meaning": "remittance, sending money",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-29-50",
@@ -25438,7 +26074,8 @@
       "word": "増進",
       "reading": "ぞうしん",
       "meaning": "promoting, increase, advance",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-29-51",
@@ -25468,7 +26105,8 @@
       "word": "着手",
       "reading": "ちゃくしゅ",
       "meaning": "embarkation, launch",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-29-54",
@@ -25478,7 +26116,8 @@
       "word": "直感",
       "reading": "ちょっかん",
       "meaning": "intuition, instinct",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-29-55",
@@ -25508,7 +26147,8 @@
       "word": "伝達",
       "reading": "でんたつ",
       "meaning": "transmission (e.g., news, communication, delivery)",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-29-58",
@@ -25648,7 +26288,8 @@
       "word": "分配",
       "reading": "ぶんぱい",
       "meaning": "division, sharing",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-29-72",
@@ -25717,7 +26358,8 @@
       "word": "命中",
       "reading": "めいちゅう",
       "meaning": "a hit",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-29-79",
@@ -25849,7 +26491,8 @@
       "word": "悪化",
       "reading": "あっか",
       "meaning": "deterioration, worsen",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-30-4",
@@ -25898,7 +26541,8 @@
       "word": "育成",
       "reading": "いくせい",
       "meaning": "rearing, training, cultivation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-30-9",
@@ -25938,7 +26582,8 @@
       "word": "打ち合わせ",
       "reading": "うちあわせ",
       "meaning": "business meeting, previous arrangement, appointment",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-30-13",
@@ -25958,7 +26603,8 @@
       "word": "映写",
       "reading": "えいしゃ",
       "meaning": "projection",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-30-15",
@@ -26008,7 +26654,8 @@
       "word": "改定",
       "reading": "かいてい",
       "meaning": "reform",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-30-20",
@@ -26118,7 +26765,8 @@
       "word": "強制",
       "reading": "きょうせい",
       "meaning": "obligation, compulsion, enforcement",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-30-31",
@@ -26148,7 +26796,8 @@
       "word": "軽減",
       "reading": "けいげん",
       "meaning": "reduction, lessening",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-30-34",
@@ -26178,7 +26827,8 @@
       "word": "公演",
       "reading": "こうえん",
       "meaning": "public performance",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-30-37",
@@ -26188,7 +26838,8 @@
       "word": "公認",
       "reading": "こうにん",
       "meaning": "official recognition, authorization",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-30-38",
@@ -26248,7 +26899,8 @@
       "word": "下調べ",
       "reading": "したしらべ",
       "meaning": "preliminary investigation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-30-44",
@@ -26268,7 +26920,8 @@
       "word": "私有",
       "reading": "しゆう",
       "meaning": "private ownership",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-30-46",
@@ -26308,7 +26961,8 @@
       "word": "水洗",
       "reading": "すいせん",
       "meaning": "flushing",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-30-50",
@@ -26338,7 +26992,8 @@
       "word": "走行",
       "reading": "そうこう",
       "meaning": "running a wheeled vehicle (e.g., car, traveling)",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-30-53",
@@ -26378,7 +27033,8 @@
       "word": "着色",
       "reading": "ちゃくしょく",
       "meaning": "coloring, coloring",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-30-57",
@@ -26468,7 +27124,8 @@
       "word": "認識",
       "reading": "にんしき",
       "meaning": "recognition, cognizance",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-30-66",
@@ -26568,7 +27225,8 @@
       "word": "埋蔵",
       "reading": "まいぞう",
       "meaning": "buried property, treasure trove",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-30-76",
@@ -26628,7 +27286,8 @@
       "word": "両立",
       "reading": "りょうりつ",
       "meaning": "compatibility, coexistence, standing together",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-30-82",
@@ -26678,7 +27337,8 @@
       "word": "パチンコ",
       "reading": "パチンコ",
       "meaning": "pachinko (Japanese pinball)",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-30-87",
@@ -26730,7 +27390,8 @@
       "word": "朝寝坊",
       "reading": "あさねぼう",
       "meaning": "oversleeping, late riser",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-31-5",
@@ -26900,7 +27561,8 @@
       "word": "介入",
       "reading": "かいにゅう",
       "meaning": "intervention",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-31-22",
@@ -26950,7 +27612,8 @@
       "word": "換算",
       "reading": "かんさん",
       "meaning": "conversion, change, exchange",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-31-27",
@@ -26960,7 +27623,8 @@
       "word": "がっくり",
       "reading": "がっくり",
       "meaning": "heartbroken",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-31-28",
@@ -26990,7 +27654,8 @@
       "word": "共存",
       "reading": "きょうそん",
       "meaning": "coexistence",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-31-31",
@@ -27039,7 +27704,8 @@
       "word": "公開",
       "reading": "こうかい",
       "meaning": "presenting to the public",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-31-36",
@@ -27099,7 +27765,8 @@
       "word": "作用",
       "reading": "さよう",
       "meaning": "operation, effect, function",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-31-42",
@@ -27129,7 +27796,8 @@
       "word": "収集",
       "reading": "しゅうしゅう",
       "meaning": "gathering up, collection",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-31-45",
@@ -27179,7 +27847,8 @@
       "word": "吹奏",
       "reading": "すいそう",
       "meaning": "playing wind instruments",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-31-50",
@@ -27209,7 +27878,8 @@
       "word": "総合",
       "reading": "そうごう",
       "meaning": "synthesis, generalization",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-31-53",
@@ -27249,7 +27919,8 @@
       "word": "着席",
       "reading": "ちゃくせき",
       "meaning": "sit down, seat",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-31-57",
@@ -27419,7 +28090,8 @@
       "word": "補助",
       "reading": "ほじょ",
       "meaning": "assistance, support, auxiliary",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-31-74",
@@ -27479,7 +28151,8 @@
       "word": "遊牧",
       "reading": "ゆうぼく",
       "meaning": "nomadism",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-31-80",
@@ -27519,7 +28192,8 @@
       "word": "キャッチ",
       "reading": "キャッチ",
       "meaning": "catch",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-31-84",
@@ -27529,7 +28203,8 @@
       "word": "ストライキ",
       "reading": "ストライキ",
       "meaning": "strike",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-31-85",
@@ -27539,7 +28214,8 @@
       "word": "チェンジ",
       "reading": "チェンジ",
       "meaning": "change",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-31-86",
@@ -27611,7 +28287,8 @@
       "word": "言い訳",
       "reading": "いいわけ",
       "meaning": "excuse, explanation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-32-6",
@@ -27711,7 +28388,8 @@
       "word": "お供",
       "reading": "おとも",
       "meaning": "attendant, companion",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-32-16",
@@ -27731,7 +28409,8 @@
       "word": "開発",
       "reading": "かいはつ",
       "meaning": "development, exploitation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-32-18",
@@ -27761,7 +28440,8 @@
       "word": "加味",
       "reading": "かみ",
       "meaning": "seasoning, flavoring",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-32-21",
@@ -27801,7 +28481,8 @@
       "word": "休学",
       "reading": "きゅうがく",
       "meaning": "temporary absence from school, suspension",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-32-25",
@@ -27811,7 +28492,8 @@
       "word": "協調",
       "reading": "きょうちょう",
       "meaning": "co-operation, conciliation, harmony, firm (market) tone",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-32-26",
@@ -27831,7 +28513,8 @@
       "word": "籤引",
       "reading": "くじびき",
       "meaning": "lottery, drawn lot",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-32-28",
@@ -27841,7 +28524,8 @@
       "word": "形成",
       "reading": "けいせい",
       "meaning": "formation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-32-29",
@@ -27871,7 +28555,8 @@
       "word": "航海",
       "reading": "こうかい",
       "meaning": "sail, voyage",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-32-32",
@@ -27921,7 +28606,8 @@
       "word": "逆立ち",
       "reading": "さかだち",
       "meaning": "handstand, headstand",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-32-37",
@@ -27961,7 +28647,8 @@
       "word": "下取り",
       "reading": "したどり",
       "meaning": "trade in, part exchange",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-32-41",
@@ -27991,7 +28678,8 @@
       "word": "指令",
       "reading": "しれい",
       "meaning": "orders, instructions, directive",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-32-44",
@@ -28051,7 +28739,8 @@
       "word": "捜査",
       "reading": "そうさ",
       "meaning": "search (esp. in criminal investigations), investigation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-32-50",
@@ -28061,7 +28750,8 @@
       "word": "退化",
       "reading": "たいか",
       "meaning": "degeneration, retrogression",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-32-51",
@@ -28091,7 +28781,8 @@
       "word": "着目",
       "reading": "ちゃくもく",
       "meaning": "attention",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-32-54",
@@ -28201,7 +28892,8 @@
       "word": "橋渡し",
       "reading": "はしわたし",
       "meaning": "bridge building', mediation",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-32-65",
@@ -28221,7 +28913,8 @@
       "word": "氾濫",
       "reading": "はんらん",
       "meaning": "overflowing, flood",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-32-67",
@@ -28271,7 +28964,8 @@
       "word": "補足",
       "reading": "ほそく",
       "meaning": "supplement, complement",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-32-72",
@@ -28371,7 +29065,8 @@
       "word": "濫用",
       "reading": "らんよう",
       "meaning": "abuse, misuse, using to excess",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-32-82",
@@ -28431,7 +29126,8 @@
       "word": "パンク",
       "reading": "パンク",
       "meaning": "puncture, bursting; punk",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n1-vocab-32-88",

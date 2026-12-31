@@ -7,6 +7,7 @@ import {
   mapSenseTags,
   matchRow,
   posCode,
+  takesSuru,
   type JmdictEntry,
 } from '../../../../scripts/lib/jmdictPos';
 import { isPosValue } from '../../../../scripts/lib/vocabPos';
@@ -175,5 +176,29 @@ describe('matchRow', () => {
     }
     expect(mapSenseTags(['n'])).not.toBeNull();
     expect(isPosValue(String(mapSenseTags(['adj-pn'])))).toBe(true);
+  });
+});
+
+describe('takesSuru', () => {
+  const index = indexEntries([
+    entry(1, ['勉強'], ['べんきょう'], [['n', 'vs'], 'study']),
+    entry(2, ['活躍'], ['かつやく'], [['n'], 'activity; great efforts'], [['vs'], 'to flourish']),
+    entry(3, [], ['テレビ'], [['n'], 'television']),
+    entry(4, ['賛成'], ['さんせい'], [['n', 'vs'], 'approval']),
+    entry(5, ['反対'], ['はんたい'], [['n', 'vs'], 'objection']),
+    entry(6, [], ['マーク'], [['n'], 'mark; symbol'], [['n', 'vs'], 'paying attention to']),
+  ]);
+
+  it('follows the vs tag of the taught sense, or a separate する sense', () => {
+    expect(takesSuru(row('勉強', 'べんきょう', 'to study'), index)).toBe(true);
+    expect(takesSuru(row('活躍', 'かつやく', 'activity'), index)).toBe(true);
+    expect(takesSuru(row('マーク', 'マーク', 'mark'), index)).toBe(false);
+    expect(takesSuru(row('テレビ', 'テレビ', 'television'), index)).toBe(false);
+    expect(takesSuru(row('未知', 'みち', 'unknown'), index)).toBe(false);
+  });
+
+  it('needs every part of a ／ pair', () => {
+    expect(takesSuru(row('賛成／反対', 'さんせい／はんたい', 'Approval / objection'), index)).toBe(true);
+    expect(takesSuru(row('賛成／テレビ', 'さんせい／テレビ', 'approval / television'), index)).toBe(false);
   });
 });

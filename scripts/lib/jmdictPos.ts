@@ -230,6 +230,12 @@ function derivedForm(head: string, reading: string, index: EntryIndex): PosMatch
   return null;
 }
 
+/** Homographs (かける "to hang" / 掛ける / 駆ける): the entries whose glosses fit the row, or all when none do. */
+function fittingEntries(entries: JmdictEntry[], meaning: string): JmdictEntry[] {
+  const fitting = entries.filter((e) => e.s.some((s) => glossesOverlap(s.g, meaning)));
+  return fitting.length ? fitting : entries;
+}
+
 /** One word part (no ／) → its closed-set value. */
 export function matchPart(word: string, reading: string, meaning: string, index: EntryIndex, seqs: readonly number[] = []): PosMatch {
   const head = lookupForm(word);
@@ -241,9 +247,7 @@ export function matchPart(word: string, reading: string, meaning: string, index:
     const derived = derivedForm(head, lookupForm(reading), index);
     if (derived) return derived;
   }
-  // Homographs (かける "to hang" / 掛ける / 駆ける): keep the entries whose glosses fit the row.
-  const fitting = entries.filter((e) => e.s.some((s) => glossesOverlap(s.g, meaning)));
-  if (fitting.length) entries = fitting;
+  entries = fittingEntries(entries, meaning);
   const ids = entries.map((e) => e.seq);
   if (!entries.length) return { status: 'unmatched', reason: 'no JMdict entry', seqs: ids };
   const values = new Set<Pos>();
@@ -281,4 +285,25 @@ export function matchRow(
   const values = parts.map((p) => (p as Extract<PosMatch, { status: 'matched' }>).pos);
   const pos = values.every((v) => v === values[0]) ? values[0] : values.join(' / ');
   return { status: 'matched', pos, seqs };
+}
+
+/** A sense for the する verb alone: JMdict splits 活躍 into "activity" (n) and "to flourish" (vs). */
+const isSuruOnly = (tags: readonly string[]) => tags.includes('vs') && tags.every((t) => t === 'vs' || t === 'vi' || t === 'vt');
+
+/**
+ * True when a noun row also makes a verb with する (勉強 → 勉強する): JMdict tags the sense the
+ * row teaches `vs`, or has a separate する sense, in every entry the row can be and for every part of a ／ pair.
+ */
+export function takesSuru(
+  row: { word: string; reading: string; meaning: string },
+  index: EntryIndex,
+  seqsFor: (word: string, reading: string) => readonly number[] = () => [],
+): boolean {
+  const words = row.word.split('／');
+  const readings = row.reading.split('／');
+  return words.every((w, i) => {
+    const r = readings.length === words.length ? readings[i] : readings[0];
+    const entries = fittingEntries(candidateEntries(w, r, index, seqsFor(lookupForm(w), lookupForm(r))), row.meaning);
+    return entries.length > 0 && entries.every((e) => chooseSense(e, row.meaning)?.p.includes('vs') || e.s.some((x) => isSuruOnly(x.p)));
+  });
 }

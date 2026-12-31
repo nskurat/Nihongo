@@ -2245,7 +2245,8 @@
       "word": "買い物",
       "reading": "かいもの",
       "meaning": "shopping",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n5-vocab-5-45",
@@ -2844,7 +2845,8 @@
       "word": "勉強",
       "reading": "べんきょう",
       "meaning": "to study",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n5-vocab-6-47",
@@ -2904,7 +2906,8 @@
       "word": "仕事",
       "reading": "しごと",
       "meaning": "work, job, occupation, employment",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n5-vocab-6-53",
@@ -2964,7 +2967,8 @@
       "word": "授業",
       "reading": "じゅぎょう",
       "meaning": "a class (of school)",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     }
   ],
   "7": [
@@ -3653,7 +3657,8 @@
       "pos": "noun",
       "meaning": "cherry-blossom viewing",
       "exampleJp": "週末、公園で花見をしましょう。",
-      "exampleEn": "Let's go cherry-blossom viewing in the park this weekend."
+      "exampleEn": "Let's go cherry-blossom viewing in the park this weekend.",
+      "suru": true
     },
     {
       "uid": "n5-vocab-8-13",
@@ -4216,7 +4221,8 @@
       "pos": "noun",
       "meaning": "meaning",
       "exampleJp": "この言葉の意味は何ですか。",
-      "exampleEn": "What does this word mean?"
+      "exampleEn": "What does this word mean?",
+      "suru": true
     },
     {
       "uid": "n5-vocab-9-16",
@@ -4226,7 +4232,8 @@
       "word": "電話",
       "reading": "でんわ",
       "meaning": "a telephone",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n5-vocab-9-17",
@@ -4316,7 +4323,8 @@
       "word": "質問",
       "reading": "しつもん",
       "meaning": "question, inquiry",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n5-vocab-9-26",
@@ -4356,7 +4364,8 @@
       "word": "作文",
       "reading": "さくぶん",
       "meaning": "essay; composition",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n5-vocab-9-30",
@@ -5074,7 +5083,8 @@
       "pos": "noun",
       "meaning": "dish (cooked food), cooking",
       "exampleJp": "母は料理が上手です。",
-      "exampleEn": "My mother is a good cook."
+      "exampleEn": "My mother is a good cook.",
+      "suru": true
     },
     {
       "uid": "n5-vocab-11-8",
@@ -5113,7 +5123,8 @@
       "pos": "noun",
       "meaning": "appointment, promise",
       "exampleJp": "今晩、友達と約束があります。",
-      "exampleEn": "I'm meeting a friend tonight (we've made plans)."
+      "exampleEn": "I'm meeting a friend tonight (we've made plans).",
+      "suru": true
     },
     {
       "uid": "n5-vocab-11-11",
@@ -5819,7 +5830,8 @@
       "word": "散歩",
       "reading": "さんぽ",
       "meaning": "to stroll",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n5-vocab-13-11",
@@ -6172,7 +6184,8 @@
       "word": "コピー",
       "reading": "コピー",
       "meaning": "to copy",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n5-vocab-14-27",
@@ -6474,7 +6487,8 @@
       "word": "結婚",
       "reading": "けっこん",
       "meaning": "Marriage",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     }
   ],
   "16": [
@@ -7200,7 +7214,8 @@
       "word": "練習",
       "reading": "れんしゅう",
       "meaning": "to practice",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n5-vocab-18-14",
@@ -7425,7 +7440,8 @@
       "word": "旅行",
       "reading": "りょこう",
       "meaning": "travel, trip",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n5-vocab-19-14",
@@ -7445,7 +7461,8 @@
       "word": "洗濯",
       "reading": "せんたく",
       "meaning": "washing, laundry",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n5-vocab-19-16",
@@ -7455,7 +7472,8 @@
       "word": "掃除",
       "reading": "そうじ",
       "meaning": "to clean, to sweep",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     },
     {
       "uid": "n5-vocab-19-17",
@@ -7826,7 +7844,8 @@
       "pos": "noun",
       "meaning": "game, match",
       "exampleJp": "日曜日に公園で野球の試合があります。",
-      "exampleEn": "There's a baseball game in the park on Sunday."
+      "exampleEn": "There's a baseball game in the park on Sunday.",
+      "suru": true
     },
     {
       "uid": "n5-vocab-21-8",
@@ -7951,7 +7970,8 @@
       "word": "テスト",
       "reading": "テスト",
       "meaning": "test",
-      "pos": "noun"
+      "pos": "noun",
+      "suru": true
     }
   ],
   "22": [
@@ -8680,7 +8700,8 @@
       "pos": "noun",
       "meaning": "preparation",
       "exampleJp": "だれがパーティーの準備をしますか。",
-      "exampleEn": "Who's getting the party ready?"
+      "exampleEn": "Who's getting the party ready?",
+      "suru": true
     },
     {
       "uid": "n5-vocab-24-7",

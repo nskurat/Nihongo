@@ -73,7 +73,7 @@ export default function VocabSection({ activeLevel, activeLesson }: VocabSection
                           isVerb(item.pos) ? 'bg-emerald-50 text-emerald-800' : 'bg-slate-100 text-slate-600'
                         }`}
                       >
-                        {posShortLabel(item.pos)}
+                        {posShortLabel(item.pos, item.suru)}
                       </span>
                     )}
                   </div>
