@@ -16,6 +16,23 @@ Design the spec first (tasks, acceptance), then build.
 - To decide: SM-2 or FSRS-lite; does a session survive refresh; one progress record per uid
   or separate; AI-generated or content-only.
 
+## Later: Beyond JLPT
+
+Topics that cut across sentence patterns, so no N level holds them. Shape: a separate area of
+short topic guides, not an "N0" level; each guide links to the grammar points it builds on and
+opens from any level. Write the spec first. In order:
+1. **Casual spoken Japanese**: ちゃう/とく contractions, dropped particles, ぞ/ぜ/さ, fillers,
+   相づち. Only a few contractions are covered now. Needs a native speaker's review.
+2. **は vs が in depth**: spread over N5 points, no overview. Useful from N4. Needs a native
+   speaker's review.
+3. **Keigo in real situations** (email, phone, customer service): N4 lessons 24–25 teach the
+   forms, not which one to choose.
+4. **Onomatopoeia**: words are in vocab; no lesson on the sound patterns.
+5. **Written style** (である, essays, headlines): only notes inside N3–N1 points. For N2 and up.
+6. **Pitch accent**: blocked on accent data with a compatible licence and reliable audio; the
+   browser voice is not dependable enough.
+7. **Dialects, classical Japanese**: niche.
+
 ## Accessibility
 
 - Contrast: `text-slate-400` helper text on white (≈2.6:1) in `GeneratorPanel.tsx` and the
