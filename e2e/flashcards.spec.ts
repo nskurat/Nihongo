@@ -101,3 +101,26 @@ test('the keyboard reveals and grades', async ({ page }) => {
   await page.keyboard.press('2');
   await expect(position(page, 2, SESSION)).toBeVisible();
 });
+
+test('due cards appear in Review, and the header count drops after grading', async ({ page }) => {
+  const [first, second] = words;
+  // Overdue since 1970, so no date arithmetic is needed. Records as in services/progress/.
+  const record = { last: 0, stability: 2, difficulty: 5, reps: 1, lapses: 0 };
+  const cards = { [first.uid]: { ...record, due: 1 }, [second.uid]: { ...record, due: 2 } };
+  await page.addInitScript((saved) => {
+    // Runs on every page load: later loads must keep what the test has graded.
+    if (!localStorage.getItem('nihongo_progress_n5')) localStorage.setItem('nihongo_progress_n5', saved);
+  }, JSON.stringify({ version: 1, cards }));
+
+  await page.goto(`n5/vocab/${lesson}`);
+  await page.getByRole('link', { name: 'Review 2 due' }).click();
+  await expect(page).toHaveURL(/\/Nihongo\/review$/);
+  await expect(position(page, 1, 2)).toBeVisible();
+  await expect(word(page, 0)).toBeVisible();
+  await answer(page, 'Got it');
+  await expect(word(page, 1)).toBeVisible();
+
+  // Phones hide the header while studying, so the count is read back on the lesson.
+  await page.getByRole('link', { name: `N5 Lesson ${lesson}`, exact: true }).click();
+  await expect(page.getByRole('link', { name: 'Review 1 due' })).toBeVisible();
+});

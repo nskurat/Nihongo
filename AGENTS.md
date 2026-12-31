@@ -68,7 +68,7 @@ grammar-app/
 - Accessibility is gated: a new page or dialog gets an `axeViolations()` case in
   `src/__tests__/a11y.test.tsx`; `e2e/` checks contrast; screen-reader checks are manual.
 - The `smoke` job runs `test:e2e` on every PR: each page from a cold link under `/Nihongo/`,
-  navigation, search and a flashcard session, in Chromium at 390 px, 320 px and desktop and in
+  navigation, search, a flashcard session and a review, in Chromium at 390 px, 320 px and desktop and in
   WebKit at phone size (not real Safari). Rely on it instead of repeating those checks by hand.
   A new page adds a line to `PAGES` in `e2e/pages.spec.ts`.
 - New external data or storage goes behind an adapter interface — see

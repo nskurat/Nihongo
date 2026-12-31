@@ -12,6 +12,7 @@ const PAGES: Array<{ path: string; shows: string; skip?: 'contrast' | 'sideways 
   { path: 'n3/kanji/2', shows: lessonItems('n3', 'kanji', 2)[0].kanji, skip: 'contrast' },
   { path: 'n2/reading/1', shows: 'Configure Reading Material (N2)', skip: 'contrast' },
   { path: 'n1/flashcards/vocab-2', shows: lessonItems('n1', 'vocab', 2)[0].word },
+  { path: 'review', shows: 'Nothing to review yet' },
   { path: 'search?q=water', shows: '水', skip: 'sideways scroll' },
 ];
 
