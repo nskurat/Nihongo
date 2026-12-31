@@ -37,7 +37,7 @@ export default function Header() {
   // Flashcards belong to a lesson: its section and number stand in for the deck's.
   const onFlashcards = pathSegments[1]?.toLowerCase() === FLASHCARDS;
   const deck = onFlashcards ? parseDeck(parseLevel(rawLevel), pathSegments[2]) : null;
-  const rawSection = onFlashcards ? 'vocab' : pathSegments[1]?.toLowerCase();
+  const rawSection = onFlashcards ? (deck?.section ?? 'vocab') : pathSegments[1]?.toLowerCase();
   const rawLesson = onFlashcards ? deck && String(deck.lesson) : pathSegments[2];
 
   // On /search and /review there is no lesson in the path: the last visited lesson stands in (its level

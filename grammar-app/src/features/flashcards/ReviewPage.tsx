@@ -24,7 +24,7 @@ export default function ReviewPage() {
           <>
             <p className="text-2xl font-extrabold text-slate-800">Nothing to review yet</p>
             <p className="mt-2 text-slate-600">
-              Open a vocabulary lesson and press Study. The words come back here on the day they are due.
+              Open a vocabulary or kanji lesson and press Study. The cards come back here on the day they are due.
             </p>
           </>
         }

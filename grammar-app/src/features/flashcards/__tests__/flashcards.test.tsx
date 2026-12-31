@@ -115,7 +115,7 @@ describe('flashcards', () => {
     const user = userEvent.setup();
     await open();
     for (let i = 0; i < 10; i++) await gradeCard(user, 'I know this');
-    await user.click(await screen.findByRole('button', { name: 'Study 2 more new words' }));
+    await user.click(await screen.findByRole('button', { name: 'Study 2 more new cards' }));
     expect(main().getByText('語11')).toBeInTheDocument();
     expect(main().getByText(/1 \/ 2/)).toBeInTheDocument();
   });
@@ -188,10 +188,38 @@ describe('flashcards', () => {
   it.each([
     ['/n5/flashcards/vocab-99', '/n5/vocab/1'],
     ['/n5/flashcards/grammar-1', '/n5/vocab/1'],
+    ['/n5/flashcards/kanji-99', '/n5/kanji/1'],
     ['/N5/flashcards/vocab-1', DECK],
   ])('%s redirects to %s', async (route, target) => {
     const { currentPath } = renderWithRouter(<App />, { route });
     await waitFor(() => expect(currentPath()).toBe(target));
-    await screen.findAllByText('学生');
+    await screen.findAllByText(target.includes('kanji') ? '日' : '学生');
+  });
+});
+
+describe('kanji flashcards', () => {
+  it('opens from a kanji lesson and shows meaning, readings and words only on the answer', async () => {
+    mockSpeech();
+    const user = userEvent.setup();
+    const { currentPath } = renderWithRouter(<App />, { route: '/n5/kanji/1' });
+    await user.click(await screen.findByRole('link', { name: 'Study' }));
+    expect(currentPath()).toBe('/n5/flashcards/kanji-1');
+    expect(await screen.findByText('Recall its meaning and a reading.')).toBeInTheDocument();
+    expect(main().getByText('日')).toBeInTheDocument();
+    for (const hidden of ['day, sun', 'ニチ', 'ひ', '日本']) expect(main().queryByText(hidden)).not.toBeInTheDocument();
+    expect(within(screen.getByRole('navigation', { name: 'Sections' })).getByRole('button', { name: 'Kanji' }))
+      .toHaveAttribute('aria-current', 'page');
+
+    await user.click(button('Show answer'));
+    for (const shown of ['day, sun', 'ニチ', 'ひ', '日本', 'Japan']) expect(main().getByText(shown)).toBeInTheDocument();
+    expect(button('Play audio: 日本')).toBeInTheDocument();
+    await user.click(button('Got it'));
+    // 本 has no readings, and its only word has neither reading nor meaning.
+    await user.click(await screen.findByRole('button', { name: 'Show answer' }));
+    expect(main().getByText('book, origin')).toBeInTheDocument();
+    expect(main().queryByText('On')).not.toBeInTheDocument();
+    await user.click(button('Got it'));
+    expect(await screen.findByText('2 cards done')).toBeInTheDocument();
+    expect(Object.keys(await progressRepository.getLevel('N5'))).toEqual(['n5-kanji-1-1', 'n5-kanji-1-2']);
   });
 });

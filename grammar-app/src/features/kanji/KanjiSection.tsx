@@ -4,6 +4,7 @@ import AiErrorNote from '../../components/common/AiErrorNote';
 import SpeakButton from '../../components/common/SpeakButton';
 import { wordSpeech } from '../../services/speech/speechText';
 import { LevelType, KanjiCompound } from '../../types/japanese';
+import { deckPath } from '../../utils/decks';
 import { useKanji } from './useKanji';
 import { useAppStore } from '../../store/useAppStore';
 import { focusCardClass, useFocusItem } from '../useFocusItem';
@@ -49,6 +50,7 @@ export default function KanjiSection({ activeLevel, activeLesson }: KanjiSection
       onSearchChange={setSearchQuery}
       shownCount={filteredContent.length}
       totalCount={currentContent.length}
+      studyPath={deckPath(activeLevel, { section: 'kanji', lesson: activeLesson })}
     >
       {/* Kanji Grid List */}
       <div className="grid grid-cols-1 gap-5">

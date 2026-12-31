@@ -32,6 +32,8 @@ export interface SectionTheme {
     focusRing: string;
     countBadge: string;
     retry: string;
+    /** The "Study" (flashcards) button. */
+    study: string;
   };
 }
 
@@ -57,6 +59,7 @@ export const sectionTheme: Record<StudySection, SectionTheme> = {
       focusRing: 'focus:ring-indigo-500',
       countBadge: 'bg-indigo-50 border-indigo-100 text-indigo-700',
       retry: 'bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border-indigo-200',
+      study: 'bg-indigo-700 hover:bg-indigo-800',
     },
   },
   vocab: {
@@ -80,6 +83,7 @@ export const sectionTheme: Record<StudySection, SectionTheme> = {
       focusRing: 'focus:ring-emerald-500',
       countBadge: 'bg-emerald-50 border-emerald-100 text-emerald-700',
       retry: 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border-emerald-200',
+      study: 'bg-emerald-700 hover:bg-emerald-800',
     },
   },
   kanji: {
@@ -103,6 +107,7 @@ export const sectionTheme: Record<StudySection, SectionTheme> = {
       focusRing: 'focus:ring-rose-500',
       countBadge: 'bg-rose-50 border-rose-100 text-rose-700',
       retry: 'bg-rose-50 hover:bg-rose-100 text-rose-700 border-rose-200',
+      study: 'bg-rose-700 hover:bg-rose-800',
     },
   },
 };

@@ -163,7 +163,7 @@ export default function StudySession({ load, title, back, showSource = false, em
           <div className="flex flex-col gap-2 pb-4">
             {s.newLeft > 0 && (
               <button type="button" onClick={() => act(s.startNext)} className={PRIMARY}>
-                Study {plural(Math.min(NEW_PER_SESSION, s.newLeft), 'more new word')}
+                Study {plural(Math.min(NEW_PER_SESSION, s.newLeft), 'more new card')}
               </button>
             )}
             <Link to={back.to} className={`${LINK_BUTTON} ${SECONDARY}`}>

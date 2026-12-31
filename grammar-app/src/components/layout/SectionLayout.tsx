@@ -161,7 +161,7 @@ export default function SectionLayout({
             {studyPath && totalCount > 0 && (
               <Link
                 to={studyPath}
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-1.5 max-md:min-h-11 bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg font-bold text-sm whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-indigo-600"
+                className={`inline-flex items-center justify-center gap-1.5 px-4 py-1.5 max-md:min-h-11 ${c.study} text-white rounded-lg font-bold text-sm whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-indigo-600`}
               >
                 <GraduationCap size={16} aria-hidden="true" /> Study
               </Link>

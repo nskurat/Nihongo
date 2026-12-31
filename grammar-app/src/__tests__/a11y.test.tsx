@@ -85,6 +85,14 @@ describe('axe: pages', () => {
     expect(await axeViolations()).toEqual([]);
   });
 
+  it('kanji flashcards have no violations: front and answer', async () => {
+    const user = userEvent.setup();
+    renderWithRouter(<App />, { route: '/n5/flashcards/kanji-1' });
+    await user.click(await screen.findByRole('button', { name: 'Show answer' }));
+    await screen.findByText('day, sun');
+    expect(await axeViolations()).toEqual([]);
+  });
+
   it('flashcards with nothing due have no violations', async () => {
     for (let i = 1; i <= 5; i++) {
       await progressRepository.recordReview(`n5-vocab-1-${i}`, 'easy', dayNumber(new Date()));
