@@ -39,6 +39,8 @@ custom decks, AI-written questions.
 
 **Entry.** A "Study" button in the lesson banner next to the word count (`SectionLayout`).
 Later, a "Quiz" button beside it and a "Review" link in the header.
+Also a "Quiz" link in the header and on the landing page: `/quiz` sets up a quiz on any sections, levels
+and lesson ranges, and `/quiz/run` asks only about those, shared evenly between sections, then levels.
 
 **Flashcard**, `/:level/flashcards/:deck`, where the deck is `vocab-3` or `kanji-3`:
 

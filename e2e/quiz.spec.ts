@@ -34,3 +34,25 @@ test('a mix of levels fits a very narrow screen and large text', async ({ page }
   await page.addStyleTag({ content: 'html { font-size: 130% }' });
   await expectNoSidewaysScroll(page);
 });
+
+test('a quiz is put together from the header, and Back returns to its settings', async ({ page }) => {
+  await page.goto('./');
+  await page.getByRole('banner').getByRole('link', { name: 'Make a quiz' }).click();
+  await expect(page).toHaveURL(/\/Nihongo\/quiz$/);
+  // A header button pushed off the left edge causes no sideways scroll, so it is checked here.
+  for (const name of ['Make a quiz', 'Hide English']) await expect(page.getByRole('banner').getByLabel(name)).toBeInViewport({ ratio: 1 });
+  const main = page.getByRole('main');
+  await main.getByRole('button', { name: 'Kanji' }).click();
+  await main.getByRole('button', { name: 'N3' }).click();
+  await main.getByLabel('N5, first lesson').selectOption('4');
+  await main.getByLabel('N5, last lesson').selectOption('6');
+  await expectNoSidewaysScroll(page);
+  await expectReadableContrast(page);
+  await main.getByRole('button', { name: 'Start quiz' }).click();
+  await expect(page).toHaveURL(/\/Nihongo\/quiz\/run\?ask=vocab-kanji&n5=4-6&n3=1-24$/);
+  await expect(page.getByText('Question 1 / 10', { exact: true })).toBeVisible();
+  await expect(main.getByText(/^From (N5 Lesson [456]|N3 Lesson \d+)$/)).toBeVisible();
+  await page.goBack();
+  await expect(main.getByLabel('N5, last lesson')).toHaveValue('6');
+  await expect(main.getByRole('button', { name: 'Kanji' })).toHaveAttribute('aria-pressed', 'true');
+});
