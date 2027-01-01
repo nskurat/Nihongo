@@ -6,7 +6,7 @@ import type { Question, QuestionKind } from '../../services/quiz/question';
 import { GAP } from '../../services/quiz/grammarQuestions';
 import { sentenceSpeech, wordSpeech } from '../../services/speech/speechText';
 import type { LevelType } from '../../types/japanese';
-import type { QuizDeck, QuizSection } from '../../utils/decks';
+import { QuizDeck, quizPath, QuizScope, quizScopes, QuizSection, quizSpan } from '../../utils/decks';
 import { FOCUS, LINK_BUTTON, PANEL, plural, PRIMARY, SECONDARY } from '../practiceStyles';
 import { itemPath } from '../search/searchUrl';
 import { QuizItem, useQuiz } from './useQuiz';
@@ -37,11 +37,17 @@ const promptClass = (text: string, japanese: boolean) =>
 
 const OPTION = `w-full min-h-12 px-4 py-2 rounded-xl border text-left font-semibold flex items-center gap-3 transition-colors ${FOCUS}`;
 
-/** Ten multiple-choice questions on one lesson, one at a time, then the result. */
-export default function QuizRunner({ level, deck }: { level: LevelType; deck: QuizDeck }) {
-  const q = useQuiz(level, deck);
-  const { question, chosen, choose } = q;
+interface QuizRunnerProps {
+  level: LevelType;
+  deck: QuizDeck;
+  scope: QuizScope;
+}
+
+/** Ten multiple-choice questions, one at a time, then the result. */
+export default function QuizRunner({ level, deck, scope }: QuizRunnerProps) {
   const { section, lesson } = deck;
+  const q = useQuiz(level, section, quizSpan(level, lesson, scope));
+  const { question, chosen, choose } = q;
   const answered = chosen !== null;
   const right = answered && chosen === question?.correct;
   const panelRef = useRef<HTMLDivElement>(null);
@@ -80,7 +86,7 @@ export default function QuizRunner({ level, deck }: { level: LevelType; deck: Qu
 
   return (
     <main className="max-w-xl mx-auto w-full p-4 md:py-8 flex flex-col gap-4 max-md:min-h-dvh">
-      <h2 className="sr-only">{`Quiz: ${level} ${NAMES[section].title}, Lesson ${lesson}`}</h2>
+      <h2 className="sr-only">{`Quiz: ${level} ${NAMES[section].title}, ${SCOPE_TITLE[scope](lesson)}`}</h2>
       <div className="flex items-center justify-between min-h-11">
         <Link
           to={back.to}
@@ -95,6 +101,9 @@ export default function QuizRunner({ level, deck }: { level: LevelType; deck: Qu
           </p>
         )}
       </div>
+
+      {/* Only between quizzes, so a stray tap can't throw away answers. */}
+      {!q.failed && (!question || q.position === 1) && <ScopePicker level={level} deck={deck} scope={scope} />}
 
       {q.loading && <div className={PANEL} aria-busy="true">Loading the quiz…</div>}
 
@@ -126,7 +135,9 @@ export default function QuizRunner({ level, deck }: { level: LevelType; deck: Qu
               <p lang="ja" className="mt-2 text-lg text-slate-700">{question.promptReading}</p>
             )}
             {question.hint && <p className="mt-3 text-slate-700">{question.hint}</p>}
-            {q.from !== lesson && <p className="mt-3 text-xs text-slate-600">From Lesson {q.from}</p>}
+            {(scope !== 'lesson' || q.askedLesson !== lesson) && (
+              <p className="mt-3 text-xs text-slate-600">From Lesson {q.askedLesson}</p>
+            )}
           </div>
 
           <ol aria-labelledby="quiz-ask" className="flex flex-col gap-2">
@@ -180,7 +191,7 @@ export default function QuizRunner({ level, deck }: { level: LevelType; deck: Qu
         <>
           <div ref={panelRef} tabIndex={-1} className={PANEL}>
             {q.total === 0 ? (
-              <p className="text-lg font-bold text-slate-800">This lesson has too few {NAMES[section].items} for a quiz</p>
+              <p className="text-lg font-bold text-slate-800">{scope === 'lesson' ? 'This lesson has' : 'These lessons have'} too few {NAMES[section].items} for a quiz</p>
             ) : (
               <Result total={q.total} missed={q.missed} toReview={q.toReview} />
             )}
@@ -198,6 +209,38 @@ export default function QuizRunner({ level, deck }: { level: LevelType; deck: Qu
         </>
       )}
     </main>
+  );
+}
+
+const SCOPE_TITLE: Record<QuizScope, (lesson: number) => string> = {
+  lesson: (lesson) => `Lesson ${lesson}`,
+  'to-here': (lesson) => `Lessons 1 to ${lesson}`,
+  level: () => 'all lessons',
+};
+
+/** Which lessons to ask about. Each choice starts a new quiz and replaces the page, so Back still leaves the quiz. */
+function ScopePicker({ level, deck, scope }: QuizRunnerProps) {
+  const labels: Record<QuizScope, string> = {
+    lesson: 'This lesson',
+    'to-here': `Lessons 1–${deck.lesson}`,
+    level: `All of ${level}`,
+  };
+  return (
+    <nav aria-label="Lessons in this quiz" className="flex gap-1 p-1 rounded-xl bg-slate-200">
+      {quizScopes(level, deck.lesson).map((s) => (
+        <Link
+          key={s}
+          to={quizPath(level, deck, s)}
+          replace
+          aria-current={s === scope ? 'page' : undefined}
+          className={`flex-auto min-h-11 px-1 whitespace-nowrap inline-flex items-center justify-center rounded-lg text-center text-sm font-semibold ${FOCUS} ${
+            s === scope ? 'bg-white text-emerald-800 shadow-sm' : 'text-slate-700 hover:bg-slate-100'
+          }`}
+        >
+          {labels[s]}
+        </Link>
+      ))}
+    </nav>
   );
 }
 

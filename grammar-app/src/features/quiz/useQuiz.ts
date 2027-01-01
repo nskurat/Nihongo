@@ -8,7 +8,7 @@ import { kanjiQuestions } from '../../services/quiz/kanjiQuestions';
 import { KanjiReadings, kanjiReadings } from '../../services/quiz/readings';
 import type { Uid } from '../../types/content';
 import type { GrammarItem, KanjiItem, LevelType, VocabItem } from '../../types/japanese';
-import type { QuizDeck, QuizSection } from '../../utils/decks';
+import type { LessonSpan, QuizSection } from '../../utils/decks';
 import { isSectionAvailable, LESSON_RANGES } from '../../utils/levels';
 import { loadSection, StudyCard } from '../flashcards/loadDeck';
 
@@ -45,18 +45,18 @@ async function loadContent(level: LevelType, section: QuizSection): Promise<Quiz
   return { level: cards, readings: kanjiReadings(kanji.flat() as KanjiItem[]) };
 }
 
-function start({ level, readings }: QuizContent, { section, lesson }: QuizDeck): Quiz {
-  if (section === 'grammar') return { ...EMPTY, questions: grammarQuiz(level as GrammarItem[], lesson, Math.random) };
-  const cards = level.filter((card) => card.lesson === lesson);
+function start({ level, readings }: QuizContent, section: QuizSection, span: LessonSpan): Quiz {
+  if (section === 'grammar') return { ...EMPTY, questions: grammarQuiz(level as GrammarItem[], span, Math.random) };
+  const cards = level.filter((card) => card.lesson >= span.from && card.lesson <= span.to);
   const questions =
     section === 'kanji'
       ? kanjiQuestions(cards as KanjiItem[], level as KanjiItem[], readings, Math.random)
-      : vocabQuiz(level as VocabItem[], lesson, readings, Math.random);
+      : vocabQuiz(level as VocabItem[], span, readings, Math.random);
   return { ...EMPTY, questions };
 }
 
-/** A quiz on one lesson. Mount once per lesson. */
-export function useQuiz(level: LevelType, { section, lesson }: QuizDeck) {
+/** A quiz on one or more lessons of a section. Other lessons start a new quiz; mount once per section. */
+export function useQuiz(level: LevelType, section: QuizSection, { from, to }: LessonSpan) {
   const [content, setContent] = useState<QuizContent | null>(null);
   const [failed, setFailed] = useState(false);
   const [quiz, setQuiz] = useState<Quiz>(EMPTY);
@@ -67,7 +67,7 @@ export function useQuiz(level: LevelType, { section, lesson }: QuizDeck) {
       (loaded) => {
         if (cancelled) return;
         setContent(loaded);
-        setQuiz(start(loaded, { section, lesson }));
+        setQuiz(start(loaded, section, { from, to }));
       },
       () => {
         if (!cancelled) setFailed(true);
@@ -76,7 +76,7 @@ export function useQuiz(level: LevelType, { section, lesson }: QuizDeck) {
     return () => {
       cancelled = true;
     };
-  }, [level, section, lesson]);
+  }, [level, section, from, to]);
 
   const question: Question | undefined = quiz.questions[quiz.index];
   const find = (uid: Uid) => content?.level.find((card) => card.uid === uid);
@@ -96,8 +96,8 @@ export function useQuiz(level: LevelType, { section, lesson }: QuizDeck) {
     loading: !content && !failed,
     failed,
     question,
-    /** The lesson the question's item is from: grammar and verb forms also ask about earlier ones. */
-    from: question && find(question.uid)?.lesson,
+    /** The lesson the question's item is from: a quiz can span several, and grammar and verb forms also ask about earlier ones. */
+    askedLesson: question && find(question.uid)?.lesson,
     chosen: quiz.chosen,
     position: quiz.index + 1,
     total: quiz.questions.length,
@@ -105,6 +105,6 @@ export function useQuiz(level: LevelType, { section, lesson }: QuizDeck) {
     toReview: quiz.toReview.length,
     choose,
     next: () => setQuiz((q) => ({ ...q, index: q.index + 1, chosen: null })),
-    restart: () => content && setQuiz(start(content, { section, lesson })),
+    restart: () => content && setQuiz(start(content, section, { from, to })),
   };
 }

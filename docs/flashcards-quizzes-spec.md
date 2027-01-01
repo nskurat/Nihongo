@@ -77,7 +77,9 @@ has one place to go. It loads only the levels that have due cards.
 
 **Quiz**, `/:level/quiz/:mode`, e.g. `vocab-3`: 10 questions, one at a time, four options. After
 an answer: right or wrong in words and an icon, the correct answer, and "Next". The result page
-lists the missed items with links to their cards.
+lists the missed items with links to their cards. Before the first answer and after the result,
+the learner can switch to every lesson up to this one (`?lessons=to-here`) or the whole level
+(`?lessons=level`).
 
 **Other states:** loading; content failed to load (reload button); nothing due, with the next
 due date; unknown deck, which redirects to the level's vocabulary; progress cannot be saved, with
