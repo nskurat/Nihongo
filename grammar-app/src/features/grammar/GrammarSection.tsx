@@ -14,6 +14,7 @@ import { useAppStore } from '../../store/useAppStore';
 import { focusCardClass, useFocusItem } from '../useFocusItem';
 import { useScrollRestore } from '../useScrollRestore';
 import SectionLayout from '../../components/layout/SectionLayout';
+import { hasGrammarQuiz, quizPath } from '../../utils/decks';
 import { FromSearchPill } from '../search/SearchReturnBar';
 import { buildSearchPath } from '../search/searchUrl';
 import { S } from '../search/strings';
@@ -71,6 +72,7 @@ export default function GrammarSection({ activeLevel, activeLesson }: GrammarSec
         onSearchChange={setSearchQuery}
         shownCount={filteredContent.length}
         totalCount={currentContent.length}
+        quizPath={hasGrammarQuiz(activeLevel) ? quizPath(activeLevel, { section: 'grammar', lesson: activeLesson }) : undefined}
         bannerExtra={
           <>
             <p className="text-slate-500 text-sm mt-1">

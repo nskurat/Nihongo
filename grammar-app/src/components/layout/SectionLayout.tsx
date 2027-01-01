@@ -37,7 +37,7 @@ interface SectionLayoutProps {
   bannerExtra?: ReactNode;
   /** Flashcards for this lesson; the "Study" button shows when the section has them. */
   studyPath?: string;
-  /** The lesson's quiz, beside "Study". */
+  /** The lesson's quiz; the "Quiz" button shows when the section has one. */
   quizPath?: string;
   /** Bottom of the sidebar, e.g. grammar's "Browse by function" link. */
   sidebarFooter?: ReactNode;
@@ -150,7 +150,7 @@ export default function SectionLayout({
 
           <div
             className={`flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto ${
-              studyPath ? 'sm:flex-wrap md:justify-end' : ''
+              studyPath || quizPath ? 'sm:flex-wrap md:justify-end' : ''
             }`}
           >
             {/* Per-lesson filter (global search lives in the header) */}
@@ -168,11 +168,13 @@ export default function SectionLayout({
             <div className={`px-3.5 py-1.5 ${c.countBadge} rounded-lg border font-semibold text-xs text-center whitespace-nowrap`}>
               {searchQuery ? `${shownCount} of ${totalCount}` : totalCount} {theme.countNoun}
             </div>
-            {studyPath && totalCount > 0 && (
+            {(studyPath || quizPath) && totalCount > 0 && (
               <div className="flex gap-2">
-                <Link to={studyPath} className={`${BANNER_LINK} ${c.study} border-transparent text-white`}>
-                  <GraduationCap size={16} aria-hidden="true" /> Study
-                </Link>
+                {studyPath && (
+                  <Link to={studyPath} className={`${BANNER_LINK} ${c.study} border-transparent text-white`}>
+                    <GraduationCap size={16} aria-hidden="true" /> Study
+                  </Link>
+                )}
                 {quizPath && (
                   <Link to={quizPath} className={`${BANNER_LINK} bg-white hover:bg-slate-100 border-slate-300 text-slate-800`}>
                     <ListChecks size={16} aria-hidden="true" /> Quiz

@@ -8,7 +8,7 @@ import { axeViolations } from '../../../test/axe';
 import { FIXTURE_CONTENT, restoreContentSource, serveFixtureContent } from '../../../test/fixtures';
 import { mockSpeech } from '../../../test/mockSpeech';
 import { renderWithRouter } from '../../../test/renderWithRouter';
-import type { KanjiItem, VocabItem } from '../../../types/japanese';
+import type { GrammarItem, KanjiItem, VocabItem } from '../../../types/japanese';
 
 const QUIZ = '/n5/quiz/vocab-1';
 const WORDS: VocabItem[] = [
@@ -182,7 +182,52 @@ describe('word quiz', () => {
     expect(currentPath()).toMatch(/^\/n5\/kanji\/1/);
   });
 
+  it('quizzes a grammar lesson, filled up from earlier ones, and links missed patterns', async () => {
+    mockSpeech();
+    const POINTS: GrammarItem[] = [
+      ['に比べて', 'compared with', 'comparison', '兄に比べて、背が低い。'],
+      ['にとって', 'for someone', 'viewpoint-standpoint', '私にとって、大切だ。'],
+      ['によると', 'according to', 'hearsay', '新聞によると、雨だ。'],
+      ['を込めて', 'filled with', 'emotion-expression', '心を込めて、作った。'],
+    ].map(([title, meaning, tag, jp], i) => ({
+      uid: `n3-grammar-${i ? 1 : 2}-${i + 1}`, level: 'N3', section: 'grammar', lesson: i ? 1 : 2, title: `〜${title}`, meaning,
+      structure: 'N', explanation: '', tags: [tag], examples: [{ jp, en: `English: ${meaning}` }],
+    }));
+    const grammar = { 1: POINTS.slice(1), 2: POINTS.slice(0, 1) };
+    serveFixtureContent({ ...FIXTURE_CONTENT, N3: { grammar: { 24: [], ...grammar } } });
+    const user = userEvent.setup();
+    const { currentPath } = renderWithRouter(<App />, { route: '/n3/grammar/2' });
+    await user.click(await screen.findByRole('link', { name: 'Quiz' }));
+    expect(currentPath()).toBe('/n3/quiz/grammar-2');
+    expect(await screen.findByText('English: compared with')).toBeInTheDocument();
+    expect(within(screen.getByRole('navigation', { name: 'Sections' })).getByRole('button', { name: 'Grammar' }))
+      .toHaveAttribute('aria-current', 'page');
+    expect(screen.queryByText(/^From Lesson/)).not.toBeInTheDocument();
+    expect(await axeViolations()).toEqual([]);
+    await user.click(screen.getByRole('button', { name: 'にとって' }));
+    expect(screen.getByRole('status')).toHaveTextContent('Not quite〜に比べてcompared with');
+    expect(screen.getByRole('button', { name: 'Play audio: 兄に比べて、背が低い。' })).toBeInTheDocument();
+    expect(await axeViolations()).toEqual([]);
+    for (let i = 1; i < 4; i++) {
+      await user.click(screen.getByRole('button', { name: 'Next' }));
+      expect(screen.getByText('From Lesson 1')).toBeInTheDocument();
+      const asked = POINTS.find((p) => main().queryByText(`English: ${p.meaning}`))!;
+      await user.click(screen.getByRole('button', { name: asked.title.slice(1) }));
+    }
+    await user.click(screen.getByRole('button', { name: 'See result' }));
+    expect(screen.getByText('3 of 4 correct')).toBeInTheDocument();
+    await user.click(main().getByRole('link', { name: /compared with/ }));
+    expect(currentPath()).toMatch(/^\/n3\/grammar\/2/);
+  });
+
+  it('N5 grammar has no quiz button', async () => {
+    renderWithRouter(<App />, { route: '/n5/grammar/1' });
+    expect(await screen.findByRole('heading', { name: 'Lesson 1' })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Quiz' })).not.toBeInTheDocument();
+  });
+
   it.each([
+    ['/n5/quiz/grammar-1', '/n5/grammar/1'],
     ['/n5/quiz/vocab-99', '/n5/vocab/1'],
     ['/n5/quiz/kanji-99', '/n5/kanji/1'],
     ['/N5/quiz/vocab-1', QUIZ],

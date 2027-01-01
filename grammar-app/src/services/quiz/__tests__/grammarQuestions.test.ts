@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { GrammarItem } from '../../../types/japanese';
-import { GAP, grammarQuestions, patternForms } from '../grammarQuestions';
+import { GAP, grammarQuestions, grammarQuiz, patternForms } from '../grammarQuestions';
 import { seeded } from './seeded';
 
 let n = 0;
@@ -29,6 +29,22 @@ describe('patternForms', () => {
     ['〜は', []],
   ])('%s', (title, forms) => {
     expect(patternForms(title)).toEqual(forms);
+  });
+});
+
+describe('grammarQuiz', () => {
+  it("asks the lesson's own points first, then earlier lessons', never later ones", () => {
+    const level = [COMPARE, ...FAIR].map((p, i) => ({ ...p, lesson: i + 1 }));
+    const lessons = (lesson: number) =>
+      grammarQuiz(level, lesson, seeded()).map((q) => level.find((p) => p.uid === q.uid)!.lesson);
+    expect(lessons(1)).toEqual([1]);
+    expect(lessons(3)[0]).toBe(3);
+    expect([...lessons(3)].sort()).toEqual([1, 2, 3]);
+  });
+
+  it('stops at ten', () => {
+    const level = [...Array(4)].flatMap((_, i) => [COMPARE, ...FAIR].map((p) => ({ ...p, uid: `n3-grammar-${i + 1}-${p.uid}` as const, lesson: i + 1 })));
+    expect(grammarQuiz(level as GrammarItem[], 4, seeded())).toHaveLength(10);
   });
 });
 

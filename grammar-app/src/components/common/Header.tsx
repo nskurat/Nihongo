@@ -7,7 +7,7 @@ import { useAppStore } from '../../store/useAppStore';
 import { useAiUiStore } from '../../store/useAiStore';
 import { parseLevel, getDefaultLesson, clampLessonForLevel, isSectionAvailable } from '../../utils/levels';
 import { SECTIONS } from '../../utils/sections';
-import { FLASHCARDS, parseDeck, QUIZ, REVIEW_PATH } from '../../utils/decks';
+import { FLASHCARDS, parseDeck, parseQuizDeck, QUIZ, REVIEW_PATH } from '../../utils/decks';
 import { useDueCount } from './useDueCount';
 import HeaderSearch, { MobileSearchButton, type SearchEntryState } from './HeaderSearch';
 import { isSearchPath, SEARCH_PATH } from '../../features/search/searchUrl';
@@ -36,7 +36,8 @@ export default function Header() {
   const rawLevel = pathSegments[0]?.toUpperCase();
   // Flashcards and quizzes belong to a lesson: its section and number stand in for the deck's.
   const onDeck = [FLASHCARDS, QUIZ].includes(pathSegments[1]?.toLowerCase());
-  const deck = onDeck ? parseDeck(parseLevel(rawLevel), pathSegments[2]) : null;
+  const parse = pathSegments[1]?.toLowerCase() === QUIZ ? parseQuizDeck : parseDeck;
+  const deck = onDeck ? parse(parseLevel(rawLevel), pathSegments[2]) : null;
   const rawSection = onDeck ? (deck?.section ?? 'vocab') : pathSegments[1]?.toLowerCase();
   const rawLesson = onDeck ? deck && String(deck.lesson) : pathSegments[2];
 

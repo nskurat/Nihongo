@@ -2,9 +2,9 @@ import { contentRepository } from '../../services/content/StaticContentSource';
 import { LevelProgress, progressRepository } from '../../services/progress/ProgressStore';
 import { dueUids } from '../../services/progress/session';
 import { dayNumber } from '../../services/progress/srs';
-import type { Uid } from '../../types/content';
+import type { StudyItem, Uid } from '../../types/content';
 import type { KanjiItem, LevelType, VocabItem } from '../../types/japanese';
-import type { Deck, DeckSection } from '../../utils/decks';
+import type { Deck, DeckSection, QuizSection } from '../../utils/decks';
 import { parseLevel } from '../../utils/levels';
 
 export type StudyCard = VocabItem | KanjiItem;
@@ -23,10 +23,10 @@ export interface StudyDeck {
 const front = (card: StudyCard): string => (isKanji(card) ? card.kanji : card.word);
 
 /** Every card of one section of a level, in lesson order. */
-export async function loadSection(level: LevelType, section: DeckSection): Promise<StudyCard[]> {
+export async function loadSection<T extends StudyItem = StudyCard>(level: LevelType, section: QuizSection): Promise<T[]> {
   const lessons = await contentRepository.listLessons(level, section);
   return (
-    await Promise.all(lessons.map((l) => contentRepository.getItems<StudyCard>(level, section, l.lesson)))
+    await Promise.all(lessons.map((l) => contentRepository.getItems<T>(level, section, l.lesson)))
   ).flat();
 }
 

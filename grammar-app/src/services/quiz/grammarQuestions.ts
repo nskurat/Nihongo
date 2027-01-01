@@ -105,22 +105,29 @@ function pickWrong(answer: Point, gap: Gap, level: Point[], random: Random): str
   return null;
 }
 
-/** One question on each point of the lesson that has a usable example, at most ten. */
+/** Most lessons have under ten points, so a quiz on one is filled up from earlier lessons. */
+export function grammarQuiz(level: GrammarItem[], lesson: number, random: Random): Question[] {
+  const own = grammarQuestions(level.filter((i) => i.lesson === lesson), level, random);
+  const earlier = level.filter((i) => i.lesson < lesson);
+  return [...own, ...grammarQuestions(earlier, level, random, QUESTIONS_PER_QUIZ - own.length)];
+}
+
+/** One question on each point given that has a usable example, at most `count`. */
 export function grammarQuestions(
-  lesson: GrammarItem[],
+  points: GrammarItem[],
   level: GrammarItem[],
   random: Random,
   count = QUESTIONS_PER_QUIZ
 ): Question[] {
-  const points = level.map(toPoint);
-  const byUid = new Map(points.map((p) => [p.item.uid, p]));
+  const all = level.map(toPoint);
+  const byUid = new Map(all.map((p) => [p.item.uid, p]));
   const questions: Question[] = [];
-  for (const item of shuffle(lesson, random)) {
+  for (const item of shuffle(points, random)) {
     if (questions.length === count) break;
     const answer = byUid.get(item.uid);
     if (!answer || answer.gaps.length === 0 || answer.functions.size === 0) continue;
     const gap = pickOne(answer.gaps, random);
-    const wrong = pickWrong(answer, gap, points, random);
+    const wrong = pickWrong(answer, gap, all, random);
     if (!wrong) continue;
     const options = shuffle([gap.text, ...wrong], random);
     questions.push({

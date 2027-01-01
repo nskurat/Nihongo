@@ -14,6 +14,7 @@ const PAGES: Array<{ path: string; shows: string; skip?: 'contrast' | 'sideways 
   { path: 'n1/flashcards/vocab-2', shows: lessonItems('n1', 'vocab', 2)[0].word },
   { path: 'n3/quiz/vocab-2', shows: 'Question 1 / 10' },
   { path: 'n5/quiz/kanji-2', shows: 'Question 1 / 10' },
+  { path: 'n1/quiz/grammar-30', shows: 'Question 1 / 10' },
   { path: 'review', shows: 'Nothing to review yet' },
   { path: 'search?q=water', shows: '水', skip: 'sideways scroll' },
 ];
