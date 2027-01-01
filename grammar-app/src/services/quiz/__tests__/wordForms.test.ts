@@ -83,9 +83,9 @@ describe('vocabQuiz', () => {
     Array.from({ length: 20 }, (_, i) => i + 1).flatMap((lesson) => [
       word('飲む', 'のむ', V, lesson, l), word('食べる', 'たべる', 'verb-ichidan', lesson, l), word('高い', 'たかい', 'i-adjective', lesson, l),
     ]);
-  const asked = (l: 'N5' | 'N4' | 'N3', lesson: number) => {
+  const asked = (l: 'N5' | 'N4' | 'N3', lesson: number, from = lesson) => {
     const words = level(l);
-    return Array.from({ length: 40 }, (_, i) => vocabQuiz(words, lesson, NO_KANJI, seeded(i + 1)).filter((q) => KINDS.test(q.kind)));
+    return Array.from({ length: 40 }, (_, i) => vocabQuiz(words, { from, to: lesson }, NO_KANJI, seeded(i + 1)).filter((q) => KINDS.test(q.kind)));
   };
   const kinds = (l: 'N5' | 'N4' | 'N3', lesson: number) => [...new Set(asked(l, lesson).flat().map((q) => q.kind))].sort();
 
@@ -112,10 +112,18 @@ describe('vocabQuiz', () => {
     expect(asked('N4', 5).flat().every((q) => Number(q.uid.split('-')[2]) <= 5)).toBe(true);
   });
 
+  it('over several lessons, asks the forms the last one knows, on words from all of them', () => {
+    const forms = asked('N5', 12, 1);
+    expect(forms.every((qs) => qs.length === FORMS_PER_QUIZ)).toBe(true);
+    expect([...new Set(forms.flat().map((q) => q.kind))].sort()).toEqual(['adjective-negative', 'adjective-past']);
+    const lessons = forms.flat().map((q) => Number(q.uid.split('-')[2]));
+    expect([...new Set(lessons)].sort((a, b) => a - b)).toEqual(Array.from({ length: 12 }, (_, i) => i + 1));
+  });
+
   it('never asks about the same word twice', () => {
     const words = level('N4');
     for (let i = 1; i < 30; i++) {
-      const uids = vocabQuiz(words, 4, NO_KANJI, seeded(i)).map((q) => q.uid);
+      const uids = vocabQuiz(words, { from: 4, to: 4 }, NO_KANJI, seeded(i)).map((q) => q.uid);
       expect(new Set(uids).size).toBe(uids.length);
     }
   });

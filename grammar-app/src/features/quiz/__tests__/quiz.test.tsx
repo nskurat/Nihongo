@@ -113,6 +113,39 @@ describe('word quiz', () => {
     expect(currentPath()).toMatch(/^\/n5\/vocab\/1/);
   });
 
+  it('widens to earlier lessons or the whole level, keeps focus on the choice and hides it once under way', async () => {
+    const lessons = Object.fromEntries(WORDS.map((w, i) => [i + 1, [{ ...w, uid: `n5-vocab-${i + 1}-1`, lesson: i + 1 } as VocabItem]]));
+    serveFixtureContent({ ...FIXTURE_CONTENT, N5: { ...FIXTURE_CONTENT.N5, vocab: lessons, kanji: {} } });
+    const user = userEvent.setup();
+    const { currentPath } = renderWithRouter(<App />, { route: '/n5/quiz/vocab-3' });
+    expect(await screen.findByText(/1 \/ 1$/)).toBeInTheDocument();
+    const picker = () => within(screen.getByRole('navigation', { name: 'Lessons in this quiz' }));
+    expect(picker().getByRole('link', { name: 'This lesson' })).toHaveAttribute('aria-current', 'page');
+    expect(screen.queryByText(/^From Lesson/)).not.toBeInTheDocument();
+
+    await user.click(picker().getByRole('link', { name: 'Lessons 1–3' }));
+    expect(currentPath()).toBe('/n5/quiz/vocab-3?lessons=to-here');
+    expect(await screen.findByText(/1 \/ 3$/)).toBeInTheDocument();
+    expect(picker().getByRole('link', { name: 'Lessons 1–3' })).toHaveFocus();
+    expect(screen.getByText(/^From Lesson [123]$/)).toBeInTheDocument();
+    expect(await axeViolations()).toEqual([]);
+
+    await user.click(picker().getByRole('link', { name: 'All of N5' }));
+    expect(currentPath()).toBe('/n5/quiz/vocab-3?lessons=level');
+    expect(await screen.findByText(/1 \/ 4$/)).toBeInTheDocument();
+    await user.click(read().right);
+    await user.click(screen.getByRole('button', { name: 'Next' }));
+    expect(screen.queryByRole('navigation', { name: 'Lessons in this quiz' })).not.toBeInTheDocument();
+    for (let i = 2; i <= 4; i++) {
+      await user.click(read().right);
+      await user.click(screen.getByRole('button', { name: /Next|See result/ }));
+    }
+    expect(screen.getByText('4 of 4 correct')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Back to Lesson 3' })).toBeInTheDocument();
+    await user.click(picker().getByRole('link', { name: 'This lesson' }));
+    expect(await screen.findByText(/1 \/ 1$/)).toBeInTheDocument();
+  });
+
   it('a wrong answer brings a studied word back today; a right one changes nothing', async () => {
     for (const w of WORDS) await progressRepository.recordReview(w.uid, 'easy', today());
     const before = await progressRepository.getLevel('N5');
@@ -250,6 +283,7 @@ describe('word quiz', () => {
     ['/n5/quiz/vocab-99', '/n5/vocab/1'],
     ['/n5/quiz/kanji-99', '/n5/kanji/1'],
     ['/N5/quiz/vocab-1', QUIZ],
+    ['/N5/quiz/vocab-3?lessons=level', '/n5/quiz/vocab-3?lessons=level'],
   ])('%s goes to %s', async (from, to) => {
     const { currentPath } = renderWithRouter(<App />, { route: from });
     await waitFor(() => expect(currentPath()).toBe(to));

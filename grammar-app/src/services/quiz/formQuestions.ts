@@ -1,4 +1,5 @@
 import type { LevelType, VocabItem } from '../../types/japanese';
+import type { LessonSpan } from '../../utils/decks';
 import { quizMeaning } from './meaning';
 import { FormKind, OPTIONS, pickOne, Question, QUESTIONS_PER_QUIZ, Random, shuffle } from './question';
 import { KanjiReadings } from './readings';
@@ -8,7 +9,7 @@ import { wordQuestions } from './wordQuestions';
 /** Verb and adjective forms in a vocabulary quiz: "飲みます: which is the て-form?" Pure. */
 
 export const FORMS_PER_QUIZ = 3;
-/** Of those, how many are about the lesson's own words when earlier lessons have some too. */
+/** Of those, how many are about the quiz's own lessons when earlier ones have some too. */
 const OWN_FORMS = 2;
 
 /** The N5 grammar lesson that teaches each form. N4 knows them all; from N3 up they are no longer asked. */
@@ -58,15 +59,15 @@ function formQuestions(words: VocabItem[], level: LevelType, lesson: number, ran
 }
 
 /**
- * The quiz on a vocabulary lesson: its words, and at N5 and N4 a few forms. Earlier lessons join in for
- * the forms, because most N5 verbs are taught before the forms are.
+ * The quiz on one or more vocabulary lessons: their words, and at N5 and N4 a few forms taught by the
+ * last of them. Earlier lessons join in for the forms, because most N5 verbs are taught before the forms are.
  */
-export function vocabQuiz(words: VocabItem[], lesson: number, readings: KanjiReadings, random: Random): Question[] {
-  const own = words.filter((w) => w.lesson === lesson);
+export function vocabQuiz(words: VocabItem[], { from, to }: LessonSpan, readings: KanjiReadings, random: Random): Question[] {
+  const own = words.filter((w) => w.lesson >= from && w.lesson <= to);
   if (own.length === 0) return [];
   const { level } = own[0];
-  const earlier = formQuestions(words.filter((w) => w.lesson < lesson), level, lesson, random, FORMS_PER_QUIZ);
-  const ownForms = formQuestions(own, level, lesson, random, Math.max(OWN_FORMS, FORMS_PER_QUIZ - earlier.length));
+  const earlier = formQuestions(words.filter((w) => w.lesson < from), level, to, random, FORMS_PER_QUIZ);
+  const ownForms = formQuestions(own, level, to, random, Math.max(OWN_FORMS, FORMS_PER_QUIZ - earlier.length));
   const forms = [...ownForms, ...earlier].slice(0, FORMS_PER_QUIZ);
   const asked = new Set(forms.map((q) => q.uid));
   const rest = own.filter((w) => !asked.has(w.uid));

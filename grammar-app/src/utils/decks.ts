@@ -40,5 +40,32 @@ export function parseDeck(level: LevelType, raw: string | undefined): Deck | nul
 export const deckPath = (level: LevelType, { section, lesson }: Deck): string =>
   `/${level.toLowerCase()}/${FLASHCARDS}/${section}-${lesson}`;
 
-export const quizPath = (level: LevelType, { section, lesson }: QuizDeck): string =>
-  `/${level.toLowerCase()}/${QUIZ}/${section}-${lesson}`;
+/** Which lessons a quiz opened from a lesson asks about: that one, everything up to it, or the whole level. */
+export type QuizScope = 'lesson' | 'to-here' | 'level';
+
+/** The query parameter that holds the scope, so the path still says which lesson to go back to. */
+export const SCOPE_PARAM = 'lessons';
+
+/** The scopes that differ from each other: on the first lesson "up to here" is the lesson, on the last it is the level. */
+export function quizScopes(level: LevelType, lesson: number): QuizScope[] {
+  const { min, max } = LESSON_RANGES[level];
+  return lesson === min || lesson === max ? ['lesson', 'level'] : ['lesson', 'to-here', 'level'];
+}
+
+/** Anything this lesson doesn't offer is read as the lesson alone. */
+export const parseQuizScope = (level: LevelType, lesson: number, raw: string | null): QuizScope =>
+  quizScopes(level, lesson).find((s) => s === raw) ?? 'lesson';
+
+/** First and last lesson of a quiz. */
+export interface LessonSpan {
+  from: number;
+  to: number;
+}
+
+export function quizSpan(level: LevelType, lesson: number, scope: QuizScope): LessonSpan {
+  const { min, max } = LESSON_RANGES[level];
+  return { from: scope === 'lesson' ? lesson : min, to: scope === 'level' ? max : lesson };
+}
+
+export const quizPath = (level: LevelType, { section, lesson }: QuizDeck, scope: QuizScope = 'lesson'): string =>
+  `/${level.toLowerCase()}/${QUIZ}/${section}-${lesson}${scope === 'lesson' ? '' : `?${SCOPE_PARAM}=${scope}`}`;

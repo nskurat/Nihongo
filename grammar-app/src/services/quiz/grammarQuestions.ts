@@ -1,4 +1,5 @@
 import type { GrammarItem } from '../../types/japanese';
+import type { LessonSpan } from '../../utils/decks';
 import { MeaningKeys, meaningKeys, overlaps } from './meaning';
 import { OPTIONS, pickOne, Question, QUESTIONS_PER_QUIZ, Random, shuffle } from './question';
 
@@ -105,10 +106,10 @@ function pickWrong(answer: Point, gap: Gap, level: Point[], random: Random): str
   return null;
 }
 
-/** Most lessons have under ten points, so a quiz on one is filled up from earlier lessons. */
-export function grammarQuiz(level: GrammarItem[], lesson: number, random: Random): Question[] {
-  const own = grammarQuestions(level.filter((i) => i.lesson === lesson), level, random);
-  const earlier = level.filter((i) => i.lesson < lesson);
+/** Most lessons have under ten points, so a quiz on one is filled up from the lessons before it. */
+export function grammarQuiz(level: GrammarItem[], { from, to }: LessonSpan, random: Random): Question[] {
+  const own = grammarQuestions(level.filter((i) => i.lesson >= from && i.lesson <= to), level, random);
+  const earlier = level.filter((i) => i.lesson < from);
   return [...own, ...grammarQuestions(earlier, level, random, QUESTIONS_PER_QUIZ - own.length)];
 }
 
