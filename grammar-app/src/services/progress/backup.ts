@@ -1,11 +1,11 @@
 import type { Uid } from '../../types/content';
+import { moveProgress, PROGRESS_VERSION } from './movedUids';
 import { isCardProgress, LevelProgress } from './ProgressStore';
 import type { CardProgress } from './srs';
 
 /** The backup file: review progress only, never API keys, stories or AI notes. Pure. */
 
 const APP = 'nihongo-progress';
-const VERSION = 1;
 const UID = /^n[1-5]-(vocab|kanji|grammar)-\d+-\d+$/;
 
 export interface Backup {
@@ -17,7 +17,7 @@ export interface Backup {
 export type BackupError = 'not-a-backup' | 'newer-version';
 
 export function createBackup(cards: LevelProgress, now: Date): string {
-  return JSON.stringify({ app: APP, version: VERSION, createdAt: now.toISOString(), cards });
+  return JSON.stringify({ app: APP, version: PROGRESS_VERSION, createdAt: now.toISOString(), cards });
 }
 
 /** `nihongo-progress-2026-12-31.json`, in local time. */
@@ -39,7 +39,7 @@ export function parseBackup(text: string): Backup | BackupError {
     return 'not-a-backup';
   }
   if (data.app !== APP || typeof data.version !== 'number') return 'not-a-backup';
-  if (data.version > VERSION) return 'newer-version';
+  if (data.version > PROGRESS_VERSION) return 'newer-version';
   if (typeof data.cards !== 'object' || data.cards === null) return 'not-a-backup';
 
   const cards = Object.fromEntries(
@@ -50,7 +50,7 @@ export function parseBackup(text: string): Backup | BackupError {
   if (Object.keys(cards).length === 0) return 'not-a-backup';
   const createdAt =
     typeof data.createdAt === 'string' && !Number.isNaN(Date.parse(data.createdAt)) ? data.createdAt : null;
-  return { createdAt, cards };
+  return { createdAt, cards: moveProgress(cards, data.version) };
 }
 
 export interface RestorePlan {

@@ -12,9 +12,8 @@ import { parseLevel, clampLessonForLevel, canonicalLessonPath } from './utils/le
 import { parseLegacyUrl } from './utils/legacyUrl';
 import { FLASHCARDS, QUIZ, REVIEW_PATH } from './utils/decks';
 
-const DEFAULT_ROUTE = '/n3/grammar/1';
-
 // Pages and dialogs that most visits never open are their own chunks: lesson pages pay nothing for them.
+const HomePage = lazy(() => import('./features/home/HomePage'));
 const SearchPage = lazy(() => import('./features/search/SearchPage'));
 const ReadingSection = lazy(() => import('./features/reading/ReadingSection'));
 const AiSettingsModal = lazy(() => import('./components/common/AiSettingsModal'));
@@ -63,15 +62,18 @@ function ContentWrapper() {
   );
 }
 
-// Redirects root and unmatched paths, honoring legacy ?level=&section=&lesson=
-// query params and #section hash shortcuts from before the router existed.
-function LegacyRedirect() {
+// The root and every unmatched path: the landing page, unless the address carries the
+// ?level=&section=&lesson= params or #section shortcut from before the router existed.
+function Landing() {
   const location = useLocation();
   const target = parseLegacyUrl(location.search, location.hash);
-  const to = target
-    ? `/${target.level.toLowerCase()}/${target.section}/${target.lesson}`
-    : DEFAULT_ROUTE;
-  return <Navigate to={to} replace />;
+  if (target) return <Navigate to={`/${target.level.toLowerCase()}/${target.section}/${target.lesson}`} replace />;
+  if (location.pathname !== '/') return <Navigate to="/" replace />;
+  return (
+    <Suspense fallback={<div className="max-w-6xl mx-auto p-6" aria-busy="true" />}>
+      <HomePage />
+    </Suspense>
+  );
 }
 
 export default function App() {
@@ -95,7 +97,7 @@ export default function App() {
           {/* A crashed page keeps the header usable; navigating anywhere clears it. */}
           <ErrorBoundary resetKey={pathname}>
             <Routes>
-              {/* Declared explicitly: a one-segment path would otherwise fall to the legacy redirect. */}
+              {/* Declared explicitly: a one-segment path would otherwise open the landing page. */}
               <Route
                 path="/search"
                 element={
@@ -130,8 +132,7 @@ export default function App() {
               />
               <Route path="/:level/:section/:lesson" element={<ContentWrapper />} />
               <Route path="/:level/:section" element={<ContentWrapper />} />
-              <Route path="/" element={<LegacyRedirect />} />
-              <Route path="*" element={<LegacyRedirect />} />
+              <Route path="*" element={<Landing />} />
             </Routes>
           </ErrorBoundary>
         </div>

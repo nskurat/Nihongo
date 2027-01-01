@@ -159,7 +159,7 @@ export function aliasKey(s: string): string {
 }
 
 /**
- * Kanji spellings of a word the course teaches in kana, reviewed by the teacher (2026-11-01).
+ * Other kanji spellings of a word the course teaches in kana (or, for 円い, in its usual kanji), reviewed by the teacher (2026-11-01).
  * Their glosses are worded differently (相応しい "appropriate" vs ふさわしい "worthy of"), so
  * the content scripts' gloss check alone misses them: scripts/lib/jlptContent.ts treats the
  * kana row as covering them (the N1 regeneration doesn't re-add them) and
@@ -172,4 +172,5 @@ export const SAME_WORD_SPELLINGS: Readonly<Record<string, string>> = {
   やり遂げる: 'やりとげる', お洒落: 'おしゃれ', この頃: 'このごろ', その外: 'そのほか', 恐らく: 'おそらく',
   慌てる: 'あわてる', 今更: 'いまさら', 当てはまる: 'あてはまる', 余程: 'よほど', 呆れる: 'あきれる',
   是非: 'ぜひ', 大した: 'たいした',
+  円い: '丸い',
 };

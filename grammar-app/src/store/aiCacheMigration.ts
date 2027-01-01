@@ -377,8 +377,15 @@ export function v13N3Maps(): Partial<Record<ArtifactKind, Record<string, string>
   return v13Maps;
 }
 
+// v14: 円い and 丸い, one word listed twice in N5 Lesson 10, became one row, and the lesson's last
+// row (不味い) took the freed place (scripts/merge-duplicate-vocab.ts).
+export const V14_VOCAB_UIDS: Readonly<Record<string, string>> = {
+  'n5-vocab-10-32': 'n5-vocab-10-15',
+  'n5-vocab-10-52': 'n5-vocab-10-32',
+};
+
 /**
- * Migrates any persisted AI cache to v13: one artifact map (the v8 shape) with every
+ * Migrates any persisted AI cache to v14: one artifact map (the v8 shape) with every
  * artifact under its item's current uid. v4–v7 keep their entries, minus the uids later content changes
  * reassigned; anything older starts empty (its keys were the pre-uid ids, which collide
  * across levels).
@@ -391,6 +398,7 @@ export function migrateAiCache(persisted: unknown, version: number): { artifacts
     if (version < 11) artifacts = renameArtifacts(artifacts, v11N5Maps());
     if (version < 12) artifacts = renameArtifacts(artifacts, v12N4Maps());
     if (version < 13) artifacts = renameArtifacts(artifacts, v13N3Maps());
+    if (version < 14) artifacts = renameArtifacts(artifacts, { 'vocab-help': V14_VOCAB_UIDS });
     return { artifacts };
   }
   const maps = persisted as LegacyAiMaps | undefined;
@@ -403,6 +411,5 @@ export function migrateAiCache(persisted: unknown, version: number): { artifacts
   if (version < 7) notes = withoutShiftedUids(notes, V7_FIRST_SHIFTED_VOCAB_UIDS);
 
   const artifacts = fromLegacyMaps({ ...maps, aiKanjiMnemonics: mnemonics, aiVocabNotes: notes });
-  const renumbered = renumberVocabArtifacts(renumberVocabArtifacts(artifacts, V9), V10);
-  return { artifacts: renameArtifacts(renameArtifacts(renameArtifacts(renumbered, v11N5Maps()), v12N4Maps()), v13N3Maps()) };
+  return migrateAiCache({ artifacts }, 8);
 }

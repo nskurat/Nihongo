@@ -57,8 +57,6 @@ Data in `src/data/*.json` is generated: fix through `scripts/`, never by hand.
   need a native speaker's check.
 - **Readings of kanji example words**: only those that also have a vocabulary row were compared
   (2027-01), so a rare reading of any other word could remain. Needs a native speaker's check.
-- **円い and 丸い** are the same word twice in N5 (n5-vocab-10-15, n5-vocab-10-32). Removing one
-  shifts uids, so it needs a migration.
 - **Quiz options that give the answer away**: a bracket in both prompt and option (宛[友人〜],
   n3-vocab-10-72); a reading cut from a word with kana after it (だいす for 大人, n5-kanji-3-6).
 - **Owner's local runs** (downloads the sandbox can't reach; run all checks before and after):
@@ -110,7 +108,7 @@ Updated 2026-12-12 (vitest 5, jsdom 31, jest-dom 8, TypeScript 6.0; 0 audit find
 - Lesson ranges live in `utils/levels.ts`. Uids are `{level}-{section}-{lesson}-{n}`.
 - Any change that moves uids ships an AI-cache migration in `store/aiCacheMigration.ts` (bump
   the store version) so paid results follow their item.
-  Review progress (`services/progress/`) is keyed by the same uids and must move with them.
+  Review progress is keyed by the same uids: add the move to `services/progress/movedUids.ts`.
 - Kanji files keep some higher-list kanji where the lesson vocab uses them; moving them would
   renumber studied lessons. A list word taught at a lower level is not repeated higher up.
 - Content is reached only through `contentRepository` (except `utils/tags.ts`). Dialogs use

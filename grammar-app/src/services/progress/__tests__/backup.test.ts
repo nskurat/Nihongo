@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { backupFileName, createBackup, parseBackup, planRestore } from '../backup';
+import { PROGRESS_VERSION } from '../movedUids';
 import { LocalStorageProgressStore } from '../ProgressStore';
 import { review } from '../srs';
 
@@ -27,7 +28,12 @@ describe('backup file', () => {
   });
 
   it('refuses a newer format', () => {
-    expect(parseBackup(file({ version: 2 }))).toBe('newer-version');
+    expect(parseBackup(file({ version: PROGRESS_VERSION + 1 }))).toBe('newer-version');
+  });
+
+  it('reads a file from before 円い and 丸い were merged under today\'s uids', () => {
+    const old = parseBackup(file({ cards: { 'n5-vocab-10-32': card(DAY), 'n5-vocab-10-52': card(DAY - 1) } }));
+    expect(old).toMatchObject({ cards: { 'n5-vocab-10-15': card(DAY), 'n5-vocab-10-32': card(DAY - 1) } });
   });
 
   it('leaves out damaged records, unknown ids and extra fields', () => {
