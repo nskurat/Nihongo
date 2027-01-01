@@ -3,7 +3,16 @@ import type { Uid } from '../../types/content';
 export const QUESTIONS_PER_QUIZ = 10;
 export const OPTIONS = 4;
 
-export type QuestionKind = 'word-to-meaning' | 'meaning-to-word' | 'kanji-to-meaning' | 'reading' | 'grammar-gap';
+/** Choose the form of a verb or an い-adjective. */
+export type FormKind =
+  | 'te-form'
+  | 'ta-form'
+  | 'nai-form'
+  | 'dictionary-form'
+  | 'adjective-negative'
+  | 'adjective-past';
+
+export type QuestionKind = 'word-to-meaning' | 'meaning-to-word' | 'kanji-to-meaning' | 'reading' | 'grammar-gap' | FormKind;
 
 /** One multiple-choice question about one item. */
 export interface Question {
@@ -11,7 +20,9 @@ export interface Question {
   uid: Uid;
   kind: QuestionKind;
   prompt: string;
-  /** Shown under the prompt: the translation of a sentence with a gap. */
+  /** How the prompt is read, when the question isn't about that. */
+  promptReading?: string;
+  /** Shown under the prompt: what it means, when the question isn't about that. */
   hint?: string;
   options: string[];
   /** Index of the right option. */

@@ -220,6 +220,25 @@ describe('word quiz', () => {
     expect(currentPath()).toMatch(/^\/n3\/grammar\/2/);
   });
 
+  it('asks for a verb form, showing how the verb is read and what it means', async () => {
+    mockSpeech();
+    const verb: VocabItem = {
+      uid: 'n5-vocab-14-1', level: 'N5', section: 'vocab', lesson: 14, word: '飲みます', reading: 'のみます', pos: 'verb-godan', meaning: 'to drink',
+    };
+    vi.spyOn(Math, 'random').mockReturnValue(0.1);
+    serveFixtureContent({ ...FIXTURE_CONTENT, N5: { ...FIXTURE_CONTENT.N5, vocab: { 14: [verb] }, kanji: {} } });
+    const user = userEvent.setup();
+    renderWithRouter(<App />, { route: '/n5/quiz/vocab-14' });
+    expect(await screen.findByText('Which is the て-form?')).toBeInTheDocument();
+    expect(main().getByText('のみます')).toBeInTheDocument();
+    expect(main().getByText('to drink')).toBeInTheDocument();
+    expect(await axeViolations()).toEqual([]);
+    await user.click(screen.getByRole('button', { name: '飲んで' }));
+    expect(screen.getByRole('status')).toHaveTextContent('Correct飲んでのんで');
+    expect(screen.getByRole('button', { name: 'Play audio: 飲んで' })).toBeInTheDocument();
+    expect(await axeViolations()).toEqual([]);
+  });
+
   it('N5 grammar has no quiz button', async () => {
     renderWithRouter(<App />, { route: '/n5/grammar/1' });
     expect(await screen.findByRole('heading', { name: 'Lesson 1' })).toBeInTheDocument();

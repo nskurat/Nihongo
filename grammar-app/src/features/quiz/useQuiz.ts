@@ -2,10 +2,10 @@ import { useEffect, useState } from 'react';
 import { progressRepository } from '../../services/progress/ProgressStore';
 import { dayNumber } from '../../services/progress/srs';
 import type { Question } from '../../services/quiz/question';
+import { vocabQuiz } from '../../services/quiz/formQuestions';
 import { grammarQuiz } from '../../services/quiz/grammarQuestions';
 import { kanjiQuestions } from '../../services/quiz/kanjiQuestions';
 import { KanjiReadings, kanjiReadings } from '../../services/quiz/readings';
-import { wordQuestions } from '../../services/quiz/wordQuestions';
 import type { Uid } from '../../types/content';
 import type { GrammarItem, KanjiItem, LevelType, VocabItem } from '../../types/japanese';
 import type { QuizDeck, QuizSection } from '../../utils/decks';
@@ -51,7 +51,7 @@ function start({ level, readings }: QuizContent, { section, lesson }: QuizDeck):
   const questions =
     section === 'kanji'
       ? kanjiQuestions(cards as KanjiItem[], level as KanjiItem[], readings, Math.random)
-      : wordQuestions(cards as VocabItem[], level as VocabItem[], readings, Math.random);
+      : vocabQuiz(level as VocabItem[], lesson, readings, Math.random);
   return { ...EMPTY, questions };
 }
 
@@ -96,7 +96,7 @@ export function useQuiz(level: LevelType, { section, lesson }: QuizDeck) {
     loading: !content && !failed,
     failed,
     question,
-    /** The lesson the question's item is from: a grammar quiz also asks about earlier ones. */
+    /** The lesson the question's item is from: grammar and verb forms also ask about earlier ones. */
     from: question && find(question.uid)?.lesson,
     chosen: quiz.chosen,
     position: quiz.index + 1,
