@@ -181,7 +181,7 @@ describe('word quiz', () => {
     expect(screen.getByRole('group', { name: 'Levels to mix' })).toHaveAccessibleDescription(
       'Whole levels: N5 and at least one more.'
     );
-    expect(screen.getByText('New quiz: all of N5, N3, 8 questions.')).toBeInTheDocument();
+    expect(screen.getByText('New quiz: vocabulary, all of N5, N3, 8 questions.')).toBeInTheDocument();
 
     // Two quick presses both count, though the address follows later.
     act(() => toggle('N4').click());

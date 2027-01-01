@@ -10,7 +10,7 @@ import { useAiUiStore } from './store/useAiStore';
 import { SectionType } from './types/japanese';
 import { parseLevel, clampLessonForLevel, canonicalLessonPath } from './utils/levels';
 import { parseLegacyUrl } from './utils/legacyUrl';
-import { FLASHCARDS, QUIZ, REVIEW_PATH } from './utils/decks';
+import { CUSTOM_QUIZ_PATH, FLASHCARDS, QUIZ, REVIEW_PATH } from './utils/decks';
 
 // Pages and dialogs that most visits never open are their own chunks: lesson pages pay nothing for them.
 const HomePage = lazy(() => import('./features/home/HomePage'));
@@ -19,6 +19,8 @@ const ReadingSection = lazy(() => import('./features/reading/ReadingSection'));
 const AiSettingsModal = lazy(() => import('./components/common/AiSettingsModal'));
 const FlashcardsPage = lazy(() => import('./features/flashcards/FlashcardsPage'));
 const QuizPage = lazy(() => import('./features/quiz/QuizPage'));
+const QuizSetupPage = lazy(() => import('./features/quiz/QuizSetupPage'));
+const CustomQuizPage = lazy(() => import('./features/quiz/CustomQuizPage'));
 const ReviewPage = lazy(() => import('./features/flashcards/ReviewPage'));
 const SourcesModal = lazy(() => import('./components/common/SourcesModal'));
 
@@ -111,6 +113,22 @@ export default function App() {
                 element={
                   <Suspense fallback={<div className="max-w-xl mx-auto p-6" aria-busy="true" />}>
                     <ReviewPage />
+                  </Suspense>
+                }
+              />
+              <Route
+                path={CUSTOM_QUIZ_PATH}
+                element={
+                  <Suspense fallback={<div className="max-w-xl mx-auto p-6" aria-busy="true" />}>
+                    <QuizSetupPage />
+                  </Suspense>
+                }
+              />
+              <Route
+                path={`${CUSTOM_QUIZ_PATH}/run`}
+                element={
+                  <Suspense fallback={<div className="max-w-xl mx-auto p-6" aria-busy="true" />}>
+                    <CustomQuizPage />
                   </Suspense>
                 }
               />

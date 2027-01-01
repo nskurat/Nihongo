@@ -1,7 +1,7 @@
 import { Navigate, useParams, useSearchParams } from 'react-router-dom';
 import { parseQuizChoice, parseQuizDeck, quizPath, QuizSection } from '../../utils/decks';
 import { parseLevel } from '../../utils/levels';
-import QuizRunner from './QuizRunner';
+import LessonQuiz from './LessonQuiz';
 
 const SECTIONS: QuizSection[] = ['grammar', 'vocab', 'kanji'];
 
@@ -18,5 +18,5 @@ export default function QuizPage() {
   const choice = parseQuizChoice(level, deck, search);
   if (params.level !== level.toLowerCase()) return <Navigate to={quizPath(level, deck, choice)} replace />;
   // The choice is not in the key: changing it keeps the focus on the control that was pressed.
-  return <QuizRunner key={quizPath(level, deck)} level={level} deck={deck} choice={choice} />;
+  return <LessonQuiz key={quizPath(level, deck)} level={level} deck={deck} choice={choice} />;
 }

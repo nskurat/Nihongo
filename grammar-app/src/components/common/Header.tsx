@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Eye, EyeOff, GraduationCap, Bot, Layers } from 'lucide-react';
+import { Eye, EyeOff, GraduationCap, Bot, Layers, ListChecks } from 'lucide-react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { getActiveProviderId, getProvider, getStoredApiKey } from '../../services/ai/registry';
 import { LevelType, SectionType } from '../../types/japanese';
@@ -7,7 +7,7 @@ import { DEFAULT_LAST_LESSON, useAppStore } from '../../store/useAppStore';
 import { useAiUiStore } from '../../store/useAiStore';
 import { parseLevel, getDefaultLesson, clampLessonForLevel, isSectionAvailable } from '../../utils/levels';
 import { SECTIONS } from '../../utils/sections';
-import { FLASHCARDS, parseDeck, parseQuizDeck, QUIZ, REVIEW_PATH } from '../../utils/decks';
+import { CUSTOM_QUIZ_PATH, FLASHCARDS, parseDeck, parseQuizDeck, QUIZ, REVIEW_PATH } from '../../utils/decks';
 import { useDueCount } from './useDueCount';
 import HeaderSearch, { MobileSearchButton, type SearchEntryState } from './HeaderSearch';
 import { isSearchPath, SEARCH_PATH } from '../../features/search/searchUrl';
@@ -16,6 +16,9 @@ import { searchNav } from '../../features/search/searchUiStore';
 import { MD_QUERY, useMediaQuery } from '../../features/search/useMediaQuery';
 
 const LESSON_SECTIONS = ['grammar', 'vocab', 'kanji', 'reading'];
+
+const PILL_LINK =
+  'flex items-center gap-1.5 bg-indigo-500 hover:bg-indigo-700 transition-colors px-3 max-[379px]:px-2 py-1.5 max-md:min-h-10 rounded-full text-xs font-medium border border-indigo-400 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white';
 
 export default function Header() {
   const location = useLocation();
@@ -26,8 +29,12 @@ export default function Header() {
   const onSearch = isSearchPath(location.pathname);
   const onReview = location.pathname.replace(/\/+$/, '') === REVIEW_PATH;
   const onHome = location.pathname === '/';
+  const onQuizSetup = location.pathname.replace(/\/+$/, '') === CUSTOM_QUIZ_PATH;
+  const onCustomQuiz = !onQuizSetup && location.pathname.startsWith(`${CUSTOM_QUIZ_PATH}/`);
+  /** Pages where no level is the current one, so none is highlighted. */
+  const noLevel = onHome || onQuizSetup || onCustomQuiz;
   /** Pages without a level and lesson in their path. */
-  const outsideLessons = onSearch || onReview || onHome;
+  const outsideLessons = onSearch || onReview || noLevel;
   const dueCount = useDueCount();
   const isDesktop = useMediaQuery(MD_QUERY);
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -42,7 +49,7 @@ export default function Header() {
   const rawSection = onDeck ? (deck?.section ?? 'vocab') : pathSegments[1]?.toLowerCase();
   const rawLesson = onDeck ? deck && String(deck.lesson) : pathSegments[2];
 
-  // On /, /search and /review there is no lesson in the path: the last visited lesson stands in (its level
+  // On these pages there is no lesson in the path: the last visited lesson stands in (its level
   // is the ranking level the badge shows, and the pills/tabs navigate relative to it).
   const activeLevel: LevelType = outsideLessons ? lastLesson.level : parseLevel(rawLevel);
   const activeSection: SectionType = outsideLessons
@@ -108,7 +115,7 @@ export default function Header() {
   return (
     // A card needs the whole phone screen; the page has its own way back.
     <header
-      className={`bg-indigo-600 text-white shadow-lg sticky top-0 z-20 transition-all ${onDeck || onReview ? 'max-md:hidden' : ''}`}
+      className={`bg-indigo-600 text-white shadow-lg sticky top-0 z-20 transition-all ${onDeck || onReview || onCustomQuiz ? 'max-md:hidden' : ''}`}
     >
       {/* Top Banner */}
       <div
@@ -130,7 +137,7 @@ export default function Header() {
               <div>
                 <h1 className="text-xl font-bold tracking-tight flex items-center gap-2">
                   Japanese Study Guide{' '}
-                  {!onHome && (
+                  {!noLevel && (
                     <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-500 border border-indigo-400/80">{activeLevel}</span>
                   )}
                 </h1>
@@ -154,9 +161,9 @@ export default function Header() {
               <button
                 key={lvl.id}
                 onClick={() => handleLevelChange(lvl.id)}
-                aria-pressed={!onHome && activeLevel === lvl.id}
+                aria-pressed={!noLevel && activeLevel === lvl.id}
                 className={`px-3 py-1 max-md:min-h-10 max-md:flex-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                  !onHome && activeLevel === lvl.id
+                  !noLevel && activeLevel === lvl.id
                     ? 'bg-white text-indigo-700 shadow-md transform scale-105'
                     : 'text-indigo-200 hover:text-white hover:bg-white/10'
                 }`}
@@ -169,14 +176,14 @@ export default function Header() {
         </div>
 
         {/* Action Controls */}
-        <div className="flex items-center gap-2 w-full md:w-auto justify-end">
+        <div className="flex flex-wrap items-center gap-2 max-[379px]:gap-1.5 w-full md:w-auto justify-end">
           <Link
             to={REVIEW_PATH}
             aria-current={onReview ? 'page' : undefined}
             aria-label={dueCount > 0 ? `Review ${dueCount} due` : undefined}
-            className="flex items-center gap-1.5 bg-indigo-500 hover:bg-indigo-700 transition-colors px-3 py-1.5 max-md:min-h-10 max-md:mr-auto rounded-full text-xs font-medium border border-indigo-400 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className={PILL_LINK}
           >
-            <Layers size={14} aria-hidden="true" />
+            <Layers size={14} aria-hidden="true" className="max-[379px]:hidden" />
             <span>Review</span>
             {dueCount > 0 && (
               <span className="px-1.5 rounded-full bg-white text-indigo-700 font-bold">
@@ -184,27 +191,38 @@ export default function Header() {
               </span>
             )}
           </Link>
+          <Link
+            to={CUSTOM_QUIZ_PATH}
+            // Lesson pages have their own "Quiz".
+            aria-label="Make a quiz"
+            aria-current={onQuizSetup ? 'page' : undefined}
+            className={`${PILL_LINK} max-md:mr-auto`}
+          >
+            <ListChecks size={14} aria-hidden="true" className="max-[379px]:hidden" />
+            <span>Quiz</span>
+          </Link>
           <button
             onClick={() => setShowKeyModal(true)}
-            className={`flex items-center gap-1.5 px-3 py-1.5 max-md:min-h-10 rounded-full text-xs font-medium border shadow-sm transition-all cursor-pointer ${
+            aria-label={hasKey ? `${provider.name} Ready` : `Set ${provider.name} Key`}
+            className={`flex items-center justify-center gap-1.5 px-3 max-[379px]:px-2 py-1.5 max-md:min-h-10 max-md:min-w-10 rounded-full text-xs font-medium border shadow-sm transition-all cursor-pointer ${
               hasKey
                 ? 'bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-100 border-emerald-400'
                 : 'bg-amber-500/20 hover:bg-amber-500/30 text-amber-100 border-amber-400'
             }`}
             title="Configure AI Provider & API Keys"
           >
-            <Bot size={14} />
+            <Bot size={14} aria-hidden="true" />
             <span className="max-md:hidden">{hasKey ? `${provider.name} Ready` : `Set ${provider.name} Key`}</span>
-            {/* Phones have no room for the provider's name beside Review and Hide English. */}
-            <span className="md:hidden">{hasKey ? 'AI Ready' : 'AI Key'}</span>
+            {/* Phones have room for the icon only; its colour says whether there is a key. */}
           </button>
 
           <button
             onClick={() => setShowTranslations(!showTranslations)}
-            className="flex items-center gap-2 bg-indigo-500 hover:bg-indigo-700 transition-colors px-3 py-1.5 max-md:min-h-10 rounded-full text-xs font-medium border border-indigo-400 shadow-sm cursor-pointer"
+            aria-label={showTranslations ? 'Hide English' : 'Show English'}
+            className="flex items-center gap-2 bg-indigo-500 hover:bg-indigo-700 transition-colors px-3 max-[379px]:px-2 py-1.5 max-md:min-h-10 rounded-full text-xs font-medium border border-indigo-400 shadow-sm cursor-pointer"
           >
-            {showTranslations ? <EyeOff size={14} /> : <Eye size={14} />}
-            <span>{showTranslations ? 'Hide English' : 'Show English'}</span>
+            {showTranslations ? <EyeOff size={14} aria-hidden="true" /> : <Eye size={14} aria-hidden="true" />}
+            <span><span className="max-md:hidden">{showTranslations ? 'Hide ' : 'Show '}</span>English</span>
           </button>
         </div>
       </div>

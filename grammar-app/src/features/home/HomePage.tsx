@@ -1,9 +1,9 @@
-import { ArrowRight, Layers } from 'lucide-react';
+import { ArrowRight, Layers, ListChecks } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useDueCount } from '../../components/common/useDueCount';
 import { DEFAULT_LAST_LESSON, useAppStore, type LastLesson } from '../../store/useAppStore';
 import type { LevelType } from '../../types/japanese';
-import { REVIEW_PATH } from '../../utils/decks';
+import { CUSTOM_QUIZ_PATH, REVIEW_PATH } from '../../utils/decks';
 import { isSectionAvailable, LESSON_RANGES } from '../../utils/levels';
 import { SECTIONS } from '../../utils/sections';
 import { SEARCH_PATH } from '../search/searchUrl';
@@ -20,11 +20,12 @@ const STEPS = [
   { name: 'Read a lesson', text: 'Each one has grammar with examples, words and kanji.' },
   { name: 'Press Study', text: 'Vocabulary and kanji lessons have flashcards, ten new ones at a time.' },
   { name: 'Come back to Review', text: 'Each card returns on the day it is due, a little later every time you know it.' },
-  { name: 'Press Quiz', text: 'Test yourself on one lesson, a whole level or several levels.' },
+  { name: 'Take a quiz', text: 'Press Quiz in a lesson, or make your own from any lessons and levels.' },
 ];
 
 const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2';
 const BUTTON = `inline-flex items-center justify-center gap-2 min-h-11 px-5 py-2 rounded-lg font-bold text-sm transition-colors ${FOCUS}`;
+const OUTLINE = `${BUTTON} bg-white border border-slate-300 text-slate-800 hover:border-indigo-600 hover:text-indigo-700`;
 const TEXT_LINK = `font-semibold text-indigo-700 underline decoration-indigo-300 underline-offset-2 hover:decoration-indigo-700 rounded-sm ${FOCUS}`;
 
 const lessonPath = ({ level, section, lesson }: LastLesson) => `/${level.toLowerCase()}/${section}/${lesson}`;
@@ -58,11 +59,15 @@ export default function HomePage() {
             <ArrowRight size={16} aria-hidden="true" />
           </Link>
           {dueCount > 0 && (
-            <Link to={REVIEW_PATH} className={`${BUTTON} bg-white border border-slate-300 text-slate-800 hover:border-indigo-600 hover:text-indigo-700`}>
+            <Link to={REVIEW_PATH} className={OUTLINE}>
               <Layers size={16} aria-hidden="true" />
               Review {dueCount} {dueCount === 1 ? 'card' : 'cards'}
             </Link>
           )}
+          <Link to={CUSTOM_QUIZ_PATH} className={OUTLINE}>
+            <ListChecks size={16} aria-hidden="true" />
+            Make a quiz
+          </Link>
         </div>
       </section>
 

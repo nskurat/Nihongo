@@ -16,6 +16,8 @@ export type QuizDeck = Deck<QuizSection>;
 export const FLASHCARDS = 'flashcards';
 export const QUIZ = 'quiz';
 export const REVIEW_PATH = '/review';
+/** Setting up a quiz; `/run` below it is the quiz (utils/customQuiz.ts). */
+export const CUSTOM_QUIZ_PATH = '/quiz';
 
 /** N5 and N4 titles rarely appear word for word in their examples, so those levels have no grammar quiz yet. */
 export const hasGrammarQuiz = (level: LevelType): boolean => level !== 'N5' && level !== 'N4';
