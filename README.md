@@ -45,7 +45,7 @@ and only ever produced by the build.
 ## What's next
 
 Open work, known issues and settled architecture decisions are in
-[docs/backlog.md](docs/backlog.md). Next up: flashcards and quizzes.
+[docs/backlog.md](docs/backlog.md).
 
 ## Licence
 
