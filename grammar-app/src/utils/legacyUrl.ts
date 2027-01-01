@@ -13,13 +13,15 @@ export interface LegacyUrlTarget {
  * Parses the old `?level=&section=&lesson=` query params and `#section` hash
  * shortcuts (both predate the /:level/:section/:lesson router) into a
  * normalized redirect target. Returns null when neither carries any signal,
- * so the caller can fall back to the default route.
+ * so the caller can show the landing page. Other hashes ("Skip to content") are not shortcuts.
  */
 export function parseLegacyUrl(search: string, hash: string): LegacyUrlTarget | null {
   const params = new URLSearchParams(search);
   const rawHash = hash.replace('#', '').toLowerCase();
 
-  if (!params.has('level') && !params.has('section') && !params.has('lesson') && !rawHash) {
+  const hasSectionHash = (VALID_SECTIONS as string[]).includes(rawHash);
+
+  if (!params.has('level') && !params.has('section') && !params.has('lesson') && !hasSectionHash) {
     return null;
   }
 

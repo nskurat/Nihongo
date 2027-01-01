@@ -27,8 +27,9 @@ export const useAiArtifactStore = create<AiArtifactState>()(
       // v4–v7 survive minus uids later content changes reassigned (aiCacheMigration.ts);
       // v8 replaces the four per-feature maps with one artifact map; v9 and v10 rename
       // vocab notes whose uids moved (core expressions; near-repeat merges); v11 moves every
-      // N5 artifact to its uid in the restructured N5 lessons; v12 and v13 do the same for N4 and N3.
-      version: 13,
+      // N5 artifact to its uid in the restructured N5 lessons; v12 and v13 do the same for N4 and N3;
+      // v14 follows one merged N5 word.
+      version: 14,
       partialize: (state) => ({ artifacts: state.artifacts }),
       migrate: (persisted, version) => migrateAiCache(persisted, version) as unknown as AiArtifactState,
     }

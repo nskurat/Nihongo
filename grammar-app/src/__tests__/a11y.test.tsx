@@ -47,6 +47,12 @@ beforeEach(() => {
 afterEach(() => restoreContentSource());
 
 describe('axe: pages', () => {
+  it('the landing page has no violations', async () => {
+    renderWithRouter(<App />, { route: '/' });
+    await screen.findByRole('heading', { name: 'Choose a level' });
+    expect(await axeViolations()).toEqual([]);
+  });
+
   it.each(['/n5/grammar/1', '/n5/vocab/1', '/n5/kanji/1'])('%s has no violations', async (route) => {
     renderWithRouter(<App />, { route });
     await lessonLoaded();

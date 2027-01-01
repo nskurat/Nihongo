@@ -24,3 +24,16 @@ test('global search finds a word', async ({ page }) => {
     page.getByRole('listbox', { name: 'Search results' }).getByRole('option', { name: /食べる/ }).first()
   ).toBeVisible();
 });
+
+test('the landing page opens a lesson, and the header leads back to it', async ({ page }) => {
+  await page.goto('./');
+  // "Skip to content" stays here: its #main-content is not one of the old #section addresses.
+  await page.getByRole('link', { name: 'Skip to content' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('heading', { name: 'Choose a level' })).toBeVisible();
+  await page.getByRole('link', { name: 'N4 Vocabulary' }).click();
+  await expect(page).toHaveURL(/\/Nihongo\/n4\/vocab\/1$/);
+  await page.getByRole('link', { name: 'Japanese Study Guide home' }).click();
+  await page.getByRole('link', { name: 'Continue N4 Vocabulary, Lesson 1' }).click();
+  await expect(page).toHaveURL(/\/Nihongo\/n4\/vocab\/1$/);
+});

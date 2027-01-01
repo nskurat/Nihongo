@@ -3,7 +3,7 @@ import { Eye, EyeOff, GraduationCap, Bot, Layers } from 'lucide-react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { getActiveProviderId, getProvider, getStoredApiKey } from '../../services/ai/registry';
 import { LevelType, SectionType } from '../../types/japanese';
-import { useAppStore } from '../../store/useAppStore';
+import { DEFAULT_LAST_LESSON, useAppStore } from '../../store/useAppStore';
 import { useAiUiStore } from '../../store/useAiStore';
 import { parseLevel, getDefaultLesson, clampLessonForLevel, isSectionAvailable } from '../../utils/levels';
 import { SECTIONS } from '../../utils/sections';
@@ -25,8 +25,9 @@ export default function Header() {
   const { setShowKeyModal } = useAiUiStore();
   const onSearch = isSearchPath(location.pathname);
   const onReview = location.pathname.replace(/\/+$/, '') === REVIEW_PATH;
+  const onHome = location.pathname === '/';
   /** Pages without a level and lesson in their path. */
-  const outsideLessons = onSearch || onReview;
+  const outsideLessons = onSearch || onReview || onHome;
   const dueCount = useDueCount();
   const isDesktop = useMediaQuery(MD_QUERY);
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -41,7 +42,7 @@ export default function Header() {
   const rawSection = onDeck ? (deck?.section ?? 'vocab') : pathSegments[1]?.toLowerCase();
   const rawLesson = onDeck ? deck && String(deck.lesson) : pathSegments[2];
 
-  // On /search and /review there is no lesson in the path: the last visited lesson stands in (its level
+  // On /, /search and /review there is no lesson in the path: the last visited lesson stands in (its level
   // is the ranking level the badge shows, and the pills/tabs navigate relative to it).
   const activeLevel: LevelType = outsideLessons ? lastLesson.level : parseLevel(rawLevel);
   const activeSection: SectionType = outsideLessons
@@ -53,7 +54,8 @@ export default function Header() {
   useEffect(() => {
     if (!isLessonRoute) return;
     const lesson = clampLessonForLevel(activeLevel, parseInt(activeLesson, 10));
-    if (lastLesson.level !== activeLevel || lastLesson.section !== activeSection || lastLesson.lesson !== lesson) {
+    // The default stands for "nothing opened yet", so opening that very lesson is saved too.
+    if (lastLesson === DEFAULT_LAST_LESSON || lastLesson.level !== activeLevel || lastLesson.section !== activeSection || lastLesson.lesson !== lesson) {
       setLastLesson({ level: activeLevel, section: activeSection, lesson });
     }
   }, [isLessonRoute, activeLevel, activeSection, activeLesson, lastLesson, setLastLesson]);
@@ -116,17 +118,27 @@ export default function Header() {
       >
         <div className="flex flex-wrap items-center gap-3 w-full md:w-auto justify-between md:justify-start">
           <div className="flex items-center gap-3 max-md:w-full">
-            <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center backdrop-blur-sm border border-white/20">
-              <GraduationCap size={24} className="text-indigo-100" />
-            </div>
-            <div>
-              <h1 className="text-xl font-bold tracking-tight flex items-center gap-2">
-                Japanese Study Guide <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-500 border border-indigo-400/80">{activeLevel}</span>
-              </h1>
-              <p className="text-indigo-200 text-xs font-medium max-md:hidden">
-                JLPT N5–N1 Interactive Reference & AI Practice
-              </p>
-            </div>
+            <Link
+              to="/"
+              aria-label="Japanese Study Guide home"
+              aria-current={onHome ? 'page' : undefined}
+              className="flex items-center gap-3 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center backdrop-blur-sm border border-white/20">
+                <GraduationCap size={24} className="text-indigo-100" />
+              </div>
+              <div>
+                <h1 className="text-xl font-bold tracking-tight flex items-center gap-2">
+                  Japanese Study Guide{' '}
+                  {!onHome && (
+                    <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-500 border border-indigo-400/80">{activeLevel}</span>
+                  )}
+                </h1>
+                <p className="text-indigo-200 text-xs font-medium max-md:hidden">
+                  JLPT N5–N1 Interactive Reference & AI Practice
+                </p>
+              </div>
+            </Link>
             <div className="ml-auto md:hidden">
               <MobileSearchButton onOpen={openSearch} />
             </div>
@@ -142,9 +154,9 @@ export default function Header() {
               <button
                 key={lvl.id}
                 onClick={() => handleLevelChange(lvl.id)}
-                aria-pressed={activeLevel === lvl.id}
+                aria-pressed={!onHome && activeLevel === lvl.id}
                 className={`px-3 py-1 max-md:min-h-10 max-md:flex-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                  activeLevel === lvl.id
+                  !onHome && activeLevel === lvl.id
                     ? 'bg-white text-indigo-700 shadow-md transform scale-105'
                     : 'text-indigo-200 hover:text-white hover:bg-white/10'
                 }`}

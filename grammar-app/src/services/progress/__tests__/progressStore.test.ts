@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { review } from '../srs';
 import { LocalStorageProgressStore, progressKey } from '../ProgressStore';
 
 const DAY = 20_000;
@@ -46,6 +47,17 @@ describe('LocalStorageProgressStore', () => {
     await b.recordReview('n5-vocab-1-2', 'good', DAY);
     await a.recordReview('n5-vocab-1-3', 'good', DAY);
     expect(Object.keys(await b.getLevel('N5'))).toHaveLength(3);
+  });
+
+  it('moves progress from before 円い and 丸い were merged, once', async () => {
+    const storage = memoryStorage();
+    const card = (day: number) => review(null, 'good', day);
+    const cards = { 'n5-vocab-10-15': card(1), 'n5-vocab-10-32': card(3), 'n5-vocab-10-33': card(4), 'n5-vocab-10-52': card(2) };
+    storage.setItem(progressKey('N5'), JSON.stringify({ version: 1, cards }));
+    const moved = { 'n5-vocab-10-15': card(3), 'n5-vocab-10-32': card(2), 'n5-vocab-10-33': card(4) };
+    expect(await new LocalStorageProgressStore(storage).getLevel('N5')).toEqual(moved);
+    const { current } = await new LocalStorageProgressStore(storage).recordReview(UID, 'good', DAY);
+    expect(await new LocalStorageProgressStore(storage).getLevel('N5')).toEqual({ ...moved, [UID]: current });
   });
 
   it('drops damaged data without throwing', async () => {

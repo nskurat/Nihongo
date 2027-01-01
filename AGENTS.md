@@ -37,8 +37,8 @@ grammar-app/
   index.html            Single entry point
   src/
     main.tsx            BrowserRouter mount
-    App.tsx             Routes: /:level/:section/:lesson, /:level/flashcards/:deck, /:level/quiz/:deck, /review, /search
-    features/           grammar | vocab | kanji | reading | search | flashcards | quiz — page + use*.ts each
+    App.tsx             Routes: / (landing page), /:level/:section/:lesson, /:level/flashcards/:deck, /:level/quiz/:deck, /review, /search
+    features/           home | grammar | vocab | kanji | reading | search | flashcards | quiz — page + use*.ts each
     components/common/  Header, Modal (native <dialog>, use for every dialog), ErrorBoundary, MarkdownViewer, FuriganaText
     components/layout/  SectionLayout + sectionTheme: the shell grammar/vocab/kanji render through
     services/ai/        Provider registry, prompts, parsers, model catalog, AiError, artifact cache
@@ -111,5 +111,5 @@ grammar-app/
 
 ## Next up
 
-Flashcards and quizzes: spec in `docs/flashcards-quizzes-spec.md`, order of work in section 1 of
+Flashcards and quizzes are built (spec: `docs/flashcards-quizzes-spec.md`); what is left is in
 `docs/backlog.md`. Out-of-scope things you notice go in the backlog, not fixed in passing.

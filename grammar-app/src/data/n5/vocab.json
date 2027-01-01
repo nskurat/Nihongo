@@ -4613,7 +4613,7 @@
       "level": "N5",
       "section": "vocab",
       "lesson": 10,
-      "word": "円い",
+      "word": "丸い",
       "reading": "まるい",
       "meaning": "round, circular",
       "pos": "i-adjective"
@@ -4783,9 +4783,9 @@
       "level": "N5",
       "section": "vocab",
       "lesson": 10,
-      "word": "丸い",
-      "reading": "まるい",
-      "meaning": "round, circular",
+      "word": "不味い",
+      "reading": "まずい",
+      "meaning": "unpleasant",
       "pos": "i-adjective"
     },
     {
@@ -4976,16 +4976,6 @@
       "word": "良い",
       "reading": "よい",
       "meaning": "good",
-      "pos": "i-adjective"
-    },
-    {
-      "uid": "n5-vocab-10-52",
-      "level": "N5",
-      "section": "vocab",
-      "lesson": 10,
-      "word": "不味い",
-      "reading": "まずい",
-      "meaning": "unpleasant",
       "pos": "i-adjective"
     }
   ],

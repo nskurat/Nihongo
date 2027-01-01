@@ -1,5 +1,6 @@
 import type { Level, Uid } from '../../types/content';
 import { LESSON_RANGES } from '../../utils/levels';
+import { moveProgress, PROGRESS_VERSION } from './movedUids';
 import { CardProgress, Grade, isDue, review } from './srs';
 
 /** Review records by item uid. An item never studied has no entry. */
@@ -28,7 +29,6 @@ export abstract class BaseProgressStore {
 
 type KeyValueStorage = Pick<Storage, 'getItem' | 'setItem'>;
 
-const VERSION = 1;
 const FIELDS = ['due', 'last', 'stability', 'difficulty', 'reps', 'lapses'] as const;
 
 export const progressKey = (level: string): string => `nihongo_progress_${level.toLowerCase()}`;
@@ -40,13 +40,17 @@ export function isCardProgress(value: unknown): value is CardProgress {
   return FIELDS.every((f) => Number.isFinite(record[f])) && (record.stability as number) > 0;
 }
 
-/** Unreadable data counts as no progress; a single damaged record is dropped on its own. */
+/**
+ * Unreadable data counts as no progress; a single damaged record is dropped on its own. Progress
+ * from before a uid change is read under today's uids, and saved that way by the next write.
+ */
 function parseCards(raw: string | null): LevelProgress {
   if (!raw) return {};
   try {
-    const cards = (JSON.parse(raw) as { cards?: unknown } | null)?.cards;
+    const { cards, version } = (JSON.parse(raw) ?? {}) as { cards?: unknown; version?: unknown };
     if (typeof cards !== 'object' || cards === null) return {};
-    return Object.fromEntries(Object.entries(cards).filter((e): e is [string, CardProgress] => isCardProgress(e[1])));
+    const good = Object.fromEntries(Object.entries(cards).filter((e): e is [string, CardProgress] => isCardProgress(e[1])));
+    return moveProgress(good, typeof version === 'number' ? version : 1);
   } catch (e) {
     console.error('ProgressStore: unreadable progress', e);
     return {};
@@ -84,7 +88,7 @@ export class LocalStorageProgressStore extends BaseProgressStore {
   }
 
   private write(key: string, cards: LevelProgress): boolean {
-    const raw = JSON.stringify({ version: VERSION, cards });
+    const raw = JSON.stringify({ version: PROGRESS_VERSION, cards });
     try {
       if (!this.storage) throw new Error('storage is not available');
       this.storage.setItem(key, raw);

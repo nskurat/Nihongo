@@ -15,6 +15,7 @@ import {
   v11N5Maps,
   v12N4Maps,
   v13N3Maps,
+  V14_VOCAB_UIDS,
   withoutKeys,
 } from '../aiCacheMigration';
 import { artifactKey, type ArtifactCache } from '../../services/ai/artifactCache';
@@ -132,7 +133,7 @@ describe('v11: the N5 restructure', () => {
     expect(Object.keys(grammar).length).toBeGreaterThan(50); // unchanged uids are omitted
     for (const [section, map] of [['grammar', grammar], ['vocab', maps['vocab-help']!], ['kanji', maps['kanji-mnemonic']!]] as const) {
       const current = uids(section);
-      for (const target of Object.values(map)) expect(current.has(target), `${section} ${target}`).toBe(true);
+      for (const target of Object.values(map)) expect(current.has(V14_VOCAB_UIDS[target] ?? target), `${section} ${target}`).toBe(true);
     }
     expect(maps['grammar-nuance']).toBe(grammar);
   });
@@ -237,5 +238,24 @@ describe('v13: the N3 restructure', () => {
     const v12 = { artifacts: { [artifactKey('vocab-help', 'n3-vocab-1-2')]: { kind: 'vocab-help' as const, uid: 'n3-vocab-1-2', data: '先輩 note', ts: 1 } } };
     expect(Object.keys(migrateAiCache(v12, 12).artifacts)).toEqual([artifactKey('vocab-help', now('n3-vocab-1-2'))]);
     expect(migrateAiCache(v12, 13)).toEqual(v12);
+  });
+});
+
+describe('v14: 円い and 丸い merged', () => {
+  const entry = (uid: string, ts: number) => ({ kind: 'vocab-help' as const, uid, data: `${uid} note`, ts });
+  const cache = (...entries: ReturnType<typeof entry>[]) => ({
+    artifacts: Object.fromEntries(entries.map((e) => [artifactKey(e.kind, e.uid), e])),
+  });
+
+  it('keeps the newer note of the two rows and follows 不味い', () => {
+    const before = cache(entry('n5-vocab-10-15', 1), entry('n5-vocab-10-32', 2), entry('n5-vocab-10-52', 3), entry('n5-vocab-10-51', 4));
+    const { artifacts } = migrateAiCache(before, 13);
+    const notes = Object.fromEntries(Object.values(artifacts).map((a) => [a.uid, a.data]));
+    expect(notes).toEqual({
+      'n5-vocab-10-15': 'n5-vocab-10-32 note',
+      'n5-vocab-10-32': 'n5-vocab-10-52 note',
+      'n5-vocab-10-51': 'n5-vocab-10-51 note',
+    });
+    expect(migrateAiCache(before, 14)).toEqual(before);
   });
 });
