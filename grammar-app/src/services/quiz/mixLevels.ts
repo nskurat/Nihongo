@@ -3,10 +3,13 @@ import { meaningKeys } from './meaning';
 import { Question, QUESTIONS_PER_QUIZ, Random, shuffle } from './question';
 import { inflect } from './wordForms';
 
-/** Two words with a key in common are the same word: 晴れる and 晴れます, いす and 椅子. */
+const withoutSuru = (text: string): string => text.replace(/^(.+)(する|します)$/, '$1');
+
+/** Two words with a key in common count as the same: 晴れる and 晴れます, いす and 椅子, 研究 and 研究します. */
 function wordKeys(item: VocabItem): string[] {
   const { word, reading } = inflect(item) ?? item;
-  return [word, ...[...meaningKeys(item.meaning).senses].map((sense) => `${reading}: ${sense}`)];
+  const sound = withoutSuru(reading);
+  return [withoutSuru(word), ...[...meaningKeys(item.meaning).stems].map((stem) => `${sound}: ${stem}`)];
 }
 
 /**

@@ -40,10 +40,12 @@ describe('mixLevels', () => {
       row('n5-vocab-1-1', '晴れる', 'はれる', 'to clear up'), row('n5-vocab-1-2', 'いす', 'いす', 'chair', 'noun'),
       row('n4-vocab-1-1', '晴れます', 'はれます', 'clear up'), row('n4-vocab-1-2', '椅子', 'いす', 'chair, seat', 'noun'),
     ];
+    words.push(row('n5-vocab-1-3', '研究します', 'けんきゅうします', 'to research', 'verb-irregular'));
+    words.push(row('n4-vocab-1-3', '研究', 'けんきゅう', 'research, study', 'noun'));
     // Same sound, another word.
     words.push(row('n1-vocab-1-1', '腫れる', 'はれる', 'to swell'));
-    const mixed = mixLevels([quiz('n5', 2), quiz('n4', 2), quiz('n1', 1)], words, seeded());
-    expect(mixed).toHaveLength(3);
+    const mixed = mixLevels([quiz('n5', 3), quiz('n4', 3), quiz('n1', 1)], words, seeded());
+    expect(mixed).toHaveLength(4);
     expect(mixed.some((q) => q.uid === 'n1-vocab-1-1')).toBe(true);
   });
 });

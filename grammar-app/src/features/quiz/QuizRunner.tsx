@@ -293,16 +293,17 @@ function ChoicePicker({ level, deck, choice, mix, onChoice }: ChoicePickerProps)
           </Link>
         ))}
       </nav>
-      {choice.scope === 'mix' && <LevelToggles level={level} deck={deck} choice={choice} onChoice={onChoice} />}
+      {choice.scope === 'mix' && <LevelToggles level={level} deck={deck} mix={mix} onChoice={onChoice} />}
     </div>
   );
 }
 
 /** The levels in a mix. The lesson's own level stays in, and so does the last other one: without it this is no mix. */
-function LevelToggles({ level, deck, choice, onChoice }: Omit<ChoicePickerProps, 'mix'>) {
+function LevelToggles({ level, deck, mix, onChoice }: Omit<ChoicePickerProps, 'choice'>) {
   const navigate = useNavigate();
   const toggle = (l: LevelType) => {
-    const levels = quizLevels(deck.section).filter((x) => choice.levels.includes(x) !== (x === l));
+    // From `mix`, not the address, which lags behind quick presses.
+    const levels = quizLevels(deck.section).filter((x) => mix.includes(x) !== (x === l));
     onChoice({ scope: 'mix', levels });
     navigate(quizPath(level, deck, { scope: 'mix', levels }), { replace: true });
   };
@@ -310,8 +311,8 @@ function LevelToggles({ level, deck, choice, onChoice }: Omit<ChoicePickerProps,
     <div role="group" aria-label="Levels to mix" aria-describedby="mix-note">
       <div className={SEGMENTS}>
         {quizLevels(deck.section).map((l) => {
-          const on = choice.levels.includes(l);
-          const fixed = on && (l === level || choice.levels.length === 2);
+          const on = mix.includes(l);
+          const fixed = on && (l === level || mix.length === 2);
           const Icon = fixed ? Lock : Check;
           return (
             <button

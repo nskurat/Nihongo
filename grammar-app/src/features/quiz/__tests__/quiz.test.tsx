@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { screen, waitFor, within } from '@testing-library/react';
+import { act, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from '../../../App';
 import { contentRepository } from '../../../services/content/StaticContentSource';
@@ -182,6 +182,13 @@ describe('word quiz', () => {
       'Whole levels: N5 and at least one more.'
     );
     expect(screen.getByText('New quiz: all of N5, N3, 8 questions.')).toBeInTheDocument();
+
+    // Two quick presses both count, though the address follows later.
+    act(() => toggle('N4').click());
+    act(() => toggle('N3').click());
+    await waitFor(() => expect(currentPath()).toBe(`${QUIZ}?levels=n5-n4`));
+    await user.click(toggle('N3'));
+    await user.click(toggle('N4'));
 
     // A look at another choice keeps the mix.
     await user.click(screen.getByRole('link', { name: 'All of N5' }));
