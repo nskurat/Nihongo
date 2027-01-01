@@ -2,12 +2,13 @@ import { useEffect, useState } from 'react';
 import { progressRepository } from '../../services/progress/ProgressStore';
 import { dayNumber } from '../../services/progress/srs';
 import type { Question } from '../../services/quiz/question';
+import { grammarQuiz } from '../../services/quiz/grammarQuestions';
 import { kanjiQuestions } from '../../services/quiz/kanjiQuestions';
 import { KanjiReadings, kanjiReadings } from '../../services/quiz/readings';
 import { wordQuestions } from '../../services/quiz/wordQuestions';
 import type { Uid } from '../../types/content';
-import type { KanjiItem, LevelType, VocabItem } from '../../types/japanese';
-import type { Deck, DeckSection } from '../../utils/decks';
+import type { GrammarItem, KanjiItem, LevelType, VocabItem } from '../../types/japanese';
+import type { QuizDeck, QuizSection } from '../../utils/decks';
 import { isSectionAvailable, LESSON_RANGES } from '../../utils/levels';
 import { loadSection, StudyCard } from '../flashcards/loadDeck';
 
@@ -23,14 +24,18 @@ interface Quiz {
 
 const EMPTY: Quiz = { questions: [], index: 0, chosen: null, missed: [], toReview: [] };
 
+export type QuizItem = StudyCard | GrammarItem;
+
 interface QuizContent {
-  /** Every card of the level's section, in lesson order. */
-  level: StudyCard[];
+  /** Everything in the level's section, in lesson order. */
+  level: QuizItem[];
+  /** Not needed, so not loaded, for grammar. */
   readings: KanjiReadings;
 }
 
 /** The section's cards, and the readings of every kanji taught up to this level. */
-async function loadContent(level: LevelType, section: DeckSection): Promise<QuizContent> {
+async function loadContent(level: LevelType, section: QuizSection): Promise<QuizContent> {
+  if (section === 'grammar') return { level: await loadSection<GrammarItem>(level, section), readings: kanjiReadings([]) };
   const levels = Object.keys(LESSON_RANGES) as LevelType[];
   const upToHere = levels.slice(0, levels.indexOf(level) + 1).filter((l) => isSectionAvailable(l, 'kanji'));
   const [cards, ...kanji] = await Promise.all([
@@ -40,7 +45,8 @@ async function loadContent(level: LevelType, section: DeckSection): Promise<Quiz
   return { level: cards, readings: kanjiReadings(kanji.flat() as KanjiItem[]) };
 }
 
-function start({ level, readings }: QuizContent, { section, lesson }: Deck): Quiz {
+function start({ level, readings }: QuizContent, { section, lesson }: QuizDeck): Quiz {
+  if (section === 'grammar') return { ...EMPTY, questions: grammarQuiz(level as GrammarItem[], lesson, Math.random) };
   const cards = level.filter((card) => card.lesson === lesson);
   const questions =
     section === 'kanji'
@@ -50,7 +56,7 @@ function start({ level, readings }: QuizContent, { section, lesson }: Deck): Qui
 }
 
 /** A quiz on one lesson. Mount once per lesson. */
-export function useQuiz(level: LevelType, { section, lesson }: Deck) {
+export function useQuiz(level: LevelType, { section, lesson }: QuizDeck) {
   const [content, setContent] = useState<QuizContent | null>(null);
   const [failed, setFailed] = useState(false);
   const [quiz, setQuiz] = useState<Quiz>(EMPTY);
@@ -90,6 +96,8 @@ export function useQuiz(level: LevelType, { section, lesson }: Deck) {
     loading: !content && !failed,
     failed,
     question,
+    /** The lesson the question's item is from: a grammar quiz also asks about earlier ones. */
+    from: question && find(question.uid)?.lesson,
     chosen: quiz.chosen,
     position: quiz.index + 1,
     total: quiz.questions.length,

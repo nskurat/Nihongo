@@ -2,20 +2,27 @@ import { ReactNode, useEffect, useRef } from 'react';
 import { ArrowLeft, Check, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import SpeakButton from '../../components/common/SpeakButton';
-import type { QuestionKind } from '../../services/quiz/question';
-import { wordSpeech } from '../../services/speech/speechText';
+import type { Question, QuestionKind } from '../../services/quiz/question';
+import { GAP } from '../../services/quiz/grammarQuestions';
+import { sentenceSpeech, wordSpeech } from '../../services/speech/speechText';
 import type { LevelType } from '../../types/japanese';
-import type { Deck } from '../../utils/decks';
-import { isKanji, StudyCard } from '../flashcards/loadDeck';
+import type { QuizDeck, QuizSection } from '../../utils/decks';
 import { FOCUS, LINK_BUTTON, PANEL, plural, PRIMARY, SECONDARY } from '../practiceStyles';
 import { itemPath } from '../search/searchUrl';
-import { useQuiz } from './useQuiz';
+import { QuizItem, useQuiz } from './useQuiz';
 
 const ASK: Record<QuestionKind, string> = {
   'word-to-meaning': 'What does this mean?',
   'meaning-to-word': 'Which word means this?',
   'kanji-to-meaning': 'What does this kanji mean?',
   reading: 'How is this read?',
+  'grammar-gap': 'Which one fits?',
+};
+
+const NAMES: Record<QuizSection, { title: string; items: string }> = {
+  vocab: { title: 'vocabulary', items: 'words' },
+  kanji: { title: 'kanji', items: 'kanji' },
+  grammar: { title: 'grammar', items: 'patterns' },
 };
 
 /** Some kanji examples are whole phrases, which need a smaller size to stay on a phone. */
@@ -25,7 +32,7 @@ const promptClass = (text: string, japanese: boolean) =>
 const OPTION = `w-full min-h-12 px-4 py-2 rounded-xl border text-left font-semibold flex items-center gap-3 transition-colors ${FOCUS}`;
 
 /** Ten multiple-choice questions on one lesson, one at a time, then the result. */
-export default function QuizRunner({ level, deck }: { level: LevelType; deck: Deck }) {
+export default function QuizRunner({ level, deck }: { level: LevelType; deck: QuizDeck }) {
   const q = useQuiz(level, deck);
   const { question, chosen, choose } = q;
   const { section, lesson } = deck;
@@ -62,12 +69,12 @@ export default function QuizRunner({ level, deck }: { level: LevelType; deck: De
   };
 
   const japanesePrompt = question?.kind !== 'meaning-to-word';
-  const japaneseOptions = question?.kind === 'meaning-to-word' || question?.kind === 'reading';
+  const japaneseOptions = question?.kind === 'meaning-to-word' || question?.kind === 'reading' || question?.kind === 'grammar-gap';
   const back = { to: `/${level.toLowerCase()}/${section}/${lesson}`, label: `Lesson ${lesson}` };
 
   return (
     <main className="max-w-xl mx-auto w-full p-4 md:py-8 flex flex-col gap-4 max-md:min-h-dvh">
-      <h2 className="sr-only">{`Quiz: ${level} ${section === 'kanji' ? 'kanji' : 'vocabulary'}, Lesson ${lesson}`}</h2>
+      <h2 className="sr-only">{`Quiz: ${level} ${NAMES[section].title}, Lesson ${lesson}`}</h2>
       <div className="flex items-center justify-between min-h-11">
         <Link
           to={back.to}
@@ -107,8 +114,10 @@ export default function QuizRunner({ level, deck }: { level: LevelType; deck: De
               lang={japanesePrompt ? 'ja' : undefined}
               className={`mt-3 font-bold break-words max-w-full ${promptClass(question.prompt, japanesePrompt)}`}
             >
-              {question.prompt}
+              {question.kind === 'grammar-gap' ? <Sentence text={question.prompt} /> : question.prompt}
             </p>
+            {question.hint && <p className="mt-3 text-slate-700">{question.hint}</p>}
+            {q.from !== lesson && <p className="mt-3 text-xs text-slate-600">From Lesson {q.from}</p>}
           </div>
 
           <ol aria-labelledby="quiz-ask" className="flex flex-col gap-2">
@@ -136,7 +145,7 @@ export default function QuizRunner({ level, deck }: { level: LevelType; deck: De
                       {right ? 'Correct' : 'Not quite'}
                     </p>
                     <WordLine {...question.about} />
-                    {question.kind === 'reading' && (
+                    {(question.kind === 'reading' || question.kind === 'grammar-gap') && (
                       <p className="text-sm text-slate-600">{question.about.meaning}</p>
                     )}
                   </>
@@ -144,7 +153,7 @@ export default function QuizRunner({ level, deck }: { level: LevelType; deck: De
               </div>
               {/* A kanji on its own has several readings, so there is no one sound to play. */}
               {answered && question.kind !== 'kanji-to-meaning' && (
-                <SpeakButton text={wordSpeech(question.about.word, question.about.reading)} label={question.about.word} />
+                <SpeakButton {...spoken(question)} />
               )}
             </div>
             {answered ? (
@@ -162,7 +171,7 @@ export default function QuizRunner({ level, deck }: { level: LevelType; deck: De
         <>
           <div ref={panelRef} tabIndex={-1} className={PANEL}>
             {q.total === 0 ? (
-              <p className="text-lg font-bold text-slate-800">This lesson has too few {section === 'kanji' ? 'kanji' : 'words'} for a quiz</p>
+              <p className="text-lg font-bold text-slate-800">This lesson has too few {NAMES[section].items} for a quiz</p>
             ) : (
               <Result total={q.total} missed={q.missed} toReview={q.toReview} />
             )}
@@ -181,6 +190,33 @@ export default function QuizRunner({ level, deck }: { level: LevelType; deck: De
       )}
     </main>
   );
+}
+
+/** What the answer's audio button plays: for a gap, the whole sentence with the pattern in it. */
+function spoken({ kind, prompt, options, correct, about }: Question): { text: string; label: string } {
+  if (kind !== 'grammar-gap') return { text: wordSpeech(about.word, about.reading), label: about.word };
+  const sentence = prompt.replace(GAP, options[correct]);
+  return { text: sentenceSpeech(sentence), label: sentence };
+}
+
+/** A sentence with a gap. The gap never breaks over two lines and is read out as "blank". */
+function Sentence({ text }: { text: string }) {
+  const [before, after] = text.split(GAP);
+  return (
+    <>
+      {before}
+      <span aria-hidden="true" className="whitespace-nowrap">{GAP}</span>
+      <span lang="en" className="sr-only"> blank </span>
+      {after}
+    </>
+  );
+}
+
+/** How an item is listed: what it is called, and how it is read. */
+function nameOf(item: QuizItem): { word: string; reading: string } {
+  if ('title' in item) return { word: item.title, reading: '' };
+  if ('kanji' in item) return { word: item.kanji, reading: [...(item.onyomi ?? []), ...(item.kunyomi ?? [])].join('、') };
+  return { word: item.word, reading: item.reading };
 }
 
 function WordLine({ word, reading }: { word: string; reading: string }) {
@@ -221,7 +257,7 @@ function Option({ number, lang, state, onClick, children }: OptionProps) {
   );
 }
 
-function Result({ total, missed, toReview }: { total: number; missed: StudyCard[]; toReview: number }) {
+function Result({ total, missed, toReview }: { total: number; missed: QuizItem[]; toReview: number }) {
   return (
     <>
       <p className="text-2xl font-extrabold text-slate-800">
@@ -234,14 +270,10 @@ function Result({ total, missed, toReview }: { total: number; missed: StudyCard[
             {missed.map((card) => (
               <li key={card.uid}>
                 <Link
-                  to={itemPath({ type: isKanji(card) ? 'kanji' : 'vocab', level: card.level, lesson: card.lesson, uid: card.uid })}
+                  to={itemPath({ type: card.section, level: card.level, lesson: card.lesson, uid: card.uid })}
                   className={`block py-2.5 px-1 rounded-lg hover:bg-slate-50 ${FOCUS}`}
                 >
-                  {isKanji(card) ? (
-                    <WordLine word={card.kanji} reading={[...(card.onyomi ?? []), ...(card.kunyomi ?? [])].join('、')} />
-                  ) : (
-                    <WordLine word={card.word} reading={card.reading} />
-                  )}
+                  <WordLine {...nameOf(card)} />
                   <span className="block text-sm text-slate-600">{card.meaning}</span>
                 </Link>
               </li>
