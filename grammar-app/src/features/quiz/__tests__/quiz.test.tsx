@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from '../../../App';
+import { contentRepository } from '../../../services/content/StaticContentSource';
 import { LocalStorageProgressStore, progressRepository, setProgressStore } from '../../../services/progress/ProgressStore';
 import { dayNumber } from '../../../services/progress/srs';
 import { axeViolations } from '../../../test/axe';
@@ -148,7 +149,7 @@ describe('word quiz', () => {
 
   it('mixes levels: starts with a neighbour, adds and removes others, and says where each word is from', async () => {
     const at = (level: 'N5' | 'N4' | 'N3', mark: string) => ({
-      vocab: { 1: WORDS.map((w, i) => ({ ...w, uid: `${level.toLowerCase()}-vocab-1-${i + 1}`, level, word: w.word + mark }) as VocabItem) },
+      vocab: { 1: WORDS.map((w, i) => ({ ...w, uid: `${level.toLowerCase()}-vocab-1-${i + 1}`, level, word: w.word + mark, reading: w.reading + mark }) as VocabItem) },
       kanji: {},
     });
     const { N5, N4, N3 } = FIXTURE_CONTENT;
@@ -177,6 +178,32 @@ describe('word quiz', () => {
       await user.click(toggle(level));
       expect(currentPath()).toBe(`${QUIZ}?levels=n5-n3`);
     }
+    expect(screen.getByRole('group', { name: 'Levels to mix' })).toHaveAccessibleDescription(
+      'Whole levels: N5 and at least one more.'
+    );
+    expect(screen.getByText('New quiz: all of N5, N3, 8 questions.')).toBeInTheDocument();
+
+    // A look at another choice keeps the mix.
+    await user.click(screen.getByRole('link', { name: 'All of N5' }));
+    expect(screen.queryByRole('group', { name: 'Levels to mix' })).not.toBeInTheDocument();
+    await user.click(screen.getByRole('link', { name: 'Mix levels' }));
+    expect(currentPath()).toBe(`${QUIZ}?levels=n5-n3`);
+  });
+
+  it('a level that fails to load hides the old quiz and leaves the choices', async () => {
+    const { user } = await open();
+    const getItems = contentRepository.getItems.bind(contentRepository);
+    vi.spyOn(contentRepository, 'getItems').mockImplementation((level, ...rest) =>
+      level === 'N4' ? Promise.reject(new Error('offline')) : getItems(level, ...rest)
+    );
+    vi.spyOn(contentRepository, 'listLessons').mockResolvedValue([{ lesson: 1, count: 4 }]);
+    await user.click(screen.getByRole('link', { name: 'Mix levels' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent("Couldn't load these levels");
+    expect(main().queryByRole('list')).not.toBeInTheDocument();
+    expect(await axeViolations()).toEqual([]);
+    await user.click(screen.getByRole('link', { name: 'This lesson' }));
+    expect(await screen.findByText(/1 \/ 4$/)).toBeInTheDocument();
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
 
   it('a wrong answer brings a studied word back today; a right one changes nothing', async () => {

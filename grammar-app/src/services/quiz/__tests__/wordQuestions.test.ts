@@ -89,6 +89,28 @@ describe('wordQuestions', () => {
     for (const text of [named.word, named.meaning, twin.meaning]) expect(options).not.toContain(text);
   });
 
+  it('in a mix, never offers what another level would make right', () => {
+    const sore = word('痛い', 'painful, sore');
+    const spicy = word('辛い', 'spicy');
+    const other = { ...word('辛い', 'painful, bitter'), reading: 'つらい' };
+    const level = [sore, spicy, ...PLAIN];
+    const offered = (item: VocabItem, mix: VocabItem[]) =>
+      new Set(Array.from({ length: 60 }, (_, i) => wordQuestions([item], level, NO_KANJI, seeded(i + 1), 10, mix)).flat().flatMap((q) => q.options));
+    expect(offered(sore, level)).toContain('辛い');
+    expect(offered(sore, [...level, other])).not.toContain('辛い');
+    expect(offered(spicy, [...level, other])).not.toContain('painful, sore');
+  });
+
+  it('shows how a word is read when the mix has the same spelling with another reading', () => {
+    const empty = { ...word('空', 'empty'), reading: 'から' };
+    const sky = { ...word('空', 'sky'), reading: 'そら' };
+    const asked = (mix: VocabItem[]) =>
+      Array.from({ length: 20 }, (_, i) => wordQuestions([empty], [empty, ...PLAIN], NO_KANJI, seeded(i + 1), 10, mix)).flat()
+        .filter((q) => q.kind === 'word-to-meaning').map((q) => q.promptReading);
+    expect(new Set(asked([empty, sky, ...PLAIN]))).toEqual(new Set(['から']));
+    expect(new Set(asked([empty, ...PLAIN]))).toEqual(new Set([undefined]));
+  });
+
   it('does not offer two wrong options that mean the same', () => {
     const level = [word('本', 'book'), word('犬', 'dog'), word('ワンちゃん', 'dog'), word('猫', 'cat')];
     expect(wordQuestions([level[0]], level, NO_KANJI, seeded())).toEqual([]);

@@ -27,9 +27,14 @@ const EMPTY: Quiz = { questions: [], index: 0, chosen: null, missed: [], toRevie
 
 export type QuizItem = StudyCard | GrammarItem;
 
+interface LevelItems {
+  span: LevelSpan;
+  /** The level's whole section, in lesson order. */
+  items: QuizItem[];
+}
+
 interface QuizContent {
-  /** Each level's whole section, in lesson order. */
-  levels: Array<{ span: LevelSpan; items: QuizItem[] }>;
+  levels: LevelItems[];
   /** Not needed, so not loaded, for grammar. */
   readings: KanjiReadings;
 }
@@ -46,16 +51,18 @@ async function loadContent(section: QuizSection, spans: LevelSpan[]): Promise<Qu
   return { levels, readings: kanjiReadings(kanji.flat()) };
 }
 
-function askLevel(section: QuizSection, span: LevelSpan, items: QuizItem[], readings: KanjiReadings): Question[] {
+function askLevel(section: QuizSection, { span, items }: LevelItems, readings: KanjiReadings, mix: QuizItem[]): Question[] {
   if (section === 'grammar') return grammarQuiz(items as GrammarItem[], span, Math.random);
-  if (section === 'vocab') return vocabQuiz(items as VocabItem[], span, readings, Math.random);
+  if (section === 'vocab') return vocabQuiz(items as VocabItem[], span, readings, Math.random, mix as VocabItem[]);
   const kanji = items as KanjiItem[];
   return kanjiQuestions(kanji.filter((k) => k.lesson >= span.from && k.lesson <= span.to), kanji, readings, Math.random);
 }
 
 function start(section: QuizSection, { levels, readings }: QuizContent): Quiz {
-  const quizzes = levels.map(({ span, items }) => askLevel(section, span, items, readings));
-  return { ...EMPTY, questions: quizzes.length === 1 ? quizzes[0] : mixLevels(quizzes, Math.random) };
+  const mix = levels.length === 1 ? levels[0].items : levels.flatMap((l) => l.items);
+  const quizzes = levels.map((l) => askLevel(section, l, readings, mix));
+  if (quizzes.length === 1) return { ...EMPTY, questions: quizzes[0] };
+  return { ...EMPTY, questions: mixLevels(quizzes, section === 'vocab' ? (mix as VocabItem[]) : [], Math.random) };
 }
 
 /** A quiz on one or more lessons of a section, at one or more levels. Other lessons start a new quiz. */
@@ -81,10 +88,10 @@ export function useQuiz(section: QuizSection, spans: LevelSpan[]) {
     };
   }, [section, wanted]);
 
-  // While other levels download, the quiz on screen is no longer the one asked for.
+  // While other levels download, or when they can't be, the last quiz is no longer the one asked for.
   const loading = loaded?.key !== wanted;
   const content = loading ? null : loaded.content;
-  const question: Question | undefined = loading ? undefined : quiz.questions[quiz.index];
+  const question: Question | undefined = content ? quiz.questions[quiz.index] : undefined;
   const find = (uid: Uid) => content?.levels.flatMap((l) => l.items).find((card) => card.uid === uid);
 
   const choose = (option: number) => {
@@ -105,7 +112,7 @@ export function useQuiz(section: QuizSection, spans: LevelSpan[]) {
     /** What the question is about: a quiz can span several lessons, and grammar and verb forms also ask about earlier ones. */
     asked: question && find(question.uid),
     chosen: quiz.chosen,
-    position: loading ? 1 : quiz.index + 1,
+    position: content ? quiz.index + 1 : 1,
     total: quiz.questions.length,
     missed: quiz.missed.map(find).filter((card) => card !== undefined),
     toReview: quiz.toReview.length,

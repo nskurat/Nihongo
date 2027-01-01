@@ -80,7 +80,8 @@ an answer: right or wrong in words and an icon, the correct answer, and "Next". 
 lists the missed items with links to their cards. Before the first answer and after the result,
 the learner can switch to every lesson up to this one (`?lessons=to-here`) or the whole level
 (`?lessons=level`), or to several whole levels (`?levels=n5-n4`). A mix takes about as many questions
-from each level, and a question's wrong options come from its own level.
+from each level, and a question's wrong options come from its own level, but never one that
+another level in the mix would make right.
 
 **Other states:** loading; content failed to load (reload button); nothing due, with the next
 due date; unknown deck, which redirects to the level's vocabulary; progress cannot be saved, with

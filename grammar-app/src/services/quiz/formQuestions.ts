@@ -61,8 +61,9 @@ function formQuestions(words: VocabItem[], level: LevelType, lesson: number, ran
 /**
  * The quiz on one or more vocabulary lessons: their words, and at N5 and N4 a few forms taught by the
  * last of them. Earlier lessons join in for the forms, because most N5 verbs are taught before the forms are.
+ * `mix` is every word of a quiz on several levels.
  */
-export function vocabQuiz(words: VocabItem[], { from, to }: LessonSpan, readings: KanjiReadings, random: Random): Question[] {
+export function vocabQuiz(words: VocabItem[], { from, to }: LessonSpan, readings: KanjiReadings, random: Random, mix = words): Question[] {
   const own = words.filter((w) => w.lesson >= from && w.lesson <= to);
   if (own.length === 0) return [];
   const { level } = own[0];
@@ -71,5 +72,5 @@ export function vocabQuiz(words: VocabItem[], { from, to }: LessonSpan, readings
   const forms = [...ownForms, ...earlier].slice(0, FORMS_PER_QUIZ);
   const asked = new Set(forms.map((q) => q.uid));
   const rest = own.filter((w) => !asked.has(w.uid));
-  return shuffle([...forms, ...wordQuestions(rest, words, readings, random, QUESTIONS_PER_QUIZ - forms.length)], random);
+  return shuffle([...forms, ...wordQuestions(rest, words, readings, random, QUESTIONS_PER_QUIZ - forms.length, mix)], random);
 }
