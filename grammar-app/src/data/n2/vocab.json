@@ -3636,9 +3636,9 @@
       "level": "N2",
       "section": "vocab",
       "lesson": 6,
-      "word": "向う",
+      "word": "向かう",
       "reading": "むかう",
-      "meaning": "(v5u) to face, to go towards",
+      "meaning": "to face, to go towards",
       "pos": "verb-godan"
     },
     {
@@ -4420,7 +4420,7 @@
       "section": "vocab",
       "lesson": 8,
       "word": "反る",
-      "reading": "かえる",
+      "reading": "そる",
       "meaning": "to warp, to be warped, to curve",
       "pos": "verb-godan"
     },
@@ -8101,7 +8101,7 @@
       "level": "N2",
       "section": "vocab",
       "lesson": 14,
-      "word": "浮ぶ",
+      "word": "浮かぶ",
       "reading": "うかぶ",
       "meaning": "to float, to rise to surface, to come to mind",
       "pos": "verb-godan"

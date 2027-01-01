@@ -1,0 +1,581 @@
+{
+  "n5-vocab-10-39": {
+    "word": "明るい"
+  },
+  "n5-vocab-6-55": {
+    "word": "終わる"
+  },
+  "n5-vocab-23-10": {
+    "word": "曲がる"
+  },
+  "n4-vocab-5-17": {
+    "word": "落ちる"
+  },
+  "n4-vocab-5-18": {
+    "word": "落とす"
+  },
+  "n4-vocab-7-25": {
+    "word": "決まる"
+  },
+  "n4-vocab-13-19": {
+    "word": "上がる"
+  },
+  "n4-vocab-13-20": {
+    "word": "下がる"
+  },
+  "n4-vocab-14-29": {
+    "word": "集まる"
+  },
+  "n4-vocab-14-32": {
+    "word": "楽しむ"
+  },
+  "n4-vocab-22-23": {
+    "word": "起こす"
+  },
+  "n2-vocab-14-3": {
+    "word": "浮かぶ"
+  },
+  "n2-vocab-6-52": {
+    "word": "向かう",
+    "meaning": "to face, to go towards"
+  },
+  "n4-vocab-12-8": {
+    "meaning": "dictionary"
+  },
+  "n2-vocab-8-7": {
+    "reading": "そる"
+  },
+  "n1-vocab-26-45": {
+    "meaning": "self-awareness, awareness"
+  },
+  "n3-vocab-19-35": {
+    "meaning": "suddenly, by chance"
+  },
+  "n3-vocab-21-43": {
+    "meaning": "to entwine; to get involved in, to be in the running for"
+  },
+  "n1-vocab-29-73": {
+    "word": "干し"
+  },
+  "n3-vocab-4-45": {
+    "meaning": "counter for houses"
+  },
+  "n1-vocab-1-14": {
+    "reading": "みき"
+  },
+  "n1-vocab-6-10": {
+    "reading": "かり"
+  },
+  "n1-vocab-19-25": {
+    "reading": "みぞ",
+    "meaning": "ditch, gutter, groove; gap (between people)"
+  },
+  "n1-vocab-19-29": {
+    "reading": "たましい"
+  },
+  "n1-vocab-29-74": {
+    "reading": "う",
+    "meaning": "the Hare, fourth sign of the Chinese zodiac"
+  },
+  "n1-kanji-14-10": {
+    "meaning": "hinder, disturb, prevent, obstruct"
+  },
+  "n1-kanji-14-25": {
+    "compounds": [
+      {
+        "word": "眼鏡",
+        "reading": "めがね",
+        "meaning": "spectacles, glasses"
+      },
+      {
+        "word": "顕微鏡",
+        "reading": "けんびきょう",
+        "meaning": "microscope"
+      },
+      {
+        "word": "望遠鏡",
+        "reading": "ぼうえんきょう",
+        "meaning": "telescope"
+      },
+      {
+        "word": "鏡",
+        "reading": "かがみ",
+        "meaning": "mirror"
+      }
+    ]
+  },
+  "n1-kanji-15-6": {
+    "compounds": [
+      {
+        "word": "眼科",
+        "reading": "がんか",
+        "meaning": "ophthalmology"
+      },
+      {
+        "word": "眼球",
+        "reading": "がんきゅう",
+        "meaning": "eyeball"
+      },
+      {
+        "word": "眼鏡",
+        "reading": "めがね",
+        "meaning": "spectacles, glasses"
+      },
+      {
+        "word": "近眼",
+        "reading": "きんがん",
+        "meaning": "nearsightedness"
+      }
+    ]
+  },
+  "n1-kanji-4-23": {
+    "compounds": [
+      {
+        "word": "傷",
+        "reading": "きず",
+        "meaning": "wound, injury, scratch, scar"
+      },
+      {
+        "word": "火傷",
+        "reading": "やけど",
+        "meaning": "burn, scald"
+      },
+      {
+        "word": "中傷",
+        "reading": "ちゅうしょう",
+        "meaning": "slander, libel, defamation"
+      },
+      {
+        "word": "負傷",
+        "reading": "ふしょう",
+        "meaning": "injury, wound"
+      }
+    ]
+  },
+  "n1-kanji-3-21": {
+    "compounds": [
+      {
+        "word": "盛る",
+        "reading": "もる",
+        "meaning": "to heap up, to serve (food)"
+      },
+      {
+        "word": "盛装",
+        "reading": "せいそう",
+        "meaning": "be dressed up, wear rich clothes"
+      },
+      {
+        "word": "盛大",
+        "reading": "せいだい",
+        "meaning": "grand, prosperous, magnificent"
+      },
+      {
+        "word": "全盛",
+        "reading": "ぜんせい",
+        "meaning": "height of prosperity"
+      }
+    ],
+    "meaning": "prosper, flourish, heap up, serve (food)"
+  },
+  "n1-kanji-5-7": {
+    "compounds": [
+      {
+        "word": "街",
+        "reading": "まち",
+        "meaning": "town, street"
+      },
+      {
+        "word": "街道",
+        "reading": "かいどう",
+        "meaning": "highway"
+      },
+      {
+        "word": "街頭",
+        "reading": "がいとう",
+        "meaning": "in the street"
+      },
+      {
+        "word": "市街",
+        "reading": "しがい",
+        "meaning": "urban areas, the streets, town, city"
+      }
+    ]
+  },
+  "n2-kanji-2-2": {
+    "compounds": [
+      {
+        "word": "軍",
+        "reading": "ぐん",
+        "meaning": "army, force, troops"
+      },
+      {
+        "word": "軍隊",
+        "reading": "ぐんたい",
+        "meaning": "army, troops"
+      },
+      {
+        "word": "軍艦",
+        "reading": "ぐんかん",
+        "meaning": "warship, battleship"
+      }
+    ]
+  },
+  "n2-kanji-16-4": {
+    "compounds": [
+      {
+        "word": "傾く",
+        "reading": "かたむく",
+        "meaning": "to incline toward, to slant, to lurch"
+      },
+      {
+        "word": "傾向",
+        "reading": "けいこう",
+        "meaning": "tendency, trend, inclination"
+      },
+      {
+        "word": "傾",
+        "reading": "けい",
+        "meaning": "lean, incline"
+      }
+    ]
+  },
+  "n2-kanji-20-9": {
+    "compounds": [
+      {
+        "word": "黄色",
+        "reading": "きいろ",
+        "meaning": "yellow"
+      },
+      {
+        "word": "黄色い",
+        "reading": "きいろい",
+        "meaning": "yellow"
+      },
+      {
+        "word": "黄金",
+        "reading": "おうごん",
+        "meaning": "gold"
+      }
+    ]
+  },
+  "n2-kanji-23-9": {
+    "compounds": [
+      {
+        "word": "綿",
+        "reading": "めん",
+        "meaning": "cotton"
+      },
+      {
+        "word": "綿",
+        "reading": "わた",
+        "meaning": "cotton"
+      },
+      {
+        "word": "木綿",
+        "reading": "もめん",
+        "meaning": "cotton"
+      }
+    ]
+  },
+  "n2-kanji-24-1": {
+    "compounds": [
+      {
+        "word": "銅",
+        "reading": "どう",
+        "meaning": "copper"
+      }
+    ]
+  },
+  "n2-kanji-24-2": {
+    "compounds": [
+      {
+        "word": "湿気",
+        "reading": "しっけ",
+        "meaning": "moisture, humidity, dampness"
+      },
+      {
+        "word": "湿度",
+        "reading": "しつど",
+        "meaning": "level of humidity"
+      },
+      {
+        "word": "湿る",
+        "reading": "しめる",
+        "meaning": "to be wet, to become wet, to be damp"
+      }
+    ]
+  },
+  "n2-kanji-23-1": {
+    "compounds": [
+      {
+        "word": "軒",
+        "reading": "けん",
+        "meaning": "counter for houses"
+      },
+      {
+        "word": "軒",
+        "reading": "のき",
+        "meaning": "eaves"
+      },
+      {
+        "word": "軒並み",
+        "reading": "のきなみ",
+        "meaning": "row of houses"
+      }
+    ]
+  },
+  "n1-kanji-1-25": {
+    "compounds": [
+      {
+        "word": "幹",
+        "reading": "みき",
+        "meaning": "(tree) trunk"
+      },
+      {
+        "word": "幹線",
+        "reading": "かんせん",
+        "meaning": "main line, trunk line"
+      },
+      {
+        "word": "幹部",
+        "reading": "かんぶ",
+        "meaning": "management, executive"
+      },
+      {
+        "word": "新幹線",
+        "reading": "しんかんせん",
+        "meaning": "Shinkansen, \"Bullet Train\""
+      }
+    ]
+  },
+  "n1-kanji-1-31": {
+    "compounds": [
+      {
+        "word": "審議",
+        "reading": "しんぎ",
+        "meaning": "deliberation"
+      },
+      {
+        "word": "審査",
+        "reading": "しんさ",
+        "meaning": "judging, inspection, examination"
+      },
+      {
+        "word": "審判",
+        "reading": "しんぱん",
+        "meaning": "refereeing, trial, judgement, umpire, referee"
+      },
+      {
+        "word": "不審",
+        "reading": "ふしん",
+        "meaning": "suspicious, doubt, infidelity"
+      }
+    ]
+  },
+  "n1-kanji-3-22": {
+    "compounds": [
+      {
+        "word": "皇居",
+        "reading": "こうきょ",
+        "meaning": "Imperial Palace"
+      },
+      {
+        "word": "天皇",
+        "reading": "てんのう",
+        "meaning": "Emperor of Japan"
+      }
+    ]
+  },
+  "n1-kanji-6-35": {
+    "compounds": [
+      {
+        "word": "仮",
+        "reading": "かり",
+        "meaning": "tentative, provisional"
+      },
+      {
+        "word": "仮令",
+        "reading": "たとえ",
+        "meaning": "example, even if, if, though, although"
+      },
+      {
+        "word": "仮定",
+        "reading": "かてい",
+        "meaning": "assumption, supposition, hypothesis"
+      },
+      {
+        "word": "仮名",
+        "reading": "かな",
+        "meaning": "kana"
+      }
+    ]
+  },
+  "n1-kanji-11-13": {
+    "compounds": [
+      {
+        "word": "潜る",
+        "reading": "くぐる",
+        "meaning": "to pass under, to pass through"
+      },
+      {
+        "word": "潜水",
+        "reading": "せんすい",
+        "meaning": "diving"
+      },
+      {
+        "word": "潜入",
+        "reading": "せんにゅう",
+        "meaning": "infiltration, sneaking in"
+      },
+      {
+        "word": "潜る",
+        "reading": "もぐる",
+        "meaning": "to dive, to go underwater, to hide"
+      }
+    ]
+  },
+  "n1-kanji-12-11": {
+    "compounds": [
+      {
+        "word": "余暇",
+        "reading": "よか",
+        "meaning": "leisure, leisure time, spare time"
+      },
+      {
+        "word": "休暇",
+        "reading": "きゅうか",
+        "meaning": "vacation, holiday, day off"
+      },
+      {
+        "word": "暇",
+        "reading": "ひま",
+        "meaning": "free time, leisure"
+      }
+    ]
+  },
+  "n1-kanji-14-11": {
+    "compounds": [
+      {
+        "word": "擦れる",
+        "reading": "すれる",
+        "meaning": "to rub, to chafe"
+      },
+      {
+        "word": "擦れ違い",
+        "reading": "すれちがい",
+        "meaning": "chance encounter"
+      },
+      {
+        "word": "擦る",
+        "reading": "こする",
+        "meaning": "to rub, to chafe, to file, to frost (glass), to strike (match)"
+      }
+    ]
+  },
+  "n1-kanji-14-15": {
+    "compounds": [
+      {
+        "word": "雷",
+        "reading": "かみなり",
+        "meaning": "thunder"
+      }
+    ]
+  },
+  "n1-kanji-14-23": {
+    "compounds": [
+      {
+        "word": "冠",
+        "reading": "かんむり",
+        "meaning": "crown, wreath"
+      }
+    ]
+  },
+  "n1-kanji-17-35": {
+    "compounds": [
+      {
+        "word": "吐き気",
+        "reading": "はきけ",
+        "meaning": "nausea, sickness in the stomach"
+      },
+      {
+        "word": "吐く",
+        "reading": "はく",
+        "meaning": "to throw up, to vomit"
+      }
+    ]
+  },
+  "n1-kanji-19-8": {
+    "compounds": [
+      {
+        "word": "溝",
+        "reading": "みぞ",
+        "meaning": "ditch, gutter, groove"
+      }
+    ]
+  },
+  "n1-kanji-19-18": {
+    "compounds": [
+      {
+        "word": "魂",
+        "reading": "たましい",
+        "meaning": "soul, spirit"
+      }
+    ]
+  },
+  "n1-kanji-29-17": {
+    "compounds": [
+      {
+        "word": "卯",
+        "reading": "う",
+        "meaning": "the Hare, fourth sign of the Chinese zodiac"
+      }
+    ]
+  },
+  "n1-kanji-31-10": {
+    "compounds": [
+      {
+        "word": "消耗",
+        "reading": "しょうもう",
+        "meaning": "exhaustion, consumption"
+      }
+    ]
+  },
+  "n4-kanji-14-11": {
+    "compounds": [
+      {
+        "word": "集まる",
+        "reading": "あつまる",
+        "meaning": "to gather"
+      },
+      {
+        "word": "集める",
+        "reading": "あつめる",
+        "meaning": "to collect, to gather (v.t.), to assemble"
+      }
+    ]
+  },
+  "n1-kanji-1-8": {
+    "compounds": [
+      {
+        "word": "基",
+        "reading": "もと",
+        "meaning": "basis"
+      },
+      {
+        "word": "基金",
+        "reading": "ききん",
+        "meaning": "fund, foundation"
+      },
+      {
+        "word": "基準",
+        "reading": "きじゅん",
+        "meaning": "standard, basis, criteria"
+      },
+      {
+        "word": "基礎",
+        "reading": "きそ",
+        "meaning": "foundation, basis"
+      }
+    ]
+  }
+}

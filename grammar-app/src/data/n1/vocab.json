@@ -138,7 +138,7 @@
       "section": "vocab",
       "lesson": 1,
       "word": "幹",
-      "reading": "かん",
+      "reading": "みき",
       "meaning": "(tree) trunk",
       "pos": "noun"
     },
@@ -4835,7 +4835,7 @@
       "section": "vocab",
       "lesson": 6,
       "word": "仮",
-      "reading": "か",
+      "reading": "かり",
       "meaning": "tentative, provisional"
     },
     {
@@ -16811,8 +16811,8 @@
       "section": "vocab",
       "lesson": 19,
       "word": "溝",
-      "reading": "こう",
-      "meaning": "10^38, hundred undecillion (American), hundred sextillion (British)",
+      "reading": "みぞ",
+      "meaning": "ditch, gutter, groove; gap (between people)",
       "pos": "noun"
     },
     {
@@ -16851,7 +16851,7 @@
       "section": "vocab",
       "lesson": 19,
       "word": "魂",
-      "reading": "こん",
+      "reading": "たましい",
       "meaning": "soul, spirit",
       "pos": "noun"
     },
@@ -23357,7 +23357,7 @@
       "lesson": 26,
       "word": "自覚",
       "reading": "じかく",
-      "meaning": "self-conscious",
+      "meaning": "self-awareness, awareness",
       "pos": "noun",
       "suru": true
     },
@@ -26322,7 +26322,7 @@
       "level": "N1",
       "section": "vocab",
       "lesson": 29,
-      "word": "乾",
+      "word": "干し",
       "reading": "ほし",
       "meaning": "dried, cured",
       "pos": "noun"
@@ -26333,8 +26333,8 @@
       "section": "vocab",
       "lesson": 29,
       "word": "卯",
-      "reading": "ぼう",
-      "meaning": "fourth sign of Chinese zodiac (The Hare 5am-7am east February)",
+      "reading": "う",
+      "meaning": "the Hare, fourth sign of the Chinese zodiac",
       "pos": "noun"
     },
     {

@@ -1504,7 +1504,7 @@
       "level": "N4",
       "section": "vocab",
       "lesson": 5,
-      "word": "落る",
+      "word": "落ちる",
       "reading": "おちる",
       "meaning": "to fall, to drop",
       "pos": "verb-ichidan"
@@ -1514,7 +1514,7 @@
       "level": "N4",
       "section": "vocab",
       "lesson": 5,
-      "word": "落す",
+      "word": "落とす",
       "reading": "おとす",
       "meaning": "to drop, to lose",
       "pos": "verb-godan"
@@ -2446,7 +2446,7 @@
       "level": "N4",
       "section": "vocab",
       "lesson": 7,
-      "word": "決る",
+      "word": "決まる",
       "reading": "きまる",
       "meaning": "to be decided",
       "pos": "verb-godan"
@@ -4377,7 +4377,7 @@
       "lesson": 12,
       "word": "辞典",
       "reading": "じてん",
-      "meaning": "encyclopedia, reference book",
+      "meaning": "dictionary",
       "pos": "noun"
     },
     {
@@ -4851,7 +4851,7 @@
       "level": "N4",
       "section": "vocab",
       "lesson": 13,
-      "word": "上る",
+      "word": "上がる",
       "reading": "あがる",
       "meaning": "to rise",
       "pos": "verb-godan"
@@ -4861,7 +4861,7 @@
       "level": "N4",
       "section": "vocab",
       "lesson": 13,
-      "word": "下る",
+      "word": "下がる",
       "reading": "さがる",
       "meaning": "to descend, to drop, to fall",
       "pos": "verb-godan"
@@ -5243,7 +5243,7 @@
       "level": "N4",
       "section": "vocab",
       "lesson": 14,
-      "word": "集る",
+      "word": "集まる",
       "reading": "あつまる",
       "meaning": "to gather",
       "pos": "verb-godan"
@@ -5273,7 +5273,7 @@
       "level": "N4",
       "section": "vocab",
       "lesson": 14,
-      "word": "楽む",
+      "word": "楽しむ",
       "reading": "たのしむ",
       "meaning": "to enjoy",
       "pos": "verb-godan"
@@ -8171,7 +8171,7 @@
       "level": "N4",
       "section": "vocab",
       "lesson": 22,
-      "word": "起す",
+      "word": "起こす",
       "reading": "おこす",
       "meaning": "to wake",
       "pos": "verb-godan"

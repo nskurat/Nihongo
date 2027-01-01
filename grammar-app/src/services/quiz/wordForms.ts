@@ -26,8 +26,6 @@ const CLEAN = /^[ぁ-んァ-ヶー\u3400-\u9fff々]+$/;
 
 /** Words whose forms break the rules below (いらっしゃいます), or that are themselves a form (住んでいます). */
 const IRREGULAR = /(いらっしゃ|^お|くださ|下さ|なさ|おっしゃ|ござ|存じ)[いり]?(ます|る)$|[てで](い|お)ます$/;
-/** Spelled with fewer kana than is usual (落ちる, 楽しむ), so their forms would look wrong. */
-const SHORT_SPELLING = new Set(['落る', '終る', '曲る', '決る', '集る', '楽む', '落す', '起す', '明い']);
 /** いい changes as よい. かわいい is not one of these. */
 const II = /^(いい|ちょうどいい|かっこいい)$|[がの]いい$/;
 
@@ -58,7 +56,7 @@ export function inflect(item: VocabItem): InflectedWord | null {
   const kind = classOf(item);
   const spoken = item.reading.replace(/\s+/g, '');
   const written = kind === 'kuru' ? spoken : item.word.replace(/\s+/g, '');
-  if (!kind || !CLEAN.test(written) || !KANA.test(spoken) || IRREGULAR.test(written) || SHORT_SPELLING.has(written)) return null;
+  if (!kind || !CLEAN.test(written) || !KANA.test(spoken) || IRREGULAR.test(written)) return null;
   const word = toDictionary(written, kind);
   const reading = toDictionary(spoken, kind);
   if (!word || !reading) return null;
