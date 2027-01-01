@@ -17,6 +17,12 @@ const ASK: Record<QuestionKind, string> = {
   'kanji-to-meaning': 'What does this kanji mean?',
   reading: 'How is this read?',
   'grammar-gap': 'Which one fits?',
+  'te-form': 'Which is the て-form?',
+  'ta-form': 'Which is the plain past (た-form)?',
+  'nai-form': 'Which is the plain negative (ない-form)?',
+  'dictionary-form': 'Which is the dictionary form?',
+  'adjective-negative': 'Which is the negative?',
+  'adjective-past': 'Which is the past?',
 };
 
 const NAMES: Record<QuizSection, { title: string; items: string }> = {
@@ -69,7 +75,7 @@ export default function QuizRunner({ level, deck }: { level: LevelType; deck: Qu
   };
 
   const japanesePrompt = question?.kind !== 'meaning-to-word';
-  const japaneseOptions = question?.kind === 'meaning-to-word' || question?.kind === 'reading' || question?.kind === 'grammar-gap';
+  const japaneseOptions = question?.kind !== 'word-to-meaning' && question?.kind !== 'kanji-to-meaning';
   const back = { to: `/${level.toLowerCase()}/${section}/${lesson}`, label: `Lesson ${lesson}` };
 
   return (
@@ -116,6 +122,9 @@ export default function QuizRunner({ level, deck }: { level: LevelType; deck: Qu
             >
               {question.kind === 'grammar-gap' ? <Sentence text={question.prompt} /> : question.prompt}
             </p>
+            {question.promptReading && question.promptReading !== question.prompt && (
+              <p lang="ja" className="mt-2 text-lg text-slate-700">{question.promptReading}</p>
+            )}
             {question.hint && <p className="mt-3 text-slate-700">{question.hint}</p>}
             {q.from !== lesson && <p className="mt-3 text-xs text-slate-600">From Lesson {q.from}</p>}
           </div>
