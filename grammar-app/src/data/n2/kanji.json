@@ -421,11 +421,6 @@
           "meaning": "army, troops"
         },
         {
-          "word": "軍",
-          "reading": "いくさ",
-          "meaning": "war, battle, campaign, fight"
-        },
-        {
           "word": "軍艦",
           "reading": "ぐんかん",
           "meaning": "warship, battleship"
@@ -5647,11 +5642,6 @@
           "word": "傾",
           "reading": "けい",
           "meaning": "lean, incline"
-        },
-        {
-          "word": "傾く",
-          "reading": "かたぶく",
-          "meaning": "to incline toward, to slant, to lurch, to heel over, to be disposed to, to trend toward, to be prone to, to"
         }
       ],
       "strokeOrderLink": "https://jisho.org/search/%E5%82%BE%23kanji"
@@ -7256,11 +7246,6 @@
           "word": "黄金",
           "reading": "おうごん",
           "meaning": "gold"
-        },
-        {
-          "word": "黄色",
-          "reading": "おうしょく",
-          "meaning": "yellow"
         }
       ],
       "strokeOrderLink": "https://jisho.org/search/%E9%BB%84%23kanji"
@@ -7993,7 +7978,7 @@
         {
           "word": "軒",
           "reading": "けん",
-          "meaning": "eaves"
+          "meaning": "counter for houses"
         },
         {
           "word": "軒",
@@ -8260,11 +8245,6 @@
           "word": "木綿",
           "reading": "もめん",
           "meaning": "cotton"
-        },
-        {
-          "word": "木綿",
-          "reading": "きわた",
-          "meaning": "cotton"
         }
       ],
       "strokeOrderLink": "https://jisho.org/search/%E7%B6%BF%23kanji"
@@ -8315,11 +8295,6 @@
           "word": "銅",
           "reading": "どう",
           "meaning": "copper"
-        },
-        {
-          "word": "銅",
-          "reading": "あかがね",
-          "meaning": "copper"
         }
       ],
       "strokeOrderLink": "https://jisho.org/search/%E9%8A%85%23kanji"
@@ -8344,11 +8319,6 @@
       "strokes": 12,
       "radical": "氵 (water)",
       "compounds": [
-        {
-          "word": "湿気",
-          "reading": "しっき",
-          "meaning": "moisture, humidity, dampness"
-        },
         {
           "word": "湿気",
           "reading": "しっけ",

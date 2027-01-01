@@ -4881,7 +4881,7 @@
       "lesson": 4,
       "word": "軒",
       "reading": "けん",
-      "meaning": "eaves",
+      "meaning": "counter for houses",
       "pos": "suffix"
     },
     {
@@ -26785,7 +26785,7 @@
       "lesson": 19,
       "word": "ふと",
       "reading": "ふと",
-      "meaning": "happen to",
+      "meaning": "suddenly, by chance",
       "exampleJp": "道を歩いていて、ふと昔のことを思い出した。",
       "exampleEn": "Walking down the street, I happened to remember the past.",
       "pos": "adverb"
@@ -29820,7 +29820,7 @@
       "lesson": 21,
       "word": "からめる",
       "reading": "からめる",
-      "meaning": "become a contender, entwine",
+      "meaning": "to entwine; to get involved in, to be in the running for",
       "exampleJp": "優勝争いにからめるように頑張る。",
       "exampleEn": "I will do my best to become a contender in the championship race.",
       "pos": "verb-ichidan"

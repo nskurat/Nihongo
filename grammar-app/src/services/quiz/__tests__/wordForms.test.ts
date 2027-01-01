@@ -45,7 +45,6 @@ describe('right forms', () => {
   it.each([
     ['いらっしゃいます', 'いらっしゃいます', V],
     ['住んでいます', 'すんで います', 'verb-ichidan'],
-    ['落る', 'おちる', 'verb-ichidan'],
     ['広い／狭い', 'ひろい／せまい', 'i-adjective'],
     ['有名[な]', 'ゆうめい[な]', 'na-adjective'],
     ['本', 'ほん', 'noun'],

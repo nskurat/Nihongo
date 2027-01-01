@@ -229,10 +229,12 @@ describe('teacher regression set (06-teacher-review §3)', () => {
     expect(has(r, 'vocab', '沖') || has(r, 'kanji', '沖')).toBe(false);
   });
   // ---- F12 okurigana pairs
-  it('#48 落とす → 落とす (N3) and 落す (N4)', async () => {
-    const r = await run('落とす');
-    expect(r.groups.vocab.some((h) => h.title.startsWith('落とす') && h.level === 'N3')).toBe(true);
-    expect(r.groups.vocab.some((h) => h.title === '落す' && h.level === 'N4')).toBe(true);
+  it('#48 落とす, or 落す → one 落とす (N4, also N3)', async () => {
+    for (const query of ['落とす', '落す']) {
+      const hit = (await run(query)).groups.vocab.find((h) => h.title === '落とす');
+      expect([hit?.level, hit?.alsoAt?.map((a) => a.level)], query).toEqual(['N4', ['N3']]);
+    }
+    expect((await run('明い')).groups.vocab[0].title).toBe('明るい');
   });
   it('#49 引っ越し → 引越し (N2)', async () => {
     expect((await run('引っ越し')).groups.vocab.some((h) => h.title === '引越し' && h.level === 'N2')).toBe(true);

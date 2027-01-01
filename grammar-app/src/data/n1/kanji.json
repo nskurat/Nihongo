@@ -289,7 +289,7 @@
       "compounds": [
         {
           "word": "基",
-          "reading": "もとい",
+          "reading": "もと",
           "meaning": "basis"
         },
         {
@@ -909,7 +909,7 @@
       "compounds": [
         {
           "word": "幹",
-          "reading": "かん",
+          "reading": "みき",
           "meaning": "(tree) trunk"
         },
         {
@@ -1135,7 +1135,7 @@
         },
         {
           "word": "審判",
-          "reading": "しんばん",
+          "reading": "しんぱん",
           "meaning": "refereeing, trial, judgement, umpire, referee"
         },
         {
@@ -3252,14 +3252,14 @@
         "さか・る",
         "さか・ん"
       ],
-      "meaning": "boom, prosper, copulate, prosperous",
+      "meaning": "prosper, flourish, heap up, serve (food)",
       "strokes": 11,
       "radical": "皿 (dish)",
       "compounds": [
         {
           "word": "盛る",
-          "reading": "さかる",
-          "meaning": "to prosper, to flourish, to copulate (animals)"
+          "reading": "もる",
+          "meaning": "to heap up, to serve (food)"
         },
         {
           "word": "盛装",
@@ -3298,11 +3298,6 @@
           "word": "皇居",
           "reading": "こうきょ",
           "meaning": "Imperial Palace"
-        },
-        {
-          "word": "天皇",
-          "reading": "すめらぎ",
-          "meaning": "Emperor of Japan"
         },
         {
           "word": "天皇",
@@ -4571,12 +4566,12 @@
       "compounds": [
         {
           "word": "傷",
-          "reading": "しょう",
-          "meaning": "wound, injury, hurt, cut, gash, bruise, scratch, scar, weak point"
+          "reading": "きず",
+          "meaning": "wound, injury, scratch, scar"
         },
         {
           "word": "火傷",
-          "reading": "かしょう",
+          "reading": "やけど",
           "meaning": "burn, scald"
         },
         {
@@ -5242,8 +5237,8 @@
       "compounds": [
         {
           "word": "街",
-          "reading": "がい",
-          "meaning": "~street, ~quarters"
+          "reading": "まち",
+          "meaning": "town, street"
         },
         {
           "word": "街道",
@@ -7335,7 +7330,7 @@
       "compounds": [
         {
           "word": "仮",
-          "reading": "か",
+          "reading": "かり",
           "meaning": "tentative, provisional"
         },
         {
@@ -11962,7 +11957,7 @@
         {
           "word": "潜る",
           "reading": "くぐる",
-          "meaning": "1. to drive, to pass through, 2. to evade, to hide, 3. to dive (into or under water), to go undergro"
+          "meaning": "to pass under, to pass through"
         },
         {
           "word": "潜水",
@@ -11977,7 +11972,7 @@
         {
           "word": "潜る",
           "reading": "もぐる",
-          "meaning": "to dive, to pass through; to evade, to hide"
+          "meaning": "to dive, to go underwater, to hide"
         }
       ],
       "strokeOrderLink": "https://jisho.org/search/%E6%BD%9C%23kanji"
@@ -12893,11 +12888,6 @@
       "strokes": 13,
       "radical": "日 (sun)",
       "compounds": [
-        {
-          "word": "暇",
-          "reading": "いとま",
-          "meaning": "free time, leisure, leave, spare time, farewell"
-        },
         {
           "word": "余暇",
           "reading": "よか",
@@ -14756,7 +14746,7 @@
       "kunyomi": [
         "さまた・げる"
       ],
-      "meaning": "disturb, prevent, hamper, obstruct",
+      "meaning": "hinder, disturb, prevent, obstruct",
       "strokes": 7,
       "radical": "女 (woman)",
       "compounds": [
@@ -14792,11 +14782,6 @@
       "strokes": 17,
       "radical": "扌 (hand)",
       "compounds": [
-        {
-          "word": "擦る",
-          "reading": "かする",
-          "meaning": "to rub, to chafe"
-        },
         {
           "word": "擦れる",
           "reading": "すれる",
@@ -14906,11 +14891,6 @@
       "strokes": 13,
       "radical": "⻗ (rain)",
       "compounds": [
-        {
-          "word": "雷",
-          "reading": "いかずち",
-          "meaning": "thunder"
-        },
         {
           "word": "雷",
           "reading": "かみなり",
@@ -15147,11 +15127,6 @@
       "compounds": [
         {
           "word": "冠",
-          "reading": "かん",
-          "meaning": "crown, diadem, first, best, peerless, cap, naming, designating, initiating on coming of age, top character ra"
-        },
-        {
-          "word": "冠",
           "reading": "かんむり",
           "meaning": "crown, wreath"
         }
@@ -15217,7 +15192,7 @@
       "compounds": [
         {
           "word": "眼鏡",
-          "reading": "がんきょう",
+          "reading": "めがね",
           "meaning": "spectacles, glasses"
         },
         {
@@ -15693,7 +15668,7 @@
         },
         {
           "word": "眼鏡",
-          "reading": "がんきょう",
+          "reading": "めがね",
           "meaning": "spectacles, glasses"
         },
         {
@@ -18258,11 +18233,6 @@
       "radical": "口 (mouth)",
       "compounds": [
         {
-          "word": "吐く",
-          "reading": "つく",
-          "meaning": "1. to breathe, 2. to tell (lies), 3. to vomit, to disgorge"
-        },
-        {
           "word": "吐き気",
           "reading": "はきけ",
           "meaning": "nausea, sickness in the stomach"
@@ -19459,8 +19429,8 @@
       "compounds": [
         {
           "word": "溝",
-          "reading": "こう",
-          "meaning": "10^38, hundred undecillion (American), hundred sextillion (British)"
+          "reading": "みぞ",
+          "meaning": "ditch, gutter, groove"
         }
       ],
       "strokeOrderLink": "https://jisho.org/search/%E6%BA%9D%23kanji"
@@ -19693,7 +19663,7 @@
       "compounds": [
         {
           "word": "魂",
-          "reading": "こん",
+          "reading": "たましい",
           "meaning": "soul, spirit"
         }
       ],
@@ -27224,8 +27194,8 @@
       "compounds": [
         {
           "word": "卯",
-          "reading": "ぼう",
-          "meaning": "fourth sign of Chinese zodiac (The Hare 5am-7am east February)"
+          "reading": "う",
+          "meaning": "the Hare, fourth sign of the Chinese zodiac"
         }
       ],
       "strokeOrderLink": "https://jisho.org/search/%E5%8D%AF%23kanji"
@@ -28462,11 +28432,6 @@
       "strokes": 10,
       "radical": "耒 (plow)",
       "compounds": [
-        {
-          "word": "消耗",
-          "reading": "しょうこう",
-          "meaning": "exhaustion, consumption"
-        },
         {
           "word": "消耗",
           "reading": "しょうもう",
