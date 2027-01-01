@@ -63,4 +63,4 @@ for; do not change app code unless asked to implement.
 
 Consult the `product-manager` skill's lens for scope and acceptance criteria, and the
 `japanese-teacher` skill for anything language-specific (furigana, level labels, Japanese UI
-copy). Hand off to the UI engineer with a component list, and to QA with the states to verify.
+copy). Hand off to the UI engineer with a component list, and to the `qa` skill with the states to verify.

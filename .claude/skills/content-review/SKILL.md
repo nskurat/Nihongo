@@ -13,6 +13,11 @@ through the `japanese-teacher` lens; this skill is the process around it.
 - Read the matching entry and "Settled decisions" in `docs/backlog.md`. Don't reopen what is settled.
 - Run a script for what a script can find: empty fields, duplicates, missing examples, English in
   a `jp` field, notation, leftover references. Readers are for meaning, not for counting.
+- Two faults a script finds by comparing rows (both were common in 2027-01):
+  - **Spelling with missing kana** (落る for 落ちる): the kanji's row lists the word's
+    reading with more kana after the `・` (`お・ちる`) than the word is written with.
+  - **Rare reading** (雷 as いかずち): a kanji row's compound and a vocab row share the spelling but not
+    the reading. Many hits are fine (十 じゅう and とお), so judge each by its meaning.
 - Say how many rows you will read. For a sample, pick it at random with a fixed seed and spread it
   over the levels, so the result says something about the rest.
 
@@ -58,12 +63,20 @@ rather than fixing only the rows that were flagged.
 
 Anything the patch can't do gets its own script in `scripts/`:
 - **New grammar points**: `add-grammar-items.ts`. It appends to the end of a lesson, so uids don't shift.
+- **A word listed twice in one lesson**: `merge-duplicate-vocab.ts`. It changes at most two uids and
+  prints them; move those as the next point says. Add the lost spelling to `SAME_WORD_SPELLINGS` in `services/search/aliases.ts`, so
+  search still finds it and the content scripts don't add it back.
 - **Moved or removed rows** change uids. Paid AI results and review progress are keyed by uid, so
-  both need a migration in the same PR (see "Settled decisions" in `docs/backlog.md`).
+  the same PR moves both: `store/aiCacheMigration.ts` (and the version in `useAiStore.ts`) and
+  `services/progress/movedUids.ts`, which also covers backup files. Test each with data saved
+  before the change.
 
 ## 5. Finish
 
-1. `npm run check`, and read the data diff: only the rows you meant to change.
+1. `npm run check`, and read the data diff: only the rows you meant to change. If a spelling changed,
+   add the old one to `OKURIGANA_PAIRS` in `services/search/aliases.ts`, unless it is another word
+   too (上る is also のぼる). A test that expects the old spelling may need updating: first check that
+   search didn't get worse.
 2. Update the backlog: delete what is done, add what is left. List rows that still need a native
    speaker. This review does not replace one, so never call the content native-checked.
 3. In the PR, give rows read, findings by severity, rows changed, findings skipped, and the few
