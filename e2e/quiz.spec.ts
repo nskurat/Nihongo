@@ -24,3 +24,13 @@ test('a quiz runs from the lesson to its result', async ({ page }) => {
   await expectReadableContrast(page);
   await expect(page.getByRole('link', { name: 'Back to Lesson 2' })).toBeVisible();
 });
+
+test('a mix of levels fits a very narrow screen and large text', async ({ page }) => {
+  await page.setViewportSize({ width: 300, height: 600 });
+  await page.goto('n1/quiz/vocab-30?levels=n5-n4-n3-n2-n1');
+  await expect(page.getByText('Question 1 / 10', { exact: true })).toBeVisible();
+  await expectNoSidewaysScroll(page);
+  await page.setViewportSize({ width: 390, height: 664 });
+  await page.addStyleTag({ content: 'html { font-size: 130% }' });
+  await expectNoSidewaysScroll(page);
+});

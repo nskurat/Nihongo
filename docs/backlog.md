@@ -8,8 +8,8 @@ out of scope you notice as a short entry: what, where, why.
 Approved spec: `docs/flashcards-quizzes-spec.md`. Built: vocabulary and kanji flashcards,
 `/review` for everything due, progress backup, and
 vocabulary (with verb and adjective forms at N5 and N4), kanji and N3–N1 grammar quizzes,
-each on one lesson, every lesson up to it, or the whole level.
-Ideas for later: a quiz over several levels (wrong options come from one level today); forms at N3 and up; those listed at the end of the spec's "Pull requests".
+each on one lesson, every lesson up to it, the whole level, or several levels.
+Ideas for later: a mix of the earlier levels in full and this level up to the lesson; forms at N3 and up; those listed at the end of the spec's "Pull requests".
 
 ## Later: Beyond JLPT
 
@@ -55,6 +55,17 @@ Data in `src/data/*.json` is generated: fix through `scripts/`, never by hand.
   `noun` (な-adjective would teach 無事に better).
 - **`suru` marks** (`scripts/mark-suru-words.ts`): the exceptions in `scripts/lib/suruWords.ts`
   need a native speaker's check.
+- **Found by the teacher's review of mixed quizzes** (by script; no native check):
+  - Wrong: 明い should be 明るい (n5-vocab-10-39); 辞典 is "dictionary", not "encyclopedia"
+    (n4-vocab-12-8); 反る "to warp" is read そる (n2-vocab-8-7).
+  - 妨 needs "hinder" in its gloss, or 障 "hinder" counts as wrong (n1-kanji-14-10).
+  - Rare readings asked as the only answer: 眼鏡 がんきょう (n1-kanji-14-25, n1-kanji-15-6),
+    火傷 かしょう and 傷 しょう (n1-kanji-4-23), 盛る さかる (n1-kanji-3-21), 街 がい (n1-kanji-5-7).
+  - Glosses: 自覚 "self-awareness" (n1-vocab-26-45), ふと "suddenly, by chance" (n3-vocab-19-35),
+    からめる without "become a contender" (n3-vocab-21-43), 乾 ほし is usually 干し (n1-vocab-29-73).
+  - 円い and 丸い are the same word twice in N5 (n5-vocab-10-15, n5-vocab-10-32).
+- **Quiz options that give the answer away**: a bracket in both prompt and option (宛[友人〜],
+  n3-vocab-10-72); a reading cut from a word with kana after it (だいす for 大人, n5-kanji-3-6).
 - **Owner's local runs** (downloads the sandbox can't reach; run all checks before and after):
   - JMdict refresh: add `--simplified` to `fetch-jmdict-pos.ts` (jmdict-simplified release),
     then `fill-vocab-pos.ts --relabel`, which must never touch the 571 hand-labelled N5/N4 rows
