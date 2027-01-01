@@ -5,10 +5,11 @@ import type { Question } from '../../services/quiz/question';
 import { vocabQuiz } from '../../services/quiz/formQuestions';
 import { grammarQuiz } from '../../services/quiz/grammarQuestions';
 import { kanjiQuestions } from '../../services/quiz/kanjiQuestions';
+import { mixLevels } from '../../services/quiz/mixLevels';
 import { KanjiReadings, kanjiReadings } from '../../services/quiz/readings';
 import type { Uid } from '../../types/content';
 import type { GrammarItem, KanjiItem, LevelType, VocabItem } from '../../types/japanese';
-import type { LessonSpan, QuizSection } from '../../utils/decks';
+import type { LevelSpan, QuizSection } from '../../utils/decks';
 import { isSectionAvailable, LESSON_RANGES } from '../../utils/levels';
 import { loadSection, StudyCard } from '../flashcards/loadDeck';
 
@@ -27,59 +28,64 @@ const EMPTY: Quiz = { questions: [], index: 0, chosen: null, missed: [], toRevie
 export type QuizItem = StudyCard | GrammarItem;
 
 interface QuizContent {
-  /** Everything in the level's section, in lesson order. */
-  level: QuizItem[];
+  /** Each level's whole section, in lesson order. */
+  levels: Array<{ span: LevelSpan; items: QuizItem[] }>;
   /** Not needed, so not loaded, for grammar. */
   readings: KanjiReadings;
 }
 
-/** The section's cards, and the readings of every kanji taught up to this level. */
-async function loadContent(level: LevelType, section: QuizSection): Promise<QuizContent> {
-  if (section === 'grammar') return { level: await loadSection<GrammarItem>(level, section), readings: kanjiReadings([]) };
-  const levels = Object.keys(LESSON_RANGES) as LevelType[];
-  const upToHere = levels.slice(0, levels.indexOf(level) + 1).filter((l) => isSectionAvailable(l, 'kanji'));
-  const [cards, ...kanji] = await Promise.all([
-    loadSection(level, section),
-    ...upToHere.map((l) => loadSection(l, 'kanji')),
+/** The section's cards at each level, and the readings of every kanji taught up to the hardest of them. */
+async function loadContent(section: QuizSection, spans: LevelSpan[]): Promise<QuizContent> {
+  const all = Object.keys(LESSON_RANGES) as LevelType[];
+  const hardest = Math.max(...spans.map((s) => all.indexOf(s.level)));
+  const upToHere = section === 'grammar' ? [] : all.slice(0, hardest + 1).filter((l) => isSectionAvailable(l, 'kanji'));
+  const [levels, kanji] = await Promise.all([
+    Promise.all(spans.map(async (span) => ({ span, items: await loadSection<QuizItem>(span.level, section) }))),
+    Promise.all(upToHere.map((l) => loadSection<KanjiItem>(l, 'kanji'))),
   ]);
-  return { level: cards, readings: kanjiReadings(kanji.flat() as KanjiItem[]) };
+  return { levels, readings: kanjiReadings(kanji.flat()) };
 }
 
-function start({ level, readings }: QuizContent, section: QuizSection, span: LessonSpan): Quiz {
-  if (section === 'grammar') return { ...EMPTY, questions: grammarQuiz(level as GrammarItem[], span, Math.random) };
-  const cards = level.filter((card) => card.lesson >= span.from && card.lesson <= span.to);
-  const questions =
-    section === 'kanji'
-      ? kanjiQuestions(cards as KanjiItem[], level as KanjiItem[], readings, Math.random)
-      : vocabQuiz(level as VocabItem[], span, readings, Math.random);
-  return { ...EMPTY, questions };
+function askLevel(section: QuizSection, span: LevelSpan, items: QuizItem[], readings: KanjiReadings): Question[] {
+  if (section === 'grammar') return grammarQuiz(items as GrammarItem[], span, Math.random);
+  if (section === 'vocab') return vocabQuiz(items as VocabItem[], span, readings, Math.random);
+  const kanji = items as KanjiItem[];
+  return kanjiQuestions(kanji.filter((k) => k.lesson >= span.from && k.lesson <= span.to), kanji, readings, Math.random);
 }
 
-/** A quiz on one or more lessons of a section. Other lessons start a new quiz; mount once per section. */
-export function useQuiz(level: LevelType, section: QuizSection, { from, to }: LessonSpan) {
-  const [content, setContent] = useState<QuizContent | null>(null);
-  const [failed, setFailed] = useState(false);
+function start(section: QuizSection, { levels, readings }: QuizContent): Quiz {
+  const quizzes = levels.map(({ span, items }) => askLevel(section, span, items, readings));
+  return { ...EMPTY, questions: quizzes.length === 1 ? quizzes[0] : mixLevels(quizzes, Math.random) };
+}
+
+/** A quiz on one or more lessons of a section, at one or more levels. Other lessons start a new quiz. */
+export function useQuiz(section: QuizSection, spans: LevelSpan[]) {
+  const wanted = JSON.stringify(spans);
+  const [loaded, setLoaded] = useState<{ key: string; content: QuizContent | null } | null>(null);
   const [quiz, setQuiz] = useState<Quiz>(EMPTY);
 
   useEffect(() => {
     let cancelled = false;
-    loadContent(level, section).then(
-      (loaded) => {
+    loadContent(section, JSON.parse(wanted) as LevelSpan[]).then(
+      (content) => {
         if (cancelled) return;
-        setContent(loaded);
-        setQuiz(start(loaded, section, { from, to }));
+        setLoaded({ key: wanted, content });
+        setQuiz(start(section, content));
       },
       () => {
-        if (!cancelled) setFailed(true);
+        if (!cancelled) setLoaded({ key: wanted, content: null });
       }
     );
     return () => {
       cancelled = true;
     };
-  }, [level, section, from, to]);
+  }, [section, wanted]);
 
-  const question: Question | undefined = quiz.questions[quiz.index];
-  const find = (uid: Uid) => content?.level.find((card) => card.uid === uid);
+  // While other levels download, the quiz on screen is no longer the one asked for.
+  const loading = loaded?.key !== wanted;
+  const content = loading ? null : loaded.content;
+  const question: Question | undefined = loading ? undefined : quiz.questions[quiz.index];
+  const find = (uid: Uid) => content?.levels.flatMap((l) => l.items).find((card) => card.uid === uid);
 
   const choose = (option: number) => {
     if (!question || quiz.chosen !== null) return;
@@ -93,18 +99,18 @@ export function useQuiz(level: LevelType, section: QuizSection, { from, to }: Le
   };
 
   return {
-    loading: !content && !failed,
-    failed,
+    loading,
+    failed: !loading && !content,
     question,
-    /** The lesson the question's item is from: a quiz can span several, and grammar and verb forms also ask about earlier ones. */
-    askedLesson: question && find(question.uid)?.lesson,
+    /** What the question is about: a quiz can span several lessons, and grammar and verb forms also ask about earlier ones. */
+    asked: question && find(question.uid),
     chosen: quiz.chosen,
-    position: quiz.index + 1,
+    position: loading ? 1 : quiz.index + 1,
     total: quiz.questions.length,
     missed: quiz.missed.map(find).filter((card) => card !== undefined),
     toReview: quiz.toReview.length,
     choose,
     next: () => setQuiz((q) => ({ ...q, index: q.index + 1, chosen: null })),
-    restart: () => content && setQuiz(start(content, section, { from, to })),
+    restart: () => content && setQuiz(start(section, content)),
   };
 }

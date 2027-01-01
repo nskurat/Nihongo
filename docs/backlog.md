@@ -8,8 +8,8 @@ out of scope you notice as a short entry: what, where, why.
 Approved spec: `docs/flashcards-quizzes-spec.md`. Built: vocabulary and kanji flashcards,
 `/review` for everything due, progress backup, and
 vocabulary (with verb and adjective forms at N5 and N4), kanji and N3–N1 grammar quizzes,
-each on one lesson, every lesson up to it, or the whole level.
-Ideas for later: a quiz over several levels (wrong options come from one level today); forms at N3 and up; those listed at the end of the spec's "Pull requests".
+each on one lesson, every lesson up to it, the whole level, or several levels.
+Ideas for later: forms at N3 and up; those listed at the end of the spec's "Pull requests".
 
 ## Later: Beyond JLPT
 

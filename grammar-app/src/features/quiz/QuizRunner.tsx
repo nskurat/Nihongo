@@ -1,12 +1,22 @@
 import { ReactNode, useEffect, useRef } from 'react';
 import { ArrowLeft, Check, X } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import SpeakButton from '../../components/common/SpeakButton';
 import type { Question, QuestionKind } from '../../services/quiz/question';
 import { GAP } from '../../services/quiz/grammarQuestions';
 import { sentenceSpeech, wordSpeech } from '../../services/speech/speechText';
 import type { LevelType } from '../../types/japanese';
-import { QuizDeck, quizPath, QuizScope, quizScopes, QuizSection, quizSpan } from '../../utils/decks';
+import {
+  defaultMix,
+  QuizChoice,
+  QuizDeck,
+  quizLevels,
+  quizPath,
+  QuizScope,
+  quizScopes,
+  QuizSection,
+  quizSpans,
+} from '../../utils/decks';
 import { FOCUS, LINK_BUTTON, PANEL, plural, PRIMARY, SECONDARY } from '../practiceStyles';
 import { itemPath } from '../search/searchUrl';
 import { QuizItem, useQuiz } from './useQuiz';
@@ -40,13 +50,13 @@ const OPTION = `w-full min-h-12 px-4 py-2 rounded-xl border text-left font-semib
 interface QuizRunnerProps {
   level: LevelType;
   deck: QuizDeck;
-  scope: QuizScope;
+  choice: QuizChoice;
 }
 
 /** Ten multiple-choice questions, one at a time, then the result. */
-export default function QuizRunner({ level, deck, scope }: QuizRunnerProps) {
+export default function QuizRunner({ level, deck, choice }: QuizRunnerProps) {
   const { section, lesson } = deck;
-  const q = useQuiz(level, section, quizSpan(level, lesson, scope));
+  const q = useQuiz(section, quizSpans(lesson, choice));
   const { question, chosen, choose } = q;
   const answered = chosen !== null;
   const right = answered && chosen === question?.correct;
@@ -86,7 +96,7 @@ export default function QuizRunner({ level, deck, scope }: QuizRunnerProps) {
 
   return (
     <main className="max-w-xl mx-auto w-full p-4 md:py-8 flex flex-col gap-4 max-md:min-h-dvh">
-      <h2 className="sr-only">{`Quiz: ${level} ${NAMES[section].title}, ${SCOPE_TITLE[scope](lesson)}`}</h2>
+      <h2 className="sr-only">{`Quiz: ${NAMES[section].title}, ${choiceTitle(lesson, choice)}`}</h2>
       <div className="flex items-center justify-between min-h-11">
         <Link
           to={back.to}
@@ -103,7 +113,7 @@ export default function QuizRunner({ level, deck, scope }: QuizRunnerProps) {
       </div>
 
       {/* Only between quizzes, so a stray tap can't throw away answers. */}
-      {!q.failed && (!question || q.position === 1) && <ScopePicker level={level} deck={deck} scope={scope} />}
+      {!q.failed && (!question || q.position === 1) && <ChoicePicker level={level} deck={deck} choice={choice} />}
 
       {q.loading && <div className={PANEL} aria-busy="true">Loading the quiz…</div>}
 
@@ -135,8 +145,8 @@ export default function QuizRunner({ level, deck, scope }: QuizRunnerProps) {
               <p lang="ja" className="mt-2 text-lg text-slate-700">{question.promptReading}</p>
             )}
             {question.hint && <p className="mt-3 text-slate-700">{question.hint}</p>}
-            {(scope !== 'lesson' || q.askedLesson !== lesson) && (
-              <p className="mt-3 text-xs text-slate-600">From Lesson {q.askedLesson}</p>
+            {q.asked && (choice.scope !== 'lesson' || q.asked.lesson !== lesson) && (
+              <p className="mt-3 text-xs text-slate-600">From {choice.scope === 'mix' && `${q.asked.level} `}Lesson {q.asked.lesson}</p>
             )}
           </div>
 
@@ -191,7 +201,7 @@ export default function QuizRunner({ level, deck, scope }: QuizRunnerProps) {
         <>
           <div ref={panelRef} tabIndex={-1} className={PANEL}>
             {q.total === 0 ? (
-              <p className="text-lg font-bold text-slate-800">{scope === 'lesson' ? 'This lesson has' : 'These lessons have'} too few {NAMES[section].items} for a quiz</p>
+              <p className="text-lg font-bold text-slate-800">{choice.scope === 'lesson' ? 'This lesson has' : 'These lessons have'} too few {NAMES[section].items} for a quiz</p>
             ) : (
               <Result total={q.total} missed={q.missed} toReview={q.toReview} />
             )}
@@ -212,35 +222,77 @@ export default function QuizRunner({ level, deck, scope }: QuizRunnerProps) {
   );
 }
 
-const SCOPE_TITLE: Record<QuizScope, (lesson: number) => string> = {
-  lesson: (lesson) => `Lesson ${lesson}`,
-  'to-here': (lesson) => `Lessons 1 to ${lesson}`,
-  level: () => 'all lessons',
-};
+function choiceTitle(lesson: number, { scope, levels }: QuizChoice): string {
+  if (scope === 'lesson') return `${levels[0]}, Lesson ${lesson}`;
+  if (scope === 'to-here') return `${levels[0]}, Lessons 1 to ${lesson}`;
+  return `all of ${levels.join(', ')}`;
+}
 
-/** Which lessons to ask about. Each choice starts a new quiz and replaces the page, so Back still leaves the quiz. */
-function ScopePicker({ level, deck, scope }: QuizRunnerProps) {
-  const labels: Record<QuizScope, string> = {
+const SEGMENT = `flex-auto min-h-11 px-1 whitespace-nowrap inline-flex items-center justify-center gap-1 rounded-lg text-center text-sm font-semibold ${FOCUS}`;
+const SEGMENT_ON = 'bg-white text-emerald-800 shadow-sm';
+const SEGMENT_OFF = 'text-slate-700 hover:bg-slate-100';
+
+/** What to ask about. Each choice starts a new quiz and replaces the page, so Back still leaves the quiz. */
+function ChoicePicker({ level, deck, choice }: QuizRunnerProps) {
+  const labels: Record<QuizScope, ReactNode> = {
     lesson: 'This lesson',
-    'to-here': `Lessons 1–${deck.lesson}`,
+    'to-here': <><span className="max-[379px]:hidden">Lessons</span> 1–{deck.lesson}</>,
     level: `All of ${level}`,
+    mix: 'Mix levels',
+  };
+  const levelsFor = (scope: QuizScope) => {
+    if (scope !== 'mix') return [level];
+    return choice.scope === 'mix' ? choice.levels : defaultMix(level, deck.section);
   };
   return (
-    <nav aria-label="Lessons in this quiz" className="flex gap-1 p-1 rounded-xl bg-slate-200">
-      {quizScopes(level, deck.lesson).map((s) => (
-        <Link
-          key={s}
-          to={quizPath(level, deck, s)}
-          replace
-          aria-current={s === scope ? 'page' : undefined}
-          className={`flex-auto min-h-11 px-1 whitespace-nowrap inline-flex items-center justify-center rounded-lg text-center text-sm font-semibold ${FOCUS} ${
-            s === scope ? 'bg-white text-emerald-800 shadow-sm' : 'text-slate-700 hover:bg-slate-100'
-          }`}
-        >
-          {labels[s]}
-        </Link>
-      ))}
-    </nav>
+    <div className="flex flex-col gap-2">
+      <nav aria-label="Lessons in this quiz" className="flex gap-1 p-1 rounded-xl bg-slate-200">
+        {quizScopes(level, deck.lesson).map((scope) => (
+          <Link
+            key={scope}
+            to={quizPath(level, deck, { scope, levels: levelsFor(scope) })}
+            replace
+            // Narrow phones have no room for the word "Lessons".
+            aria-label={scope === 'to-here' ? `Lessons 1–${deck.lesson}` : undefined}
+            aria-current={scope === choice.scope ? 'page' : undefined}
+            className={`${SEGMENT} ${scope === choice.scope ? SEGMENT_ON : SEGMENT_OFF}`}
+          >
+            {labels[scope]}
+          </Link>
+        ))}
+      </nav>
+      {choice.scope === 'mix' && <LevelToggles level={level} deck={deck} choice={choice} />}
+    </div>
+  );
+}
+
+/** The levels in a mix. The lesson's own level stays in, and so does the last other one: without it this is no mix. */
+function LevelToggles({ level, deck, choice }: QuizRunnerProps) {
+  const navigate = useNavigate();
+  const toggle = (l: LevelType) => {
+    const levels = quizLevels(deck.section).filter((x) => choice.levels.includes(x) !== (x === l));
+    navigate(quizPath(level, deck, { scope: 'mix', levels }), { replace: true });
+  };
+  return (
+    <div role="group" aria-label="Levels to mix" className="flex gap-1 p-1 rounded-xl bg-slate-200">
+      {quizLevels(deck.section).map((l) => {
+        const on = choice.levels.includes(l);
+        const fixed = on && (l === level || choice.levels.length === 2);
+        return (
+          <button
+            key={l}
+            type="button"
+            aria-pressed={on}
+            aria-disabled={fixed || undefined}
+            onClick={() => !fixed && toggle(l)}
+            className={`${SEGMENT} ${fixed ? 'cursor-default' : 'cursor-pointer'} ${on ? SEGMENT_ON : SEGMENT_OFF}`}
+          >
+            {on && <Check size={16} aria-hidden="true" />}
+            {l}
+          </button>
+        );
+      })}
+    </div>
   );
 }
 

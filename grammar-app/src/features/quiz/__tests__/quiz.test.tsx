@@ -146,6 +146,39 @@ describe('word quiz', () => {
     expect(await screen.findByText(/1 \/ 1$/)).toBeInTheDocument();
   });
 
+  it('mixes levels: starts with a neighbour, adds and removes others, and says where each word is from', async () => {
+    const at = (level: 'N5' | 'N4' | 'N3', mark: string) => ({
+      vocab: { 1: WORDS.map((w, i) => ({ ...w, uid: `${level.toLowerCase()}-vocab-1-${i + 1}`, level, word: w.word + mark }) as VocabItem) },
+      kanji: {},
+    });
+    const { N5, N4, N3 } = FIXTURE_CONTENT;
+    serveFixtureContent({
+      ...FIXTURE_CONTENT, N5: { ...N5, ...at('N5', '') }, N4: { ...N4, ...at('N4', '子') }, N3: { ...N3, ...at('N3', '色') },
+    });
+    const user = userEvent.setup();
+    const { currentPath } = renderWithRouter(<App />, { route: QUIZ });
+    await user.click(await screen.findByRole('link', { name: 'Mix levels' }));
+    expect(currentPath()).toBe(`${QUIZ}?levels=n5-n4`);
+    expect(await screen.findByText(/1 \/ 8$/)).toBeInTheDocument();
+    expect(screen.getByText(/^From N[54] Lesson 1$/)).toBeInTheDocument();
+    const toggle = (name: string) => within(screen.getByRole('group', { name: 'Levels to mix' })).getByRole('button', { name });
+    expect(['N5', 'N4', 'N3'].map((l) => toggle(l).getAttribute('aria-pressed'))).toEqual(['true', 'true', 'false']);
+    expect(await axeViolations()).toEqual([]);
+
+    await user.click(toggle('N3'));
+    expect(currentPath()).toBe(`${QUIZ}?levels=n5-n4-n3`);
+    expect(await screen.findByText(/1 \/ 10$/)).toBeInTheDocument();
+    expect(toggle('N3')).toHaveFocus();
+    await user.click(toggle('N4'));
+    expect(currentPath()).toBe(`${QUIZ}?levels=n5-n3`);
+    // The lesson's own level and the last other one can't be taken out.
+    for (const level of ['N5', 'N3']) {
+      expect(toggle(level)).toHaveAttribute('aria-disabled', 'true');
+      await user.click(toggle(level));
+      expect(currentPath()).toBe(`${QUIZ}?levels=n5-n3`);
+    }
+  });
+
   it('a wrong answer brings a studied word back today; a right one changes nothing', async () => {
     for (const w of WORDS) await progressRepository.recordReview(w.uid, 'easy', today());
     const before = await progressRepository.getLevel('N5');
