@@ -14,11 +14,10 @@ describe('decks', () => {
     expect(parseDeck('N5', 'vocab-32')).toBeNull();
   });
 
-  it('has grammar quizzes from N3 up, and no grammar flashcards', () => {
+  it('has grammar quizzes at every level, and no grammar flashcards', () => {
     const deck = { section: 'grammar', lesson: 3 } as const;
     expect(quizPath('N3', deck)).toBe('/n3/quiz/grammar-3');
-    for (const level of ['N3', 'N2', 'N1'] as const) expect(parseQuizDeck(level, 'grammar-3')).toEqual(deck);
-    for (const level of ['N5', 'N4'] as const) expect(parseQuizDeck(level, 'grammar-3')).toBeNull();
+    for (const level of ['N5', 'N4', 'N3', 'N2', 'N1'] as const) expect(parseQuizDeck(level, 'grammar-3')).toEqual(deck);
     expect(parseQuizDeck('N5', 'vocab-3')).toEqual({ section: 'vocab', lesson: 3 });
     expect(parseDeck('N3', 'grammar-3')).toBeNull();
   });
@@ -42,7 +41,7 @@ describe('decks', () => {
       expect(parse(query)).toEqual({ scope: 'lesson', levels: ['N5'] });
     }
     expect(parse('?levels=N1-n4-n4').levels).toEqual(['N5', 'N4', 'N1']);
-    expect(parse('?levels=n5-n4', { section: 'grammar', lesson: 3 }, 'N3').scope).toBe('lesson');
+    expect(parse('?levels=n5-n4', { section: 'grammar', lesson: 3 }, 'N3').levels).toEqual(['N5', 'N4', 'N3']);
   });
 
   it('leaves out "up to here" where it would repeat another choice', () => {
@@ -54,7 +53,7 @@ describe('decks', () => {
   it('starts a mix with the level before', () => {
     expect(defaultMix('N3', 'vocab')).toEqual(['N4', 'N3']);
     expect(defaultMix('N5', 'kanji')).toEqual(['N5', 'N4']);
-    expect(defaultMix('N3', 'grammar')).toEqual(['N3', 'N2']);
+    expect(defaultMix('N3', 'grammar')).toEqual(['N4', 'N3']);
     expect(defaultMix('N1', 'grammar')).toEqual(['N2', 'N1']);
   });
 

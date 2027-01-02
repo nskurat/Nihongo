@@ -1,3 +1,4 @@
+import { gapProblem } from './lib/grammarQuiz';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { z } from 'zod';
@@ -24,6 +25,8 @@ interface FileTarget {
 }
 
 const LEVELS = Object.keys(LESSON_RANGES) as Level[];
+/** Options that are right elsewhere are checked when questions are added (add-grammar-quiz.ts). */
+const NO_OTHER_EXAMPLES: ReadonlySet<string> = new Set();
 const SECTIONS: ContentSection[] = ['grammar', 'vocab', 'kanji'];
 
 // Every level has a grammar file; vocab/kanji files are validated wherever they exist
@@ -53,6 +56,7 @@ const grammarItemSchema = baseItemSchema.extend({
   details: z.string().optional(),
   tags: z.array(z.string()).optional(),
   examples: z.array(z.object({ jp: z.string(), en: z.string() })).optional(),
+  quiz: z.array(z.object({ sentence: z.string(), wrong: z.array(z.string()) })).optional(),
 });
 
 const vocabItemSchema = baseItemSchema.extend({
@@ -203,6 +207,10 @@ function validateFile(target: FileTarget): void {
         const grammarItem = item as z.infer<typeof grammarItemSchema>;
         if (!grammarItem.examples || grammarItem.examples.length === 0) {
           warnings.push(`${location}: no examples`);
+        }
+        for (const gap of grammarItem.quiz ?? []) {
+          const problem = gapProblem(gap, grammarItem, NO_OTHER_EXAMPLES);
+          if (problem) errors.push(`${location}: quiz "${gap.sentence}" ${problem}`);
         }
       }
     });

@@ -90,19 +90,9 @@ describe('quiz setup', () => {
     expect(currentPath()).toBe('/quiz?ask=kanji&n4=10');
   });
 
-  it('says what has no grammar quiz', async () => {
-    const user = userEvent.setup();
-    renderWithRouter(<App />, { route: '/quiz?ask=grammar&n5=1-3' });
-    const page = await main();
-    expect(await page.findByText(/^Grammar quizzes start at N3\. Choose/)).toBeInTheDocument();
-    expect(page.getByRole('button', { name: 'Start quiz' })).toHaveAttribute('aria-disabled', 'true');
-    await user.click(page.getByRole('button', { name: 'N3' }));
-    expect(page.getByText('Grammar quizzes start at N3, so N5 will have no grammar questions.')).toBeInTheDocument();
-  });
-
   it.each([
     ['/quiz/run', '/quiz'],
-    ['/quiz/run?ask=grammar&n5=1', '/quiz?ask=grammar&n5=1'],
+    ['/quiz/run?ask=grammar', '/quiz?ask=grammar'],
   ])('sends %s, which asks nothing, to the setup', async (route, expected) => {
     const { currentPath } = renderWithRouter(<App />, { route });
     await screen.findByRole('heading', { name: 'Make a quiz' });

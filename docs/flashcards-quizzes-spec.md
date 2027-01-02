@@ -134,6 +134,7 @@ The random source is passed in, so tests are repeatable.
 | Kanji to meaning | all kanji | 2,214 |
 | Reading of a kanji in a compound | kanji with a complete compound | 1,772 |
 | Fill in the grammar pattern | N3 to N1 points whose pattern appears word for word in an example | 323 of 391 |
+| Fill in the gap, hand-written | N5 and N4 points: one or two examples each, with wrong options chosen by hand, because a generated one is often right too (は and が). Edit `scripts/batches/grammar-quiz/`, then run `add-grammar-quiz.ts` | 297 of 298 |
 | Choose the verb form (て, た, ない, dictionary) | verbs with one clear group | about 1,730 |
 | Choose the adjective form (くない, かった) | い-adjectives | about 250 |
 
@@ -174,7 +175,7 @@ Each one is useful on its own and passes every check.
 7. **Grammar fill-in for N3 to N1**, after the teacher review.
 8. **Verb and adjective forms**.
 
-Later, if wanted: grammar flashcards, listening questions, N5 and N4 fill-in, progress shown on
+Later, if wanted: grammar flashcards, listening questions, progress shown on
 lesson lists. Not planned: tap to reveal on lesson pages, since flashcards do that job.
 
 ## Acceptance criteria for PR 1

@@ -3,7 +3,10 @@ import type { LessonSpan } from '../../utils/decks';
 import { MeaningKeys, meaningKeys, overlaps } from './meaning';
 import { OPTIONS, pickOne, Question, QUESTIONS_PER_QUIZ, Random, shuffle } from './question';
 
-/** The quiz on a grammar lesson: which pattern fits the gap in one of the point's own examples. Pure. */
+/**
+ * The quiz on a grammar lesson: which pattern fits the gap in one of the point's own examples. N5 and N4
+ * points bring their own gaps and wrong options; for the others both are worked out here. Pure.
+ */
 
 export const GAP = '＿＿＿';
 
@@ -86,6 +89,15 @@ function toPoint(item: GrammarItem): Point {
 /** What the pattern attaches to, as its structure starts: a noun, a verb, a whole clause. */
 const attachesTo = (item: GrammarItem): string => /^[A-Za-z]+/.exec(item.structure.replace(/^Noun/, 'N').replace(/^Verb/, 'V'))?.[0] ?? '';
 
+/** A hand-written question: the gap, and options chosen because none of them fits. */
+function writtenGap(item: GrammarItem, random: Random): { gap: Pick<Gap, 'sentence' | 'en' | 'text'>; wrong: string[] } | null {
+  if (!item.quiz?.length) return null;
+  const { sentence, wrong } = pickOne(item.quiz, random);
+  const [before, text, after] = sentence.split(/[【】]/);
+  const en = item.examples?.find((e) => e.jp === before + text + after)?.en;
+  return en ? { gap: { sentence: `${before}${GAP}${after}`, en, text }, wrong } : null;
+}
+
 /** Three patterns that differ from the answer in function and meaning, and sit in the same place in a sentence. */
 function pickWrong(answer: Point, gap: Gap, level: Point[], random: Random): string[] | null {
   const pool = shuffle(level, random).filter(
@@ -128,14 +140,20 @@ export function grammarQuestions(
 ): Question[] {
   const all = level.map(toPoint);
   const byUid = new Map(all.map((p) => [p.item.uid, p]));
+  const generatedGap = (item: GrammarItem) => {
+    const answer = byUid.get(item.uid);
+    if (!answer || answer.gaps.length === 0 || answer.functions.size === 0) return null;
+    const gap = pickOne(answer.gaps, random);
+    const wrong = pickWrong(answer, gap, all, random);
+    return wrong && { gap, wrong };
+  };
+
   const questions: Question[] = [];
   for (const item of shuffle(points, random)) {
     if (questions.length === count) break;
-    const answer = byUid.get(item.uid);
-    if (!answer || answer.gaps.length === 0 || answer.functions.size === 0) continue;
-    const gap = pickOne(answer.gaps, random);
-    const wrong = pickWrong(answer, gap, all, random);
-    if (!wrong) continue;
+    const made = writtenGap(item, random) ?? generatedGap(item);
+    if (!made) continue;
+    const { gap, wrong } = made;
     const options = shuffle([gap.text, ...wrong], random);
     questions.push({
       uid: item.uid,

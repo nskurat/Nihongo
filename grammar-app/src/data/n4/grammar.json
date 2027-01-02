@@ -29,6 +29,16 @@
       "tags": [
         "explanation",
         "cause-reason"
+      ],
+      "quiz": [
+        {
+          "sentence": "昨日、財布を【なくしたんです】。",
+          "wrong": [
+            "なくしますんです",
+            "なくしてんです",
+            "なくしたなんです"
+          ]
+        }
       ]
     },
     {
@@ -54,6 +64,16 @@
       "details": "Politeness, lowest to highest:\n\n1. 書いて**ください**。\n2. 書いて**くださいませんか**。\n3. 書いて**いただけませんか**。\n\nTo friends, 書いて**くれない？** is enough.",
       "tags": [
         "request"
+      ],
+      "quiz": [
+        {
+          "sentence": "すみません、もう一度言って【いただけませんか】。",
+          "wrong": [
+            "あげませんか",
+            "いただきましたか",
+            "やりませんか"
+          ]
+        }
       ]
     },
     {
@@ -80,6 +100,16 @@
       "tags": [
         "advice-suggestion",
         "question-embedding"
+      ],
+      "quiz": [
+        {
+          "sentence": "このごみは何曜日に【出したら】いいですか。",
+          "wrong": [
+            "出しては",
+            "出したり",
+            "出すのに"
+          ]
+        }
       ]
     },
     {
@@ -105,6 +135,16 @@
       "details": "| They say… | You answer |\n| :--- | :--- |\n| 来月、結婚します。 | **それは**おめでとうございます。 |\n| 犬を飼い始めました。 | **それは**いいですね。 |\n| 引っ越しで忙しいんです。 | **それは**大変ですね。 |\n| 熱があるんです。 | **それは**いけませんね。 |",
       "tags": [
         "connective"
+      ],
+      "quiz": [
+        {
+          "sentence": "朝から頭が痛いんです。…それは【いけませんね】。",
+          "wrong": [
+            "おめでとうございます",
+            "よかったですね",
+            "いいですね"
+          ]
+        }
       ]
     },
     {
@@ -130,6 +170,16 @@
       "details": "- よくこの店**に**来るんですか。 Do you come to this shop often?\n- 来年、国**へ**帰ります。 I'm going back to my country next year.\n\nFor getting into or onto something, に is the usual choice: 電車**に**乗ります, 部屋**に**入ります.",
       "tags": [
         "particle-usage"
+      ],
+      "quiz": [
+        {
+          "sentence": "毎朝八時に会社【に】着きます。",
+          "wrong": [
+            "を",
+            "で",
+            "が"
+          ]
+        }
       ]
     }
   ],
@@ -163,6 +213,24 @@
       "tags": [
         "potential",
         "meta-conjugation"
+      ],
+      "quiz": [
+        {
+          "sentence": "アンナさんは漢字が三百ぐらい【読めます】。",
+          "wrong": [
+            "読みます",
+            "読まれます",
+            "読られます"
+          ]
+        },
+        {
+          "sentence": "六時には【起きられません】。いつも七時に起きます。",
+          "wrong": [
+            "起けません",
+            "起きれられません",
+            "起きりません"
+          ]
+        }
       ]
     },
     {
@@ -189,6 +257,16 @@
       "tags": [
         "potential",
         "particle-usage"
+      ],
+      "quiz": [
+        {
+          "sentence": "ケンさんはギター【が】弾けますか。",
+          "wrong": [
+            "に",
+            "で",
+            "へ"
+          ]
+        }
       ]
     },
     {
@@ -214,6 +292,16 @@
       "details": "| Natural perception | Chance or ability |\n| :--- | :--- |\n| 窓から海が**見えます**。 | この映画はネットで**見られます**。 |\n| 鳥の声が**聞こえます**。 | このサイトで音楽が**聞けます**。 |",
       "tags": [
         "spontaneous-perception"
+      ],
+      "quiz": [
+        {
+          "sentence": "隣の部屋からピアノの音が【聞こえます】。",
+          "wrong": [
+            "聞きます",
+            "見えます",
+            "聞きました"
+          ]
+        }
       ]
     },
     {
@@ -239,6 +327,16 @@
       "details": "- 晩ご飯が**できました**よ。 Dinner's ready.\n- 駅の前に新しいビルが**できました**。 A new building went up in front of the station.\n- 日本で友だちが**できました**。 I made friends in Japan.",
       "tags": [
         "creation-completion"
+      ],
+      "quiz": [
+        {
+          "sentence": "家の近くに大きいスーパーが【できました】。",
+          "wrong": [
+            "作りました",
+            "しました",
+            "なりました"
+          ]
+        }
       ]
     },
     {
@@ -271,6 +369,16 @@
         "particle-usage",
         "emphasis-limitation",
         "topic-focus-particle"
+      ],
+      "quiz": [
+        {
+          "sentence": "財布に五百円【しか】ありません。",
+          "wrong": [
+            "だけ",
+            "より",
+            "まで"
+          ]
+        }
       ]
     }
   ],
@@ -299,6 +407,16 @@
       "tags": [
         "habit-effort",
         "state-continuation"
+      ],
+      "quiz": [
+        {
+          "sentence": "エマさんは毎晩寝る前に日記を【書いています】。",
+          "wrong": [
+            "書くています",
+            "書きています",
+            "書いたことです"
+          ]
+        }
       ]
     },
     {
@@ -324,6 +442,16 @@
       "details": "- 音楽を聞き**ながら**勉強します。 I study while listening to music.\n- 働き**ながら**大学に通っています。 I'm at university while working.\n\nFor two different people, use 〜間 (Lesson 3) or とき instead.",
       "tags": [
         "simultaneous-action"
+      ],
+      "quiz": [
+        {
+          "sentence": "コーヒーを【飲みながら】新聞を読みます。",
+          "wrong": [
+            "飲むながら",
+            "飲んでながら",
+            "飲むまま"
+          ]
+        }
       ]
     },
     {
@@ -350,6 +478,16 @@
       "tags": [
         "frequency",
         "experience"
+      ],
+      "quiz": [
+        {
+          "sentence": "この電車は朝、【遅れる】ことがあります。",
+          "wrong": [
+            "遅れて",
+            "遅れ",
+            "遅れます"
+          ]
+        }
       ]
     },
     {
@@ -376,6 +514,16 @@
       "tags": [
         "time-relative",
         "simultaneous-action"
+      ],
+      "quiz": [
+        {
+          "sentence": "電車に乗っている【間】、ずっと本を読んでいました。",
+          "wrong": [
+            "間に",
+            "前に",
+            "までに"
+          ]
+        }
       ]
     },
     {
@@ -402,6 +550,16 @@
       "tags": [
         "frequency",
         "time-relative"
+      ],
+      "quiz": [
+        {
+          "sentence": "この薬は六時間【おきに】飲んでください。",
+          "wrong": [
+            "ごろに",
+            "までに",
+            "ながら"
+          ]
+        }
       ]
     },
     {
@@ -428,6 +586,16 @@
       "tags": [
         "time-relative",
         "degree-extent"
+      ],
+      "quiz": [
+        {
+          "sentence": "毎晩十一時【ごろ】寝ます。",
+          "wrong": [
+            "おき",
+            "ずつ",
+            "など"
+          ]
+        }
       ]
     }
   ],
@@ -456,6 +624,16 @@
       "details": "| から | ので |\n| :--- | :--- |\n| speaker's own reason, can sound insistent | presents the reason as a fact |\n| 寒いから、窓を閉めて。 | 寒いので、窓を閉めていただけませんか。 |\n\nN／な-adj: 雨**なので**, 静か**なので**.",
       "tags": [
         "cause-reason"
+      ],
+      "quiz": [
+        {
+          "sentence": "明日は日曜日【なので】、銀行は休みです。",
+          "wrong": [
+            "ので",
+            "だので",
+            "のに"
+          ]
+        }
       ]
     },
     {
@@ -481,6 +659,16 @@
       "details": "- ニュースを聞い**て**、びっくりしました。 I was surprised to hear the news.\n- 宿題が多**くて**、遊べません。 I've got so much homework I can't go out.\n- 道が複雑**で**、分かりませんでした。 The streets were complicated and I got lost.\n\n✗ 暑くて、窓を開けてください → ✓ 暑いので、窓を開けてください。",
       "tags": [
         "cause-reason"
+      ],
+      "quiz": [
+        {
+          "sentence": "この問題は【難しくて】、分かりません。",
+          "wrong": [
+            "難しいで",
+            "難しいて",
+            "難しくに"
+          ]
+        }
       ]
     },
     {
@@ -507,6 +695,16 @@
       "tags": [
         "cause-reason",
         "particle-usage"
+      ],
+      "quiz": [
+        {
+          "sentence": "地震【で】ビルが倒れました。",
+          "wrong": [
+            "を",
+            "と",
+            "へ"
+          ]
+        }
       ]
     },
     {
@@ -533,6 +731,16 @@
       "tags": [
         "emotion-expression",
         "cause-reason"
+      ],
+      "quiz": [
+        {
+          "sentence": "雨が【降らなくて】、よかったです。",
+          "wrong": [
+            "降りなくて",
+            "降らないて",
+            "降って"
+          ]
+        }
       ]
     },
     {
@@ -559,6 +767,16 @@
       "tags": [
         "emotion-expression",
         "cause-reason"
+      ],
+      "quiz": [
+        {
+          "sentence": "メールの返事が【遅くなって】、すみません。",
+          "wrong": [
+            "遅くなると",
+            "遅いなって",
+            "遅くなったり"
+          ]
+        }
       ]
     },
     {
@@ -585,6 +803,16 @@
       "tags": [
         "listing-examples",
         "cause-reason"
+      ],
+      "quiz": [
+        {
+          "sentence": "この部屋は広い【し】、明るいし、駅にも近いです。",
+          "wrong": [
+            "と",
+            "や",
+            "も"
+          ]
+        }
       ]
     },
     {
@@ -611,6 +839,16 @@
       "tags": [
         "listing-examples",
         "connective"
+      ],
+      "quiz": [
+        {
+          "sentence": "あのレストランは高いです。【それに】、あまりおいしくないです。",
+          "wrong": [
+            "それで",
+            "それとも",
+            "たとえば"
+          ]
+        }
       ]
     },
     {
@@ -637,6 +875,16 @@
       "tags": [
         "cause-reason",
         "connective"
+      ],
+      "quiz": [
+        {
+          "sentence": "電車が止まりました。【それで】、会議に遅れました。",
+          "wrong": [
+            "それに",
+            "それでも",
+            "または"
+          ]
+        }
       ]
     },
     {
@@ -662,6 +910,16 @@
       "details": "- 休みの日は掃除**とか**洗濯**とか**をします。 On days off I do things like cleaning and laundry.\n- 疲れたときは、音楽を聞く**とか**、散歩する**とか**…。 When I'm tired I listen to music, take a walk, that sort of thing.\n- 映画**とか**、どう？ How about a film or something?",
       "tags": [
         "listing-examples"
+      ],
+      "quiz": [
+        {
+          "sentence": "スーパーで野菜【とか】果物とかを買いました。",
+          "wrong": [
+            "し",
+            "より",
+            "なら"
+          ]
+        }
       ]
     },
     {
@@ -688,6 +946,16 @@
       "tags": [
         "alternative-choice",
         "formal-written"
+      ],
+      "quiz": [
+        {
+          "sentence": "申し込みは、インターネット【または】電話でお願いします。",
+          "wrong": [
+            "それで",
+            "しかし",
+            "だから"
+          ]
+        }
       ]
     }
   ],
@@ -720,6 +988,24 @@
       "tags": [
         "state-continuation",
         "particle-usage"
+      ],
+      "quiz": [
+        {
+          "sentence": "風でドアが【開きました】。",
+          "wrong": [
+            "開けました",
+            "閉めました",
+            "開けます"
+          ]
+        },
+        {
+          "sentence": "子どもがおもちゃを【壊しました】。",
+          "wrong": [
+            "壊れました",
+            "壊れています",
+            "壊れます"
+          ]
+        }
       ]
     },
     {
@@ -745,6 +1031,16 @@
       "details": "- 窓が開い**ています**。 The window is open.\n- 電気がつい**ています**。 The light is on.\n- このコップは割れ**ています**。 This glass is cracked.\n- 道に財布が落ち**ています**。 There's a wallet lying in the road.",
       "tags": [
         "state-continuation"
+      ],
+      "quiz": [
+        {
+          "sentence": "このいすは【壊れて】いますから、座らないでください。",
+          "wrong": [
+            "壊して",
+            "壊れる",
+            "壊し"
+          ]
+        }
       ]
     },
     {
@@ -771,6 +1067,16 @@
       "tags": [
         "state-continuation",
         "preparation"
+      ],
+      "quiz": [
+        {
+          "sentence": "冷蔵庫に晩ご飯が作って【あります】。",
+          "wrong": [
+            "います",
+            "おきます",
+            "みます"
+          ]
+        }
       ]
     },
     {
@@ -796,6 +1102,16 @@
       "details": "- 靴を履いた**まま**、部屋に入らないでください。 Don't come in with your shoes on.\n- テレビをつけた**まま**、寝てしまいました。 I fell asleep with the TV on.\n- このままでいいです。 It's fine as it is.",
       "tags": [
         "state-continuation"
+      ],
+      "quiz": [
+        {
+          "sentence": "窓を【開けたまま】、出かけてしまいました。",
+          "wrong": [
+            "開けるまま",
+            "開けてまま",
+            "開けながら"
+          ]
+        }
       ]
     },
     {
@@ -822,6 +1138,16 @@
       "tags": [
         "state-continuation",
         "time-relative"
+      ],
+      "quiz": [
+        {
+          "sentence": "もう夜の十時ですが、父は【まだ】会社にいます。",
+          "wrong": [
+            "もう",
+            "やっと",
+            "急に"
+          ]
+        }
       ]
     },
     {
@@ -848,6 +1174,16 @@
       "tags": [
         "state-continuation",
         "time-relative"
+      ],
+      "quiz": [
+        {
+          "sentence": "旅行の予定はまだ【決めていません】。",
+          "wrong": [
+            "決めました",
+            "決めています",
+            "決めてありました"
+          ]
+        }
       ]
     },
     {
@@ -873,6 +1209,16 @@
       "details": "- 鍵はどこ？…あ、**ありました**。 Where are the keys? Oh, here they are.\n- 猫がいない…あ、**いた**！ The cat's gone… oh, there it is!",
       "tags": [
         "existence-location"
+      ],
+      "quiz": [
+        {
+          "sentence": "わたしの傘、知りませんか。…あ、【ありました】。ドアの後ろに。",
+          "wrong": [
+            "ありませんでした",
+            "いました",
+            "なりました"
+          ]
+        }
       ]
     }
   ],
@@ -904,6 +1250,16 @@
       "details": "| Use | Example |\n| :--- | :--- |\n| preparation | 旅行の前に、ホテルを予約し**ておきます**。 |\n| getting it done | 使ったコップは洗っ**ておきます**。 |\n| leaving as is | 窓は開け**ておいて**ください。 |",
       "tags": [
         "preparation"
+      ],
+      "quiz": [
+        {
+          "sentence": "パーティーの前に、飲み物を【買っておきます】。",
+          "wrong": [
+            "買っていました",
+            "買ったおきます",
+            "買いておきます"
+          ]
+        }
       ]
     },
     {
@@ -929,6 +1285,16 @@
       "details": "- 本を全部読ん**でしまいました**。 I've read the whole book.\n- 電車に傘を忘れ**てしまいました**。 I left my umbrella on the train (oops).\n- Casual: 寝坊し**ちゃった**。 I overslept.",
       "tags": [
         "completion"
+      ],
+      "quiz": [
+        {
+          "sentence": "友だちに借りたカメラを壊して【しまいました】。",
+          "wrong": [
+            "ありました",
+            "みました",
+            "おきました"
+          ]
+        }
       ]
     },
     {
@@ -954,6 +1320,16 @@
       "details": "- この服、着**てみても**いいですか。 May I try this on?\n- 一度、日本の温泉に行っ**てみたい**です。 I'd like to try going to a hot spring in Japan.\n- おいしいですよ。食べ**てみて**ください。 It's good. Give it a try.",
       "tags": [
         "attempt"
+      ],
+      "quiz": [
+        {
+          "sentence": "この靴、ちょっと履いて【みても】いいですか。",
+          "wrong": [
+            "おいても",
+            "しまっても",
+            "あっても"
+          ]
+        }
       ]
     },
     {
@@ -979,6 +1355,16 @@
       "details": "- 去年から日本語を習い**始めました**。 I started learning Japanese last year.\n- レポートを書き**終わってから**、帰ります。 I'll go home after I finish writing the report.\n- 三時間歩き**続けました**。 I kept walking for three hours.",
       "tags": [
         "change-of-state"
+      ],
+      "quiz": [
+        {
+          "sentence": "雨の中を一時間走り【続けました】。",
+          "wrong": [
+            "始めました",
+            "出しました",
+            "終わりました"
+          ]
+        }
       ]
     },
     {
@@ -1005,6 +1391,16 @@
       "tags": [
         "time-relative",
         "change-of-state"
+      ],
+      "quiz": [
+        {
+          "sentence": "駅に着いたとき、雨が降り【出しました】。",
+          "wrong": [
+            "続けました",
+            "すぎました",
+            "おきました"
+          ]
+        }
       ]
     },
     {
@@ -1031,6 +1427,16 @@
       "tags": [
         "spontaneous-perception",
         "change-of-state"
+      ],
+      "quiz": [
+        {
+          "sentence": "家に帰ってから、かばんを忘れたこと【に】気がつきました。",
+          "wrong": [
+            "を",
+            "で",
+            "と"
+          ]
+        }
       ]
     },
     {
@@ -1056,6 +1462,16 @@
       "details": "- ちょっとコンビニで飲み物を買っ**てきます**。 I'll just pop to the convenience store for a drink.\n- 部屋から辞書を取っ**てきます**。 I'll go and get my dictionary from my room.\n- 行っ**てきます**。 I'm off (and I'll be back).",
       "tags": [
         "direction-movement"
+      ],
+      "quiz": [
+        {
+          "sentence": "ちょっと郵便局へ【行って来ます】。すぐ戻ります。",
+          "wrong": [
+            "行っておきます",
+            "行ってあります",
+            "行ってしまいました"
+          ]
+        }
       ]
     },
     {
@@ -1082,6 +1498,16 @@
       "tags": [
         "completion",
         "time-relative"
+      ],
+      "quiz": [
+        {
+          "sentence": "三回目の試験で、【やっと】合格しました。",
+          "wrong": [
+            "なかなか",
+            "きっと",
+            "ぜひ"
+          ]
+        }
       ]
     }
   ],
@@ -1109,6 +1535,24 @@
       "details": "- 明日は雨が降る**と思います**。 I think it will rain tomorrow.\n- この映画はおもしろい**と思います**。\n- あの人は先生**だと思います**。\n- ケンさんは来**ないと思います**。 I don't think Ken will come.",
       "tags": [
         "conjecture-inference"
+      ],
+      "quiz": [
+        {
+          "sentence": "この問題はちょっと難しい【と】思います。",
+          "wrong": [
+            "を",
+            "が",
+            "だと"
+          ]
+        },
+        {
+          "sentence": "日本の電車についてどう思いますか。…とても便利【だと】思います。",
+          "wrong": [
+            "と",
+            "なと",
+            "のと"
+          ]
+        }
       ]
     },
     {
@@ -1135,6 +1579,16 @@
       "tags": [
         "volitional-intention",
         "meta-conjugation"
+      ],
+      "quiz": [
+        {
+          "sentence": "疲れたね。ちょっと【休もう】。",
+          "wrong": [
+            "休みよう",
+            "休むよう",
+            "休めよう"
+          ]
+        }
       ]
     },
     {
@@ -1160,6 +1614,16 @@
       "details": "- 夏休みに北海道へ行**こうと思っています**。 I'm thinking of going to Hokkaido in the summer holiday.\n- 今日は早く寝**ようと思います**。 I think I'll go to bed early tonight.\n- 兄は車を買**おうと思っています**。 My brother is thinking of buying a car.",
       "tags": [
         "volitional-intention"
+      ],
+      "quiz": [
+        {
+          "sentence": "来年、日本の大学で勉強【しよう】と思っています。",
+          "wrong": [
+            "しおう",
+            "して",
+            "すろう"
+          ]
+        }
       ]
     },
     {
@@ -1185,6 +1649,16 @@
       "details": "- 来年、結婚する**つもりです**。 I intend to get married next year.\n- もうたばこは吸わ**ないつもりです**。 I don't intend to smoke any more.\n- 卒業してから、どうする**つもりですか**。 What do you plan to do after graduating?",
       "tags": [
         "volitional-intention"
+      ],
+      "quiz": [
+        {
+          "sentence": "大学を卒業してから、国へ【帰る】つもりです。",
+          "wrong": [
+            "帰ろう",
+            "帰り",
+            "帰って"
+          ]
+        }
       ]
     },
     {
@@ -1210,6 +1684,24 @@
       "details": "- 会議は三時に終わる**予定です**。 The meeting is due to end at three.\n- 来週は出張の**予定です**。 I'm due to go on a business trip next week.\n- 何時に着く**予定ですか**。 What time are you due to arrive?",
       "tags": [
         "volitional-intention"
+      ],
+      "quiz": [
+        {
+          "sentence": "飛行機は午後五時に空港に【着く】予定です。",
+          "wrong": [
+            "着き",
+            "着こう",
+            "着いて"
+          ]
+        },
+        {
+          "sentence": "七月に引っ越し【の】予定です。",
+          "wrong": [
+            "な",
+            "だ",
+            "に"
+          ]
+        }
       ]
     },
     {
@@ -1236,6 +1728,16 @@
       "tags": [
         "decision-outcome",
         "habit-effort"
+      ],
+      "quiz": [
+        {
+          "sentence": "来週から、毎朝【歩くことに】しました。",
+          "wrong": [
+            "歩くことを",
+            "歩くのを",
+            "歩いたことに"
+          ]
+        }
       ]
     },
     {
@@ -1261,6 +1763,16 @@
       "details": "- 来月、大阪の支店で働く**ことになりました**。 It's been decided that I'll work at the Osaka branch from next month.\n- この部屋では、食べ物を食べない**ことになっています**。 Eating isn't allowed in this room.",
       "tags": [
         "decision-outcome"
+      ],
+      "quiz": [
+        {
+          "sentence": "四月から東京の会社で働くことに【なりました】。",
+          "wrong": [
+            "ありました",
+            "できました",
+            "いました"
+          ]
+        }
       ]
     },
     {
@@ -1286,6 +1798,16 @@
       "details": "- **ぜひ**一度、京都に行ってみたいです。 I'd really love to visit Kyoto some time.\n- 近くに来たら、**ぜひ**寄ってください。 Do drop by if you're nearby.\n- ✗ 明日はぜひ雨です → ✓ 明日はきっと雨でしょう。",
       "tags": [
         "emphasis-limitation"
+      ],
+      "quiz": [
+        {
+          "sentence": "日本に来たら、【ぜひ】うちに遊びに来てください。",
+          "wrong": [
+            "なかなか",
+            "あまり",
+            "さっき"
+          ]
+        }
       ]
     }
   ],
@@ -1314,6 +1836,16 @@
       "tags": [
         "conjecture-inference",
         "certainty-expectation"
+      ],
+      "quiz": [
+        {
+          "sentence": "リーさんは【たぶん】今日は来ないでしょう。",
+          "wrong": [
+            "ぜひ",
+            "やっと",
+            "さっき"
+          ]
+        }
       ]
     },
     {
@@ -1340,6 +1872,16 @@
       "tags": [
         "possibility",
         "conjecture-inference"
+      ],
+      "quiz": [
+        {
+          "sentence": "もしかしたら、かばんを電車に忘れた【かもしれません】。",
+          "wrong": [
+            "ほうがいいです",
+            "ことがありません",
+            "なければなりません"
+          ]
+        }
       ]
     },
     {
@@ -1365,6 +1907,16 @@
       "details": "- 荷物は今日届く**はずです**。 (I was told it ships yesterday.) The parcel should arrive today.\n- 森さんは今日休み**のはずです**。 Mr. Mori is supposed to be off today.\n- For a plan you made yourself, say つもりです: 明日行く**つもりです**。 (わたしは明日行くはずです means someone else arranged it.)",
       "tags": [
         "certainty-expectation"
+      ],
+      "quiz": [
+        {
+          "sentence": "この店は日曜日も開いている【はずです】よ。",
+          "wrong": [
+            "つもりです",
+            "ことです",
+            "ままです"
+          ]
+        }
       ]
     },
     {
@@ -1391,6 +1943,16 @@
       "tags": [
         "certainty-expectation",
         "emphasis-assertion"
+      ],
+      "quiz": [
+        {
+          "sentence": "鍵はかばんに入れたから、なくなる【はずがありません】。",
+          "wrong": [
+            "はずです",
+            "つもりがありません",
+            "ことにします"
+          ]
+        }
       ]
     },
     {
@@ -1418,6 +1980,16 @@
       "tags": [
         "confirmation-seeking",
         "emotion-expression"
+      ],
+      "quiz": [
+        {
+          "sentence": "顔が赤いですよ。熱がある【んじゃないですか】。",
+          "wrong": [
+            "ことがありますか",
+            "つもりですか",
+            "ほうがいいですか"
+          ]
+        }
       ]
     },
     {
@@ -1444,6 +2016,16 @@
       "tags": [
         "emotion-expression",
         "certainty-expectation"
+      ],
+      "quiz": [
+        {
+          "sentence": "一回で分かったんですか。【さすが】ですね。",
+          "wrong": [
+            "だめ",
+            "ざんねん",
+            "たいへん"
+          ]
+        }
       ]
     }
   ],
@@ -1475,6 +2057,16 @@
       "details": "| Type | 〜たら | 〜なかったら |\n| :--- | :--- | :--- |\n| V | 行っ**たら** | 行か**なかったら** |\n| い-adj | 安**かったら** | 安く**なかったら** |\n| な-adj | 暇**だったら** | 暇じゃ**なかったら** |\n| N | 雨**だったら** | 雨じゃ**なかったら** |",
       "tags": [
         "conditional"
+      ],
+      "quiz": [
+        {
+          "sentence": "雨が【降ったら】、試合は中止です。",
+          "wrong": [
+            "降っても",
+            "降ったり",
+            "降るのに"
+          ]
+        }
       ]
     },
     {
@@ -1501,6 +2093,16 @@
       "tags": [
         "conditional",
         "time-relative"
+      ],
+      "quiz": [
+        {
+          "sentence": "箱を【開けたら】、中は空でした。",
+          "wrong": [
+            "開けるなら",
+            "開ければ",
+            "開けながら"
+          ]
+        }
       ]
     },
     {
@@ -1527,6 +2129,16 @@
       "tags": [
         "conditional",
         "degree-extent"
+      ],
+      "quiz": [
+        {
+          "sentence": "【いくら】呼んでも、だれも出てきませんでした。",
+          "wrong": [
+            "ぜひ",
+            "きっと",
+            "やっと"
+          ]
+        }
       ]
     },
     {
@@ -1552,6 +2164,16 @@
       "details": "- このボタンを押す**と**、お釣りが出ます。 Press this button and your change comes out.\n- まっすぐ行く**と**、右に駅があります。 Go straight and you'll see the station on the right.\n- 春になる**と**、桜が咲きます。\n- ✗ 駅に着くと、電話してください → ✓ 着いたら、電話してください。",
       "tags": [
         "conditional"
+      ],
+      "quiz": [
+        {
+          "sentence": "この道をまっすぐ【行くと】、左に郵便局があります。",
+          "wrong": [
+            "行くのに",
+            "行くまで",
+            "行くながら"
+          ]
+        }
       ]
     },
     {
@@ -1581,6 +2203,16 @@
       "details": "| Type | 〜ても |\n| :--- | :--- |\n| V | 雨が降っ**ても** |\n| い-adj | 高**くても** |\n| な-adj | 不便**でも** |\n| N | 日曜日**でも** |",
       "tags": [
         "concession-contrast"
+      ],
+      "quiz": [
+        {
+          "sentence": "雨が【降っても】、試合はあります。",
+          "wrong": [
+            "降ったら",
+            "降れば",
+            "降ると"
+          ]
+        }
       ]
     },
     {
@@ -1607,6 +2239,16 @@
       "tags": [
         "concession-contrast",
         "result-consequence"
+      ],
+      "quiz": [
+        {
+          "sentence": "たばこは体に悪いです。【それでも】、父はやめません。",
+          "wrong": [
+            "それで",
+            "それに",
+            "だから"
+          ]
+        }
       ]
     },
     {
@@ -1632,6 +2274,16 @@
       "details": "- 約束した**のに**、ケンさんは来ませんでした。 He promised, and yet Ken didn't come.\n- 日曜日**なのに**、仕事です。 It's Sunday, but I have to work.\n- ✗ 雨なのに、出かけましょう → ✓ 雨だけど、出かけましょう。",
       "tags": [
         "concession-contrast"
+      ],
+      "quiz": [
+        {
+          "sentence": "この店は安い【のに】、とてもおいしいです。",
+          "wrong": [
+            "ので",
+            "なら",
+            "から"
+          ]
+        }
       ]
     }
   ],
@@ -1660,6 +2312,16 @@
       "tags": [
         "conditional",
         "meta-conjugation"
+      ],
+      "quiz": [
+        {
+          "sentence": "【急げば】、間に合いますよ。",
+          "wrong": [
+            "急いば",
+            "急けば",
+            "急ぎば"
+          ]
+        }
       ]
     },
     {
@@ -1685,6 +2347,16 @@
       "details": "- 説明書を読め**ば**、分かります。 Read the manual and you'll understand.\n- 安けれ**ば**、買います。 If it's cheap, I'll buy it.\n- 時間があれ**ば**、手伝ってください。 If you have time, please help.\n- 〜なければ: 練習しなければ、上手になりません。",
       "tags": [
         "conditional"
+      ],
+      "quiz": [
+        {
+          "sentence": "毎日練習【すれば】、上手になりますよ。",
+          "wrong": [
+            "すば",
+            "しれば",
+            "するば"
+          ]
+        }
       ]
     },
     {
@@ -1711,6 +2383,16 @@
       "tags": [
         "advice-suggestion",
         "conditional"
+      ],
+      "quiz": [
+        {
+          "sentence": "この書類はだれに【出せば】いいですか。",
+          "wrong": [
+            "出ば",
+            "出すば",
+            "出しば"
+          ]
+        }
       ]
     },
     {
@@ -1736,6 +2418,16 @@
       "details": "- 温泉に行きたいんですが。…温泉**なら**、箱根がいいですよ。 I want to go to a hot spring. — For hot springs, Hakone is good.\n- 京都へ行く**なら**、秋がいいですよ。 If you're going to Kyoto, autumn is best.",
       "tags": [
         "conditional"
+      ],
+      "quiz": [
+        {
+          "sentence": "おいしいラーメンが食べたいです。…ラーメン【なら】、駅の前の店がいいですよ。",
+          "wrong": [
+            "まで",
+            "のに",
+            "ほど"
+          ]
+        }
       ]
     },
     {
@@ -1766,6 +2458,16 @@
       "tags": [
         "conditional",
         "comparison"
+      ],
+      "quiz": [
+        {
+          "sentence": "駅に【着いたら】、メールしてください。",
+          "wrong": [
+            "着くと",
+            "着くなら",
+            "着いても"
+          ]
+        }
       ]
     },
     {
@@ -1791,6 +2493,16 @@
       "details": "- 地震の**場合は**、エレベーターを使わないでください。 In the event of an earthquake, do not use the lifts.\n- 遅れる**場合は**、連絡してください。 If you are going to be late, please let us know.\n- 気分が悪い**場合は**、すぐ言ってください。",
       "tags": [
         "conditional"
+      ],
+      "quiz": [
+        {
+          "sentence": "火事の【場合】は、このボタンを押してください。",
+          "wrong": [
+            "つもり",
+            "予定",
+            "はず"
+          ]
+        }
       ]
     }
   ],
@@ -1818,6 +2530,24 @@
       "details": "- 熱があるなら、早く寝**たほうがいい**ですよ。 If you have a fever, you'd better go to bed early.\n- 夜一人で歩か**ないほうがいい**です。 You'd better not walk alone at night.\n- Compare: 〜たら どう？ (next point) is a lighter suggestion.",
       "tags": [
         "advice-suggestion"
+      ],
+      "quiz": [
+        {
+          "sentence": "顔色が悪いですね。病院へ【行った】ほうがいいですよ。",
+          "wrong": [
+            "行って",
+            "行き",
+            "行こう"
+          ]
+        },
+        {
+          "sentence": "あの店は高いから、【行かない】ほうがいいと思います。",
+          "wrong": [
+            "行かなかった",
+            "行かなくて",
+            "行きません"
+          ]
+        }
       ]
     },
     {
@@ -1843,6 +2573,16 @@
       "details": "- 疲れているなら、少し休ん**だらどう**？ If you're tired, why not rest a bit?\n- 先生に聞い**てみたらどうですか**。 Why don't you try asking the teacher?",
       "tags": [
         "advice-suggestion"
+      ],
+      "quiz": [
+        {
+          "sentence": "分からなかったら、辞書で【調べたら】どうですか。",
+          "wrong": [
+            "調べると",
+            "調べるなら",
+            "調べて"
+          ]
+        }
       ]
     },
     {
@@ -1870,6 +2610,16 @@
         "command",
         "prohibition",
         "meta-conjugation"
+      ],
+      "quiz": [
+        {
+          "sentence": "この線から中に【入るな】。",
+          "wrong": [
+            "入れ",
+            "入ろう",
+            "入って"
+          ]
+        }
       ]
     },
     {
@@ -1896,6 +2646,16 @@
       "tags": [
         "command",
         "prohibition"
+      ],
+      "quiz": [
+        {
+          "sentence": "マラソンを見ている人たちが「【がんばれ】！」と叫んでいます。",
+          "wrong": [
+            "がんばりろ",
+            "がんばるな",
+            "がんばった"
+          ]
+        }
       ]
     },
     {
@@ -1922,6 +2682,16 @@
       "tags": [
         "command",
         "advice-suggestion"
+      ],
+      "quiz": [
+        {
+          "sentence": "ご飯の前に、手を【洗いなさい】。",
+          "wrong": [
+            "洗うなさい",
+            "洗ってなさい",
+            "洗えなさい"
+          ]
+        }
       ]
     },
     {
@@ -1948,6 +2718,16 @@
       "tags": [
         "obligation-necessity",
         "colloquial"
+      ],
+      "quiz": [
+        {
+          "sentence": "外国人は、このカードをいつも持って【いなければなりません】。",
+          "wrong": [
+            "いてはいけません",
+            "いなくてもいいです",
+            "いることがあります"
+          ]
+        }
       ]
     },
     {
@@ -1974,6 +2754,16 @@
       "tags": [
         "obligation-necessity",
         "formal-written"
+      ],
+      "quiz": [
+        {
+          "sentence": "このイベントは無料なので、予約する【必要は】ありません。",
+          "wrong": [
+            "場合は",
+            "ために",
+            "ほうは"
+          ]
+        }
       ]
     }
   ],
@@ -2001,6 +2791,16 @@
       "details": "- 森さんは「すぐ行きます」**と言いました**。 Mr. Mori said, \"I'll come right away.\"\n- 森さんはすぐ行く**と言いました**。 Mr. Mori said he'd come right away.\n- 日本では、食べる前に「いただきます」**と言います**。 In Japan you say \"itadakimasu\" before eating.",
       "tags": [
         "quotation"
+      ],
+      "quiz": [
+        {
+          "sentence": "アンナさんは来週国へ帰る【と】言いました。",
+          "wrong": [
+            "を",
+            "が",
+            "の"
+          ]
+        }
       ]
     },
     {
@@ -2027,6 +2827,16 @@
       "tags": [
         "quotation",
         "hearsay"
+      ],
+      "quiz": [
+        {
+          "sentence": "リーさんが、この店のケーキはおいしいと【言っていました】よ。",
+          "wrong": [
+            "聞いていました",
+            "読んでいました",
+            "呼んでいました"
+          ]
+        }
       ]
     },
     {
@@ -2053,6 +2863,16 @@
       "tags": [
         "request",
         "quotation"
+      ],
+      "quiz": [
+        {
+          "sentence": "エマさんに、また後で電話すると【伝えて】ください。",
+          "wrong": [
+            "伝わって",
+            "聞いて",
+            "読んで"
+          ]
+        }
       ]
     },
     {
@@ -2078,6 +2898,16 @@
       "details": "- この漢字は何**と読みます**か。…「みなみ」**と読みます**。\n- あの紙に何**と書いてあります**か。…「禁煙」**と書いてあります**。",
       "tags": [
         "quotation"
+      ],
+      "quiz": [
+        {
+          "sentence": "ドアに「押してください」と【書いてあります】。",
+          "wrong": [
+            "書いています",
+            "書いておきます",
+            "書きます"
+          ]
+        }
       ]
     },
     {
@@ -2104,6 +2934,16 @@
       "tags": [
         "definition-meaning",
         "quotation"
+      ],
+      "quiz": [
+        {
+          "sentence": "このマークは、ここで写真を撮ってはいけない【という】意味です。",
+          "wrong": [
+            "にいう",
+            "をいう",
+            "とした"
+          ]
+        }
       ]
     },
     {
@@ -2130,6 +2970,16 @@
       "tags": [
         "quotation",
         "definition-meaning"
+      ],
+      "quiz": [
+        {
+          "sentence": "昨日、「春の海」【という】曲を聞きました。",
+          "wrong": [
+            "と",
+            "が",
+            "を"
+          ]
+        }
       ]
     },
     {
@@ -2155,6 +3005,16 @@
       "details": "- 駅の前に小さい店があります。**その**店のパンはとてもおいしいです。 There's a small shop by the station. The bread at that shop is delicious.\n- 「明日は雪」というニュースを見た。**それ**を聞いて、早く家を出た。 (それ = the news)",
       "tags": [
         "demonstrative"
+      ],
+      "quiz": [
+        {
+          "sentence": "先月、京都で古いお寺を見ました。【その】お寺は千年前からあります。",
+          "wrong": [
+            "どの",
+            "どんな",
+            "それ"
+          ]
+        }
       ]
     }
   ],
@@ -2182,6 +3042,16 @@
       "details": "- よく見える**ように**、前に座ります。 I'll sit at the front so I can see well.\n- 忘れない**ように**、メモします。 I'll make a note so I don't forget.\n- 風邪をひかない**ように**、暖かくしてください。 Keep warm so you don't catch a cold.",
       "tags": [
         "purpose"
+      ],
+      "quiz": [
+        {
+          "sentence": "【遅れないように】、早く家を出ました。",
+          "wrong": [
+            "遅れるように",
+            "遅れなくて",
+            "遅れないのに"
+          ]
+        }
       ]
     },
     {
@@ -2207,6 +3077,16 @@
       "details": "- 日本語が話せる**ようになりました**。 I can speak Japanese now.\n- 子どもが野菜を食べる**ようになりました**。 My child has started eating vegetables.\n- 最近、本を読ま**なくなりました**。 I don't read books any more.",
       "tags": [
         "change-of-state"
+      ],
+      "quiz": [
+        {
+          "sentence": "毎日練習して、やっと自転車に【乗れる】ようになりました。",
+          "wrong": [
+            "乗れて",
+            "乗って",
+            "乗ろう"
+          ]
+        }
       ]
     },
     {
@@ -2232,6 +3112,16 @@
       "details": "- 毎日野菜を食べる**ようにしています**。 I try to eat vegetables every day.\n- 夜遅く食べない**ようにします**。 I'll try not to eat late at night.\n- 時間に遅れない**ようにしてください**。 Please make sure you're not late.",
       "tags": [
         "habit-effort"
+      ],
+      "quiz": [
+        {
+          "sentence": "これからは、毎日日本語で日記を書く【ようにします】。",
+          "wrong": [
+            "ままにします",
+            "そうにします",
+            "ためにします"
+          ]
+        }
       ]
     },
     {
@@ -2258,6 +3148,16 @@
       "tags": [
         "decision-outcome",
         "change-of-state"
+      ],
+      "quiz": [
+        {
+          "sentence": "テレビの音をもう少し【小さく】してくれませんか。",
+          "wrong": [
+            "小さい",
+            "小さいに",
+            "小さくて"
+          ]
+        }
       ]
     },
     {
@@ -2283,6 +3183,16 @@
       "details": "- 何に**します**か。…わたしはコーヒー**にします**。 What will you have? — I'll have a coffee.\n- 会議は木曜日**にしましょう**。 Let's make the meeting Thursday.",
       "tags": [
         "decision-outcome"
+      ],
+      "quiz": [
+        {
+          "sentence": "旅行は京都と大阪、どちら【に】しましょうか。",
+          "wrong": [
+            "を",
+            "へ",
+            "が"
+          ]
+        }
       ]
     },
     {
@@ -2308,6 +3218,16 @@
       "details": "- 毎朝**早く**起きます。 I get up early every morning.\n- 字を**きれいに**書いてください。 Please write neatly.\n- **よく**分かりました。 I understood well.",
       "tags": [
         "change-of-state"
+      ],
+      "quiz": [
+        {
+          "sentence": "図書館では【静かに】話してください。",
+          "wrong": [
+            "静かな",
+            "静かで",
+            "静かく"
+          ]
+        }
       ]
     },
     {
@@ -2334,6 +3254,16 @@
       "tags": [
         "change-of-state",
         "direction-movement"
+      ],
+      "quiz": [
+        {
+          "sentence": "日本に住む外国人が【増えてきました】。",
+          "wrong": [
+            "増えておきました",
+            "増えてみました",
+            "増えてありました"
+          ]
+        }
       ]
     },
     {
@@ -2360,6 +3290,16 @@
       "tags": [
         "change-of-state",
         "time-relative"
+      ],
+      "quiz": [
+        {
+          "sentence": "会議が【急に】中止になりました。",
+          "wrong": [
+            "ぜひ",
+            "なかなか",
+            "あまり"
+          ]
+        }
       ]
     }
   ],
@@ -2387,6 +3327,16 @@
       "details": "- 本を読む**の**が好きです。 I like reading.\n- 子どもが遊んでいる**の**が見えます。 I can see the children playing.\n- 早く寝る**の**は体にいいです。 Going to bed early is good for you.",
       "tags": [
         "nominalizer"
+      ],
+      "quiz": [
+        {
+          "sentence": "毎朝ジョギングする【の】は気持ちがいいです。",
+          "wrong": [
+            "もの",
+            "を",
+            "で"
+          ]
+        }
       ]
     },
     {
@@ -2412,6 +3362,16 @@
       "details": "- 外国語を勉強する**のは**楽しいです。 Learning a foreign language is fun.\n- 夜、一人で歩く**のは**危ないです。 Walking alone at night is dangerous.",
       "tags": [
         "nominalizer"
+      ],
+      "quiz": [
+        {
+          "sentence": "漢字を【覚えるのは】大変ですが、おもしろいです。",
+          "wrong": [
+            "覚えるは",
+            "覚えては",
+            "覚えのは"
+          ]
+        }
       ]
     },
     {
@@ -2437,6 +3397,16 @@
       "details": "- 写真を撮る**のが**好きです。 I like taking photos.\n- 兄は料理を作る**のが**上手です。 My brother is good at cooking.\n- わたしは食べる**のが**遅いです。 I'm a slow eater.",
       "tags": [
         "nominalizer"
+      ],
+      "quiz": [
+        {
+          "sentence": "ケンさんは【泳ぐのが】とても速いです。",
+          "wrong": [
+            "泳ぐが",
+            "泳ぎのが",
+            "泳いでが"
+          ]
+        }
       ]
     },
     {
@@ -2462,6 +3432,16 @@
       "details": "- 電気を消す**のを忘れました**。 I forgot to turn the light off.\n- 傘**を忘れました**。 I left my umbrella behind.",
       "tags": [
         "nominalizer"
+      ],
+      "quiz": [
+        {
+          "sentence": "出かける前に、窓を【閉めるのを】忘れないでください。",
+          "wrong": [
+            "閉めるを",
+            "閉めてを",
+            "閉めたを"
+          ]
+        }
       ]
     },
     {
@@ -2487,6 +3467,16 @@
       "details": "- 青木さんが結婚する**のを知っていますか**。 Did you know Ms. Aoki is getting married?\n- いいえ、**知りませんでした**。 No, I didn't know.",
       "tags": [
         "nominalizer"
+      ],
+      "quiz": [
+        {
+          "sentence": "駅の前に新しい店が【できたのを】知っていますか。",
+          "wrong": [
+            "できたを",
+            "できてを",
+            "できるに"
+          ]
+        }
       ]
     },
     {
@@ -2512,6 +3502,16 @@
       "details": "- わたしが生まれた**のは**大阪**です**。 It was Osaka where I was born.\n- いちばん好きな**のは**夏**です**。 The one I like best is summer.\n- 窓を割った**のは**だれですか。 Who was it that broke the window?",
       "tags": [
         "nominalizer"
+      ],
+      "quiz": [
+        {
+          "sentence": "このケーキを【作ったのは】父です。",
+          "wrong": [
+            "作ったは",
+            "作っては",
+            "作ったのを"
+          ]
+        }
       ]
     },
     {
@@ -2537,6 +3537,16 @@
       "details": "| Adjective | Noun |\n| :--- | :--- |\n| 高い | 高**さ** height |\n| 重い | 重**さ** weight |\n| 広い | 広**さ** size (area) |\n| 便利 | 便利**さ** convenience |\n\nいい → よさ.",
       "tags": [
         "nominalizer"
+      ],
+      "quiz": [
+        {
+          "sentence": "この山の【高さ】は三千メートルぐらいです。",
+          "wrong": [
+            "高い",
+            "高く",
+            "高いさ"
+          ]
+        }
       ]
     }
   ],
@@ -2565,6 +3575,16 @@
       "tags": [
         "question-embedding",
         "nominalizer"
+      ],
+      "quiz": [
+        {
+          "sentence": "この荷物がいつ届く【か】、調べていただけませんか。",
+          "wrong": [
+            "と",
+            "を",
+            "かどうか"
+          ]
+        }
       ]
     },
     {
@@ -2590,6 +3610,16 @@
       "details": "- 明日晴れる**かどうか**、分かりません。 I don't know whether it'll be fine tomorrow.\n- この答えが正しい**かどうか**、確かめてください。 Please check whether this answer is right.",
       "tags": [
         "question-embedding"
+      ],
+      "quiz": [
+        {
+          "sentence": "サイズが合う【かどうか】、着てみてもいいですか。",
+          "wrong": [
+            "どうか",
+            "ときか",
+            "までか"
+          ]
+        }
       ]
     },
     {
@@ -2616,6 +3646,16 @@
       "tags": [
         "conjecture-inference",
         "request"
+      ],
+      "quiz": [
+        {
+          "sentence": "すみません、次の電車は何時【でしょうか】。",
+          "wrong": [
+            "ましょうか",
+            "でしたら",
+            "だろうと"
+          ]
+        }
       ]
     },
     {
@@ -2642,6 +3682,16 @@
       "tags": [
         "question-embedding",
         "colloquial"
+      ],
+      "quiz": [
+        {
+          "sentence": "この服、わたしに似合う【かな】。",
+          "wrong": [
+            "だな",
+            "だよ",
+            "なさい"
+          ]
+        }
       ]
     },
     {
@@ -2667,6 +3717,16 @@
       "details": "| Can drop | Must keep |\n| :--- | :--- |\n| どこか（へ）行きたい | どこか**で**見ました |\n| 何か（を）食べたい | どこか**に**置きました |\n| だれか（が）来た | だれか**に**聞いてください |",
       "tags": [
         "particle-usage"
+      ],
+      "quiz": [
+        {
+          "sentence": "この人、どこか【で】会ったことがありますか。",
+          "wrong": [
+            "に",
+            "を",
+            "へ"
+          ]
+        }
       ]
     }
   ],
@@ -2699,6 +3759,24 @@
       "details": "| Pattern | Who does it | Who benefits |\n| :--- | :--- | :--- |\n| わたしは妹に本を読ん**であげました**。 | I | my sister |\n| わたしは友だちに写真を撮っ**てもらいました**。 | my friend | me |\n| 友だちが駅まで送っ**てくれました**。 | my friend | me |",
       "tags": [
         "giving-receiving"
+      ],
+      "quiz": [
+        {
+          "sentence": "道が分からなかったとき、知らない人が駅まで連れて行って【くれました】。",
+          "wrong": [
+            "あげました",
+            "もらいました",
+            "やりました"
+          ]
+        },
+        {
+          "sentence": "アンナさんに日本の料理を作って【もらいました】。",
+          "wrong": [
+            "くれました",
+            "くださいました",
+            "あります"
+          ]
+        }
       ]
     },
     {
@@ -2724,6 +3802,16 @@
       "details": "- 毎朝、花に水を**やります**。 I water the flowers every morning.\n- 犬にえさを**やりました**。 I fed the dog.\n- 弟にお菓子を**やった**。 I gave my little brother some sweets.",
       "tags": [
         "giving-receiving"
+      ],
+      "quiz": [
+        {
+          "sentence": "毎晩、庭の木に水を【やっています】。",
+          "wrong": [
+            "もらっています",
+            "くれています",
+            "いただいています"
+          ]
+        }
       ]
     },
     {
@@ -2750,6 +3838,16 @@
       "tags": [
         "giving-receiving",
         "keigo-humble"
+      ],
+      "quiz": [
+        {
+          "sentence": "お客様からきれいな花を【いただきました】。",
+          "wrong": [
+            "くださいました",
+            "さしあげました",
+            "くれました"
+          ]
+        }
       ]
     },
     {
@@ -2776,6 +3874,16 @@
       "tags": [
         "giving-receiving",
         "keigo-respectful"
+      ],
+      "quiz": [
+        {
+          "sentence": "森先生がわたしに日本の地図を【くださいました】。",
+          "wrong": [
+            "いただきました",
+            "さしあげました",
+            "もらいました"
+          ]
+        }
       ]
     },
     {
@@ -2801,6 +3909,16 @@
       "details": "| Plain | Respectful／humble |\n| :--- | :--- |\n| 友だちに教え**てもらった** | 先生に教え**ていただいた** |\n| 友だちが教え**てくれた** | 先生が教え**てくださった** |\n| 妹に読ん**であげた** | 犬と遊ん**でやった** |",
       "tags": [
         "giving-receiving"
+      ],
+      "quiz": [
+        {
+          "sentence": "部長に駅まで車で送って【いただきました】。",
+          "wrong": [
+            "くださいました",
+            "くれました",
+            "ございました"
+          ]
+        }
       ]
     },
     {
@@ -2827,6 +3945,16 @@
       "tags": [
         "request",
         "keigo-respectful"
+      ],
+      "quiz": [
+        {
+          "sentence": "もう少しゆっくり話して【くださいませんか】。",
+          "wrong": [
+            "さしあげませんか",
+            "あげませんか",
+            "やりませんか"
+          ]
+        }
       ]
     },
     {
@@ -2852,6 +3980,16 @@
       "details": "- 母にもっと長生きし**てほしい**です。 I want my mother to live a long time.\n- 夜は電話し**ないでほしい**です。 I'd rather you didn't phone at night.\n- ✗ 先生に教えてほしいです → ✓ 教えていただけませんか。",
       "tags": [
         "request"
+      ],
+      "quiz": [
+        {
+          "sentence": "大事な話なので、だれにも【言わないで】ほしいんです。",
+          "wrong": [
+            "言わなくて",
+            "言わない",
+            "言わずで"
+          ]
+        }
       ]
     },
     {
@@ -2877,6 +4015,16 @@
       "details": "- 結婚のお祝い**に**時計をあげました。 I gave a clock as a wedding present.\n- 京都のお土産**に**お菓子を買いました。 I bought sweets as a souvenir from Kyoto.\n- 記念**に**写真を撮りましょう。 Let's take a photo to remember it.",
       "tags": [
         "particle-usage"
+      ],
+      "quiz": [
+        {
+          "sentence": "手伝ってくれたお礼【に】、友だちに晩ご飯をごちそうしました。",
+          "wrong": [
+            "を",
+            "が",
+            "も"
+          ]
+        }
       ]
     }
   ],
@@ -2904,6 +4052,16 @@
       "details": "| ために (control) | ように (no direct control) |\n| :--- | :--- |\n| 家を買う**ために**、貯金しています。 | 家が買える**ように**、貯金しています。 |\n| 健康の**ために**、走ります。 | 病気にならない**ように**、気をつけます。 |",
       "tags": [
         "purpose"
+      ],
+      "quiz": [
+        {
+          "sentence": "日本の大学に入る【ために】、毎日日本語を勉強しています。",
+          "wrong": [
+            "ながら",
+            "ままに",
+            "ことに"
+          ]
+        }
       ]
     },
     {
@@ -2929,6 +4087,16 @@
       "details": "- このはさみは紙を切る**のに**使います。 These scissors are for cutting paper.\n- 駅まで行く**のに**三十分かかります。 It takes thirty minutes to get to the station.\n- この辞書は旅行**に**便利です。 This dictionary is handy for travelling.",
       "tags": [
         "purpose"
+      ],
+      "quiz": [
+        {
+          "sentence": "この料理を【作るのに】、二時間かかりました。",
+          "wrong": [
+            "作りに",
+            "作るので",
+            "作っても"
+          ]
+        }
       ]
     },
     {
@@ -2955,6 +4123,16 @@
       "tags": [
         "particle-usage",
         "emphasis-limitation"
+      ],
+      "quiz": [
+        {
+          "sentence": "人気のラーメン屋の前に、五十人【も】並んでいました。",
+          "wrong": [
+            "しか",
+            "に",
+            "を"
+          ]
+        }
       ]
     },
     {
@@ -2981,6 +4159,16 @@
       "tags": [
         "particle-usage",
         "degree-extent"
+      ],
+      "quiz": [
+        {
+          "sentence": "この仕事は一日【で】できますか。",
+          "wrong": [
+            "を",
+            "へ",
+            "と"
+          ]
+        }
       ]
     },
     {
@@ -3007,6 +4195,16 @@
       "tags": [
         "emphasis-limitation",
         "result-consequence"
+      ],
+      "quiz": [
+        {
+          "sentence": "その話は【聞くだけで】怖いです。",
+          "wrong": [
+            "聞くしか",
+            "聞きだけで",
+            "聞くだけを"
+          ]
+        }
       ]
     },
     {
@@ -3032,6 +4230,16 @@
       "details": "- この机は木**で**作りました。 I made this desk out of wood.\n- 日本酒は米**から**作ります。 Sake is made from rice.\n- バターは牛乳**から**作ります。 Butter is made from milk.",
       "tags": [
         "particle-usage"
+      ],
+      "quiz": [
+        {
+          "sentence": "みそは大豆【から】作ります。",
+          "wrong": [
+            "まで",
+            "に",
+            "へ"
+          ]
+        }
       ]
     },
     {
@@ -3058,6 +4266,16 @@
       "tags": [
         "degree-extent",
         "partial-negation"
+      ],
+      "quiz": [
+        {
+          "sentence": "試験は【そんなに】難しくなかったです。",
+          "wrong": [
+            "そんな",
+            "それで",
+            "そうに"
+          ]
+        }
       ]
     },
     {
@@ -3083,6 +4301,16 @@
       "details": "- バスが**なかなか**来ません。 The bus just isn't coming.\n- 漢字が**なかなか**覚えられません。 I just can't get the kanji to stick.\n- この映画は**なかなか**おもしろいです。 This film is pretty good.",
       "tags": [
         "degree-extent"
+      ],
+      "quiz": [
+        {
+          "sentence": "子どもが【なかなか】寝てくれません。",
+          "wrong": [
+            "やっと",
+            "さっき",
+            "たった今"
+          ]
+        }
       ]
     }
   ],
@@ -3115,6 +4343,16 @@
       "tags": [
         "conjecture-inference",
         "similarity-appearance"
+      ],
+      "quiz": [
+        {
+          "sentence": "わあ、このケーキ、【おいしそう】ですね。",
+          "wrong": [
+            "おいしいそう",
+            "おいしくそう",
+            "おいしさそう"
+          ]
+        }
       ]
     },
     {
@@ -3140,6 +4378,16 @@
       "details": "- 今にも雨が降り**そうです**。 It looks like it's going to rain any minute.\n- 棚から本が落ち**そうですよ**。 That book is about to fall off the shelf.\n- 仕事は今日中に終わり**そうにありません**。 The work doesn't look like it'll be done today.",
       "tags": [
         "conjecture-inference"
+      ],
+      "quiz": [
+        {
+          "sentence": "空が暗くなりました。雨が【降りそう】ですね。",
+          "wrong": [
+            "降るそう",
+            "降ったそう",
+            "降れそう"
+          ]
+        }
       ]
     },
     {
@@ -3166,6 +4414,16 @@
       "tags": [
         "conjecture-inference",
         "similarity-appearance"
+      ],
+      "quiz": [
+        {
+          "sentence": "道がぬれていますね。夜の間に雨が降った【ようです】。",
+          "wrong": [
+            "つもりです",
+            "ことです",
+            "ほうです"
+          ]
+        }
       ]
     },
     {
@@ -3192,6 +4450,16 @@
       "tags": [
         "similarity-appearance",
         "conjecture-inference"
+      ],
+      "quiz": [
+        {
+          "sentence": "このパン、まるで雲【みたいに】柔らかいです。",
+          "wrong": [
+            "みたいな",
+            "みたいだ",
+            "らしいに"
+          ]
+        }
       ]
     },
     {
@@ -3217,6 +4485,16 @@
       "details": "- 外で変な**音がします**。 There's a strange noise outside.\n- カレーのいい**においがします**ね。 There's a lovely smell of curry.\n- このスープはしょうゆの**味がします**。 This soup tastes of soy sauce.\n- 寒気が**します**。 I feel a chill.",
       "tags": [
         "spontaneous-perception"
+      ],
+      "quiz": [
+        {
+          "sentence": "台所から甘いにおい【が】します。ケーキを焼いているんですか。",
+          "wrong": [
+            "を",
+            "に",
+            "で"
+          ]
+        }
       ]
     }
   ],
@@ -3244,6 +4522,16 @@
       "details": "| Hearsay | Appearance |\n| :--- | :--- |\n| 雨が降る**そうです** (I hear it'll rain) | 雨が降り**そうです** (looks like rain) |\n| おいしい**そうです** (I hear it's good) | おいし**そうです** (looks good) |\n| 元気**だそうです** | 元気**そうです** |\n\n- 天気予報**によると**、明日は雪**だそうです**。",
       "tags": [
         "hearsay"
+      ],
+      "quiz": [
+        {
+          "sentence": "ニュースによると、来週から電車の料金が【上がるそうです】。",
+          "wrong": [
+            "上がりそうです",
+            "上がるのそうです",
+            "上がろうそうです"
+          ]
+        }
       ]
     },
     {
@@ -3270,6 +4558,16 @@
       "tags": [
         "hearsay",
         "conjecture-inference"
+      ],
+      "quiz": [
+        {
+          "sentence": "今日は暖かくて、春【らしい】一日でした。",
+          "wrong": [
+            "そうな",
+            "のらしい",
+            "ようの"
+          ]
+        }
       ]
     },
     {
@@ -3296,6 +4594,16 @@
       "tags": [
         "hearsay",
         "quotation"
+      ],
+      "quiz": [
+        {
+          "sentence": "森さんが会社を辞める【と】聞いて、驚きました。",
+          "wrong": [
+            "を",
+            "が",
+            "に"
+          ]
+        }
       ]
     },
     {
@@ -3322,6 +4630,16 @@
       "tags": [
         "quotation",
         "hearsay"
+      ],
+      "quiz": [
+        {
+          "sentence": "アンナさん、少し遅れる【って】。",
+          "wrong": [
+            "なさい",
+            "ください",
+            "だな"
+          ]
+        }
       ]
     }
   ],
@@ -3349,6 +4667,16 @@
       "details": "- 昨日、飲み**すぎました**。 I drank too much yesterday.\n- この靴は大き**すぎます**。 These shoes are too big.\n- この問題は簡単**すぎます**。 This question is too easy.\n- 食べ**すぎ**に気をつけてください。 Be careful not to overeat.",
       "tags": [
         "excessive-degree"
+      ],
+      "quiz": [
+        {
+          "sentence": "このかばんは【重すぎて】、一人で持てません。",
+          "wrong": [
+            "重いすぎて",
+            "重くすぎて",
+            "重さすぎて"
+          ]
+        }
       ]
     },
     {
@@ -3374,6 +4702,16 @@
       "details": "- このペンは書き**やすい**です。 This pen is easy to write with.\n- 先生の説明は分かり**やすい**です。 The teacher's explanations are easy to follow.\n- この薬は苦くて、飲み**にくい**です。 This medicine is bitter and hard to swallow.\n- 白い服は汚れ**やすい**です。 White clothes get dirty easily.",
       "tags": [
         "ease-difficulty"
+      ],
+      "quiz": [
+        {
+          "sentence": "この町は静かで、住み【やすい】です。",
+          "wrong": [
+            "にくい",
+            "づらい",
+            "すぎる"
+          ]
+        }
       ]
     },
     {
@@ -3400,6 +4738,16 @@
       "tags": [
         "ease-difficulty",
         "emotion-expression"
+      ],
+      "quiz": [
+        {
+          "sentence": "先輩の誘いなので、断り【づらい】です。",
+          "wrong": [
+            "やすい",
+            "たい",
+            "ほしい"
+          ]
+        }
       ]
     },
     {
@@ -3425,6 +4773,16 @@
       "details": "- わたしは犬が**怖い**です。 I'm scared of dogs.\n- 妹は犬を**怖がります**。 My little sister is scared of dogs.\n- 子どもが寂し**がっています**。 The child is feeling lonely.\n- ほしい → ほし**がる**: 弟は新しいゲームをほしがっています。",
       "tags": [
         "emotion-expression"
+      ],
+      "quiz": [
+        {
+          "sentence": "友だちが遠くへ引っ越して、子どもが【寂しがって】います。",
+          "wrong": [
+            "寂しくて",
+            "寂しいがって",
+            "寂しくがって"
+          ]
+        }
       ]
     },
     {
@@ -3451,6 +4809,16 @@
       "tags": [
         "volitional-intention",
         "viewpoint-standpoint"
+      ],
+      "quiz": [
+        {
+          "sentence": "ケンさんはアンナさんの写真を【見たがって】いました。",
+          "wrong": [
+            "見たいがって",
+            "見たくて",
+            "見がって"
+          ]
+        }
       ]
     }
   ],
@@ -3482,6 +4850,16 @@
       "details": "| Form | Meaning |\n| :--- | :--- |\n| 今から出かける**ところです**。 | I'm just about to go out. |\n| 今、晩ご飯を作っている**ところです**。 | I'm in the middle of making dinner. |\n| 今、駅に着いた**ところです**。 | I've just arrived at the station. |",
       "tags": [
         "time-relative"
+      ],
+      "quiz": [
+        {
+          "sentence": "ちょうど今、仕事が【終わったところ】です。",
+          "wrong": [
+            "終わるところ",
+            "終わっているところ",
+            "終わりところ"
+          ]
+        }
       ]
     },
     {
@@ -3507,6 +4885,16 @@
       "details": "| Vた ところ | Vた ばかり |\n| :--- | :--- |\n| just this moment | recently, in my view |\n| 今起きた**ところ**です。 | 先月日本に来た**ばかり**です。 |",
       "tags": [
         "time-relative"
+      ],
+      "quiz": [
+        {
+          "sentence": "日本に【来たばかり】なので、まだ電車の乗り方がよく分かりません。",
+          "wrong": [
+            "来るばかり",
+            "来てばかり",
+            "来ばかり"
+          ]
+        }
       ]
     },
     {
@@ -3533,6 +4921,16 @@
       "tags": [
         "time-relative",
         "colloquial"
+      ],
+      "quiz": [
+        {
+          "sentence": "部長は【たった今】、出かけました。",
+          "wrong": [
+            "これから",
+            "もうすぐ",
+            "なかなか"
+          ]
+        }
       ]
     },
     {
@@ -3558,6 +4956,16 @@
       "details": "| てから | あとで |\n| :--- | :--- |\n| order matters: 手を洗っ**てから**、食べてください。 | some time after: 仕事が終わった**あとで**、飲みに行きました。 |\n| since: 日本に来**てから**、二年になります。 | with nouns: 会議の**あとで**、電話します。 |",
       "tags": [
         "time-relative"
+      ],
+      "quiz": [
+        {
+          "sentence": "食事【のあとで】、少し散歩しませんか。",
+          "wrong": [
+            "てから",
+            "のから",
+            "をあとで"
+          ]
+        }
       ]
     },
     {
@@ -3583,6 +4991,16 @@
       "details": "- 地図を見**て**行きました。 I went using a map.\n- 地図を見**ないで**行きました。 I went without a map.\n- 朝ご飯を食べ**ないで**、学校へ行きました。 I went to school without having breakfast.",
       "tags": [
         "simultaneous-action"
+      ],
+      "quiz": [
+        {
+          "sentence": "わたしはいつもコーヒーに何も【入れないで】飲みます。",
+          "wrong": [
+            "入れなくて",
+            "入れないに",
+            "入れて"
+          ]
+        }
       ]
     },
     {
@@ -3608,6 +5026,16 @@
       "details": "- 日曜日はどこへも行か**ないで**、家で寝ていました。 On Sunday I stayed home and slept instead of going anywhere.\n- バスに乗ら**ないで**、歩いて帰りました。 I walked home instead of taking the bus.",
       "tags": [
         "alternative-choice"
+      ],
+      "quiz": [
+        {
+          "sentence": "今日はエレベーターを【使わないで】、階段で上がりました。",
+          "wrong": [
+            "使わないと",
+            "使えば",
+            "使っても"
+          ]
+        }
       ]
     },
     {
@@ -3633,6 +5061,16 @@
       "details": "| まで | までに |\n| :--- | :--- |\n| 五時**まで**働きます。 I work until five. | 五時**までに**帰ります。 I'll be back by five. |\n| 金曜日**まで**休みです。 | 金曜日**までに**出してください。 |\n\nWith a verb: 母が帰る**までに**、掃除をしておきます。",
       "tags": [
         "time-relative"
+      ],
+      "quiz": [
+        {
+          "sentence": "このレポートは来週の月曜日【までに】出してください。",
+          "wrong": [
+            "まで",
+            "までで",
+            "からに"
+          ]
+        }
       ]
     },
     {
@@ -3659,6 +5097,16 @@
       "tags": [
         "time-relative",
         "particle-usage"
+      ],
+      "quiz": [
+        {
+          "sentence": "これは大学に【入ったとき】の写真です。",
+          "wrong": [
+            "入ってとき",
+            "入りとき",
+            "入ったの"
+          ]
+        }
       ]
     }
   ],
@@ -3688,6 +5136,16 @@
       "tags": [
         "passive",
         "meta-conjugation"
+      ],
+      "quiz": [
+        {
+          "sentence": "子どものころ、よく母に【しかられました】。",
+          "wrong": [
+            "しかりました",
+            "しかれました",
+            "しかさせました"
+          ]
+        }
       ]
     },
     {
@@ -3713,6 +5171,16 @@
       "details": "- 先生がわたしをほめました。 → わたし**は**先生**に**ほめ**られました**。 I was praised by the teacher.\n- 友だちがわたしをパーティーに招待しました。 → わたしは友だちにパーティーに招待**されました**。",
       "tags": [
         "passive"
+      ],
+      "quiz": [
+        {
+          "sentence": "わたしは部長【に】仕事を頼まれました。",
+          "wrong": [
+            "を",
+            "で",
+            "が"
+          ]
+        }
       ]
     },
     {
@@ -3738,6 +5206,16 @@
       "details": "- 電車で、わたし**は**隣の人に足**を**踏ま**れました**。 Someone next to me on the train stepped on my foot.\n- 弟に日記**を**読ま**れました**。 My brother read my diary.\n- ✗ わたしの財布は盗まれました → ✓ わたしは財布を盗まれました。",
       "tags": [
         "passive"
+      ],
+      "quiz": [
+        {
+          "sentence": "公園で犬に手【を】かまれました。",
+          "wrong": [
+            "に",
+            "で",
+            "と"
+          ]
+        }
       ]
     },
     {
@@ -3767,6 +5245,16 @@
       "details": "- 来月、東京で国際会議が開か**れます**。 An international conference will be held in Tokyo next month.\n- この車は世界中で使わ**れています**。 This car is used all over the world.\n- この絵はピカソ**によって**描か**れました**。 This picture was painted by Picasso.",
       "tags": [
         "passive"
+      ],
+      "quiz": [
+        {
+          "sentence": "このお寺は八百年前に【建てられました】。",
+          "wrong": [
+            "建ちられました",
+            "建てるました",
+            "建てています"
+          ]
+        }
       ]
     },
     {
@@ -3793,6 +5281,16 @@
       "tags": [
         "hearsay",
         "passive"
+      ],
+      "quiz": [
+        {
+          "sentence": "笑うことは健康にいいと【言われて】います。",
+          "wrong": [
+            "言わせて",
+            "言いて",
+            "言えて"
+          ]
+        }
       ]
     }
   ],
@@ -3821,6 +5319,16 @@
       "tags": [
         "causative",
         "meta-conjugation"
+      ],
+      "quiz": [
+        {
+          "sentence": "母は毎日弟に野菜を【食べさせます】。",
+          "wrong": [
+            "食べられます",
+            "食べせます",
+            "食べらせます"
+          ]
+        }
       ]
     },
     {
@@ -3846,6 +5354,16 @@
       "details": "- 父は弟**を**買い物に行か**せました**。 Dad sent my brother to the shops.\n- 先生は遅れた学生**を**立た**せました**。 The teacher made the late student stand.\n- 母**を**心配さ**せて**しまいました。 I made my mother worry.",
       "tags": [
         "causative"
+      ],
+      "quiz": [
+        {
+          "sentence": "部長は小林さんを大阪へ【出張させました】。",
+          "wrong": [
+            "出張しました",
+            "出張されました",
+            "出張せました"
+          ]
+        }
       ]
     },
     {
@@ -3871,6 +5389,16 @@
       "details": "- 先生は学生**に**作文**を**書か**せました**。 The teacher had the students write an essay.\n- 母は子ども**に**部屋**を**掃除さ**せました**。 The mother made her child clean the room.\n- ✗ 学生を作文を書かせました.",
       "tags": [
         "causative"
+      ],
+      "quiz": [
+        {
+          "sentence": "父は【わたしに】車を洗わせました。",
+          "wrong": [
+            "わたしを",
+            "わたしが",
+            "わたしで"
+          ]
+        }
       ]
     },
     {
@@ -3896,6 +5424,16 @@
       "details": "| Forcing | Letting |\n| :--- | :--- |\n| 母は弟に薬を飲ませた。 | 母は弟に好きなだけゲームをさせた。 |\n| | 父はわたしを留学させてくれました。 My father let me study abroad. |",
       "tags": [
         "causative"
+      ],
+      "quiz": [
+        {
+          "sentence": "両親はわたしを一人で旅行に【行かせて】くれました。",
+          "wrong": [
+            "行かれて",
+            "行って",
+            "行けて"
+          ]
+        }
       ]
     },
     {
@@ -3923,6 +5461,16 @@
         "causative",
         "request",
         "keigo-humble"
+      ],
+      "quiz": [
+        {
+          "sentence": "その仕事、ぜひわたしに【やらせて】ください。",
+          "wrong": [
+            "やって",
+            "やられて",
+            "やれて"
+          ]
+        }
       ]
     },
     {
@@ -3948,6 +5496,16 @@
       "details": "| Dictionary | Causative-passive |\n| :--- | :--- |\n| 飲む | 飲ま**せられる**／飲ま**される** |\n| 待つ | 待た**せられる**／待た**される** |\n| 食べる | 食べ**させられる** |\n| する | **させられる** |\n\n- 子どものとき、母に野菜を食べ**させられました**。 As a child I was made to eat vegetables by my mother.",
       "tags": [
         "causative-passive"
+      ],
+      "quiz": [
+        {
+          "sentence": "病院で一時間も【待たされました】。",
+          "wrong": [
+            "待たせました",
+            "待たれました",
+            "待てました"
+          ]
+        }
       ]
     }
   ],
@@ -3975,6 +5533,16 @@
       "details": "| Type | Whose action | Example (言う) |\n| :--- | :--- | :--- |\n| 尊敬語 | theirs | 先生が**おっしゃいました** |\n| 謙譲語 | mine／my side's | わたしが**申しました** |\n| 丁寧語 | — (to the listener) | 言い**ます** |\n\nWhen talking to outsiders, your own boss counts as \"your side\": 部長はただ今おりません.",
       "tags": [
         "keigo-respectful"
+      ],
+      "quiz": [
+        {
+          "sentence": "社長は何時に【いらっしゃいますか】。",
+          "wrong": [
+            "まいりますか",
+            "うかがいますか",
+            "もうしますか"
+          ]
+        }
       ]
     },
     {
@@ -4000,6 +5568,16 @@
       "details": "- 部長はもう帰**られました**。 The manager has already gone home.\n- 森先生が書か**れた**本を読みました。 I read the book Professor Mori wrote.\n- 社長は毎朝新聞を読ま**れます**。",
       "tags": [
         "keigo-respectful"
+      ],
+      "quiz": [
+        {
+          "sentence": "部長はいつ大阪から【戻られます】か。",
+          "wrong": [
+            "戻らせます",
+            "戻れられます",
+            "戻りられます"
+          ]
+        }
       ]
     },
     {
@@ -4025,6 +5603,16 @@
       "details": "- 先生はもうお帰り**になりました**。 The teacher has already gone home.\n- この本をお読み**になりましたか**。 Have you read this book?\n- ✗ お見になる → ✓ ご覧になる",
       "tags": [
         "keigo-respectful"
+      ],
+      "quiz": [
+        {
+          "sentence": "社長はもう【お帰りに】なりました。",
+          "wrong": [
+            "お帰って",
+            "お帰る",
+            "お帰りを"
+          ]
+        }
       ]
     },
     {
@@ -4054,6 +5642,16 @@
       "details": "| Plain | Respectful |\n| :--- | :--- |\n| いる／行く／来る | いらっしゃる |\n| 食べる／飲む | 召し上がる |\n| 言う | おっしゃる |\n| する | なさる |\n| 見る | ご覧に なる |\n| 知っている | ご存じだ |\n| くれる | くださる |",
       "tags": [
         "keigo-respectful"
+      ],
+      "quiz": [
+        {
+          "sentence": "部長、昼ご飯はもう【召し上がりました】か。",
+          "wrong": [
+            "いただきました",
+            "拝見しました",
+            "おりました"
+          ]
+        }
       ]
     },
     {
@@ -4080,6 +5678,16 @@
       "tags": [
         "keigo-respectful",
         "request"
+      ],
+      "quiz": [
+        {
+          "sentence": "こちらに名前を【お書き】ください。",
+          "wrong": [
+            "お書いて",
+            "お書く",
+            "ご書き"
+          ]
+        }
       ]
     },
     {
@@ -4106,6 +5714,16 @@
       "tags": [
         "keigo-respectful",
         "keigo-polite"
+      ],
+      "quiz": [
+        {
+          "sentence": "【ご】家族はお元気ですか。",
+          "wrong": [
+            "お",
+            "さん",
+            "様"
+          ]
+        }
       ]
     }
   ],
@@ -4133,6 +5751,16 @@
       "details": "| About them | About me |\n| :--- | :--- |\n| 先生が**いらっしゃいます**。 | わたしが**参ります**。 |\n| 先生が**おっしゃいました**。 | わたしが**申しました**。 |\n\n- ✗ わたしがいらっしゃいます ✗ 先生が参ります",
       "tags": [
         "keigo-humble"
+      ],
+      "quiz": [
+        {
+          "sentence": "明日、わたしがお宅に【伺います】。",
+          "wrong": [
+            "いらっしゃいます",
+            "おいでになります",
+            "ご覧になります"
+          ]
+        }
       ]
     },
     {
@@ -4158,6 +5786,16 @@
       "details": "- 荷物をお持ち**します**。 Let me carry your bag.\n- 駅までご案内**します**。 I'll show you the way to the station.\n- 後でお電話**いたします**。 I'll call you later.\n- ✗ お帰りします (no one is affected).",
       "tags": [
         "keigo-humble"
+      ],
+      "quiz": [
+        {
+          "sentence": "重そうですね。【お持ちしましょうか】。",
+          "wrong": [
+            "お持ちになりましょうか",
+            "お持ってしましょうか",
+            "ご持ちしましょうか"
+          ]
+        }
       ]
     },
     {
@@ -4187,6 +5825,24 @@
       "details": "| Plain | Humble |\n| :--- | :--- |\n| 行く／来る | 参る, 伺う (visit) |\n| いる | おる |\n| 言う | 申す・申し上げる |\n| する | いたす |\n| 食べる／もらう | いただく |\n| 見る | 拝見する |\n| 知っている | 存じて おる |\n| 聞く | 伺う |",
       "tags": [
         "keigo-humble"
+      ],
+      "quiz": [
+        {
+          "sentence": "はじめまして。リーと【申します】。",
+          "wrong": [
+            "おっしゃいます",
+            "いらっしゃいます",
+            "いただきます"
+          ]
+        },
+        {
+          "sentence": "お写真を【拝見しました】。",
+          "wrong": [
+            "ご覧になりました",
+            "召し上がりました",
+            "申しました"
+          ]
+        }
       ]
     },
     {
@@ -4212,6 +5868,16 @@
       "details": "| Plain polite | Extra polite |\n| :--- | :--- |\n| トイレは二階に**あります**。 | 二階に**ございます**。 |\n| こちらは出口**です**。 | 出口**でございます**。 |\n| これで**いい**ですか。 | これで**よろしい**ですか。 |",
       "tags": [
         "keigo-polite"
+      ],
+      "quiz": [
+        {
+          "sentence": "はい、こちらは青木【でございます】。",
+          "wrong": [
+            "がございます",
+            "にいらっしゃいます",
+            "をございます"
+          ]
+        }
       ]
     },
     {
@@ -4237,6 +5903,16 @@
       "details": "| Listener | About the teacher |\n| :--- | :--- |\n| friend | 森先生、もう帰**られた**よ。 |\n| teacher | 先生、もうお帰りになり**ますか**。 |\n| outsider, about your boss | 部長はただ今出かけて**おります**。 |",
       "tags": [
         "keigo-respectful"
+      ],
+      "quiz": [
+        {
+          "sentence": "ねえ、森先生が来週の授業は休みだって【おっしゃってた】よ。",
+          "wrong": [
+            "申してた",
+            "伺ってた",
+            "いただいてた"
+          ]
+        }
       ]
     }
   ]
