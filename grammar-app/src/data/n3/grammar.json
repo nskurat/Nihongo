@@ -179,6 +179,16 @@
       "tags": [
         "frequency",
         "partial-negation"
+      ],
+      "quiz": [
+        {
+          "sentence": "この辺りでは、雪は【めったに】降らない。",
+          "wrong": [
+            "いつか",
+            "やっと",
+            "ぜひ"
+          ]
+        }
       ]
     },
     {
@@ -205,6 +215,16 @@
       "tags": [
         "emphasis-assertion",
         "partial-negation"
+      ],
+      "quiz": [
+        {
+          "sentence": "あなたの親切は【決して】忘れません。",
+          "wrong": [
+            "ぜひ",
+            "やっと",
+            "もしも"
+          ]
+        }
       ]
     },
     {
@@ -231,6 +251,16 @@
       "tags": [
         "partial-negation",
         "colloquial"
+      ],
+      "quiz": [
+        {
+          "sentence": "【別に】用事はないけど、ちょっと声が聞きたくて電話したんだ。",
+          "wrong": [
+            "必ず",
+            "やっと",
+            "ぜひ"
+          ]
+        }
       ]
     },
     {
@@ -257,6 +287,16 @@
       "tags": [
         "partial-negation",
         "emphasis-assertion"
+      ],
+      "quiz": [
+        {
+          "sentence": "この値段では、【とても】買えません。",
+          "wrong": [
+            "ぜひ",
+            "やっと",
+            "たとえ"
+          ]
+        }
       ]
     },
     {
@@ -519,6 +559,16 @@
       "tags": [
         "concession-contrast",
         "connective"
+      ],
+      "quiz": [
+        {
+          "sentence": "急いで駅へ行った。【ところが】、電車はもう出ていた。",
+          "wrong": [
+            "つまり",
+            "例えば",
+            "それに"
+          ]
+        }
       ]
     },
     {
@@ -536,8 +586,8 @@
           "en": "He's certainly clever, but he can be a bit cold."
         },
         {
-          "jp": "確かにその通りですね。わたしもそう思います。",
-          "en": "That's absolutely right. I think so too."
+          "jp": "確かに値段は高いけど、質はとてもいい。",
+          "en": "It's true that it's expensive, but the quality is very good."
         }
       ],
       "summary": "確かに A が B = admittedly A, but B.",
@@ -545,6 +595,16 @@
       "tags": [
         "concession-contrast",
         "certainty-expectation"
+      ],
+      "quiz": [
+        {
+          "sentence": "【確かに】彼は頭がいいが、少し冷たいところがある。",
+          "wrong": [
+            "たとえ",
+            "もしも",
+            "めったに"
+          ]
+        }
       ]
     }
   ],
@@ -632,7 +692,7 @@
       "section": "grammar",
       "lesson": 4,
       "title": "〜から〜にかけて",
-      "structure": "N1（time／place）から N2 にかけて",
+      "structure": "A（time／place）から B にかけて",
       "meaning": "\"From… through…\", \"across…\": a rough span of time or area.",
       "explanation": "から〜まで gives exact limits; から〜にかけて describes a looser span, typical of weather forecasts and news: 今夜から明日の朝にかけて (from tonight into tomorrow morning), 関東から東北にかけて.",
       "examples": [
@@ -650,6 +710,16 @@
       "tags": [
         "time-relative",
         "existence-location"
+      ],
+      "quiz": [
+        {
+          "sentence": "三月の終わりから四月の初め【にかけて】、桜が咲きます。",
+          "wrong": [
+            "にとって",
+            "について",
+            "に比べて"
+          ]
+        }
       ]
     },
     {
@@ -702,6 +772,16 @@
       "tags": [
         "time-relative",
         "state-continuation"
+      ],
+      "quiz": [
+        {
+          "sentence": "部長は今、会議【中】です。",
+          "wrong": [
+            "間",
+            "内",
+            "際"
+          ]
+        }
       ]
     }
   ],
@@ -913,6 +993,16 @@
       "tags": [
         "comparison",
         "degree-extent"
+      ],
+      "quiz": [
+        {
+          "sentence": "この町は東京【ほど】人が多くない。",
+          "wrong": [
+            "しか",
+            "まで",
+            "ずつ"
+          ]
+        }
       ]
     },
     {
@@ -1199,6 +1289,16 @@
       "tags": [
         "change-of-state",
         "state-continuation"
+      ],
+      "quiz": [
+        {
+          "sentence": "この町の人口は減る【一方だ】。",
+          "wrong": [
+            "つもりだ",
+            "ままだ",
+            "最中だ"
+          ]
+        }
       ]
     }
   ],
@@ -1304,6 +1404,16 @@
       "tags": [
         "concession-contrast",
         "conditional"
+      ],
+      "quiz": [
+        {
+          "sentence": "どんなに【高くても】、この絵がほしい。",
+          "wrong": [
+            "高ければ",
+            "高かったら",
+            "高いので"
+          ]
+        }
       ]
     },
     {
@@ -1330,6 +1440,16 @@
       "tags": [
         "concession-contrast",
         "conditional"
+      ],
+      "quiz": [
+        {
+          "sentence": "【たとえ】家族に反対されても、わたしはこの仕事を続けたい。",
+          "wrong": [
+            "まるで",
+            "めったに",
+            "決して"
+          ]
+        }
       ]
     },
     {
@@ -1435,6 +1555,16 @@
       "tags": [
         "conditional",
         "degree-extent"
+      ],
+      "quiz": [
+        {
+          "sentence": "日本語は勉強【すればするほど】、おもしろくなる。",
+          "wrong": [
+            "してもするほど",
+            "したらしたほど",
+            "するからするほど"
+          ]
+        }
       ]
     },
     {
@@ -1460,6 +1590,16 @@
       "details": "- **もしも**道に迷っ**たら**、この番号に電話して。 If by any chance you get lost, call this number.\n- **もしも**魔法が使え**たら**、何をしたい？ If you could use magic, what would you do?",
       "tags": [
         "conditional"
+      ],
+      "quiz": [
+        {
+          "sentence": "【もしも】宝くじが当たったら、仕事を辞めて旅行したい。",
+          "wrong": [
+            "たとえ",
+            "めったに",
+            "まるで"
+          ]
+        }
       ]
     },
     {
@@ -1512,6 +1652,16 @@
       "tags": [
         "conditional",
         "emphasis-limitation"
+      ],
+      "quiz": [
+        {
+          "sentence": "天気さえ【よければ】、ここから富士山が見えます。",
+          "wrong": [
+            "よくても",
+            "いいのに",
+            "よかったが"
+          ]
+        }
       ]
     },
     {
@@ -1644,6 +1794,16 @@
       "tags": [
         "conditional",
         "emotion-expression"
+      ],
+      "quiz": [
+        {
+          "sentence": "もっと近ければ、毎日来られる【のに】。",
+          "wrong": [
+            "ので",
+            "ほど",
+            "まで"
+          ]
+        }
       ]
     },
     {
@@ -1905,6 +2065,16 @@
       "tags": [
         "degree-extent",
         "particle-usage"
+      ],
+      "quiz": [
+        {
+          "sentence": "この仕事を終わらせるには、一週間【は】かかるだろう。",
+          "wrong": [
+            "が",
+            "を",
+            "に"
+          ]
+        }
       ]
     },
     {
@@ -1993,7 +2163,7 @@
       "section": "grammar",
       "lesson": 12,
       "title": "〜も〜ば〜も",
-      "structure": "N1 も Vば／adj ければ、N2 も 〜",
+      "structure": "A も Vば／い-adj ければ／な-adj・N なら、B も 〜",
       "meaning": "\"Both… and…\", \"not only… but also…\": listing two points of the same kind.",
       "explanation": "The pattern lists two facts that go together, usually both good or both bad: 頭もよければ、性格もいい (clever and nice too). It sounds a little more emphatic than 〜も〜し.",
       "examples": [
@@ -2010,6 +2180,16 @@
       "details": "- この店は値段**も**安けれ**ば**、味**も**いい。 This place is cheap and tasty too.\n- 人生にはいい時**も**あれ**ば**、悪い時**も**ある。 In life there are good times and bad times.",
       "tags": [
         "listing-examples"
+      ],
+      "quiz": [
+        {
+          "sentence": "雨の日もあれば、晴れの日【も】ある。気にしないで。",
+          "wrong": [
+            "を",
+            "へ",
+            "で"
+          ]
+        }
       ]
     },
     {
@@ -2036,6 +2216,16 @@
       "tags": [
         "concession-contrast",
         "partial-negation"
+      ],
+      "quiz": [
+        {
+          "sentence": "料理はできる【ことは】できるが、得意ではない。",
+          "wrong": [
+            "ものは",
+            "のに",
+            "ほどは"
+          ]
+        }
       ]
     },
     {
@@ -2313,8 +2503,8 @@
           "en": "\"Eco\" means environmentally friendly."
         },
         {
-          "jp": "行けないというのは、仕事があるからです。",
-          "en": "The reason I can't go is that I have work."
+          "jp": "「積読」というのは、買った本を読まないで置いておくことだ。",
+          "en": "“Tsundoku” means leaving the books you've bought unread."
         }
       ],
       "summary": "A というのは B ことだ = A means B.",
@@ -2322,6 +2512,16 @@
       "tags": [
         "definition-meaning",
         "explanation"
+      ],
+      "quiz": [
+        {
+          "sentence": "「エコ」【というのは】、環境にやさしいという意味です。",
+          "wrong": [
+            "といっても",
+            "のおかげで",
+            "によると"
+          ]
+        }
       ]
     }
   ],
@@ -2375,6 +2575,16 @@
       "tags": [
         "hearsay",
         "explanation"
+      ],
+      "quiz": [
+        {
+          "sentence": "説明会は来週の水曜日に変わった【ということです】。",
+          "wrong": [
+            "ほうがいいです",
+            "つもりです",
+            "ものですか"
+          ]
+        }
       ]
     },
     {
@@ -2661,6 +2871,16 @@
       "tags": [
         "frequency",
         "time-relative"
+      ],
+      "quiz": [
+        {
+          "sentence": "この薬は六時間【ごとに】飲んでください。",
+          "wrong": [
+            "について",
+            "にとって",
+            "に対して"
+          ]
+        }
       ]
     },
     {
@@ -2767,6 +2987,16 @@
       "tags": [
         "simultaneous-action",
         "formal-written"
+      ],
+      "quiz": [
+        {
+          "sentence": "仲間【とともに】、この店を作ってきた。",
+          "wrong": [
+            "について",
+            "によると",
+            "に反して"
+          ]
+        }
       ]
     },
     {
@@ -3082,6 +3312,16 @@
       "tags": [
         "emotion-expression",
         "spontaneous-perception"
+      ],
+      "quiz": [
+        {
+          "sentence": "彼の話はおもしろすぎて、【笑わずにはいられなかった】。",
+          "wrong": [
+            "笑わなければならなかった",
+            "笑わないことにした",
+            "笑わなくてもよかった"
+          ]
+        }
       ]
     },
     {
@@ -3176,8 +3416,8 @@
           "en": "This painting looks like a photograph."
         },
         {
-          "jp": "楽しそうに見えるけど、本当は大変らしい。",
-          "en": "It looks like fun, but apparently it's really hard."
+          "jp": "彼は何も知らないように見える。",
+          "en": "He looks as if he doesn't know anything."
         }
       ],
       "summary": "〜ように見える = looks (as if)…",
@@ -3210,6 +3450,16 @@
       "details": "- 今日は**まるで**夏の**ような**暑さだ。 Today's heat is like midsummer.\n- 彼は**まるで**何も知らない**かのように**話した。 He talked as if he knew nothing.\n- **まるで**夢**みたい**！ It's like a dream!",
       "tags": [
         "similarity-appearance"
+      ],
+      "quiz": [
+        {
+          "sentence": "窓から見える景色は、【まるで】絵のようだった。",
+          "wrong": [
+            "たとえ",
+            "めったに",
+            "もしも"
+          ]
+        }
       ]
     },
     {
@@ -3264,6 +3514,16 @@
       "tags": [
         "attempt",
         "time-relative"
+      ],
+      "quiz": [
+        {
+          "sentence": "【思い出そうとしても】、どうしても名前が出てこない。",
+          "wrong": [
+            "思い出すことにして",
+            "思い出さないうちに",
+            "思い出したとたん"
+          ]
+        }
       ]
     },
     {
@@ -3290,6 +3550,16 @@
       "tags": [
         "volitional-intention",
         "partial-negation"
+      ],
+      "quiz": [
+        {
+          "sentence": "子どもは怒られても、【謝ろうとしなかった】。",
+          "wrong": [
+            "謝らずにはいられなかった",
+            "謝るところだった",
+            "謝ってしまった"
+          ]
+        }
       ]
     },
     {
@@ -3315,6 +3585,16 @@
       "details": "- 話しかけられたくなくて、寝ている**ふりをした**。 I didn't want to be spoken to, so I pretended to be asleep.\n- 本当は知っているのに、知らない**ふりをした**。 I knew, but pretended I didn't.",
       "tags": [
         "similarity-appearance"
+      ],
+      "quiz": [
+        {
+          "sentence": "母に呼ばれたけど、聞こえない【ふりをした】。",
+          "wrong": [
+            "ばかりだった",
+            "ところだった",
+            "おかげだった"
+          ]
+        }
       ]
     },
     {
@@ -3341,6 +3621,16 @@
       "tags": [
         "request",
         "quotation"
+      ],
+      "quiz": [
+        {
+          "sentence": "隣の人に、夜は静かにする【ように】頼んだ。",
+          "wrong": [
+            "ために",
+            "ほど",
+            "ことに"
+          ]
+        }
       ]
     },
     {
@@ -3393,6 +3683,16 @@
       "tags": [
         "permission",
         "concession-contrast"
+      ],
+      "quiz": [
+        {
+          "sentence": "窓を【開けても】構いませんか。",
+          "wrong": [
+            "開けて",
+            "開けると",
+            "開けたら"
+          ]
+        }
       ]
     }
   ],
@@ -3473,6 +3773,16 @@
       "tags": [
         "result-consequence",
         "obligation-necessity"
+      ],
+      "quiz": [
+        {
+          "sentence": "古い服をもらったので、新しいのを【買わずに】済んだ。",
+          "wrong": [
+            "買うと",
+            "買っても",
+            "買いながら"
+          ]
+        }
       ]
     },
     {
@@ -3550,6 +3860,16 @@
       "tags": [
         "obligation-necessity",
         "emphasis-assertion"
+      ],
+      "quiz": [
+        {
+          "sentence": "もう八時だ。のんびりご飯を食べている【場合じゃない】。",
+          "wrong": [
+            "せいじゃない",
+            "おかげじゃない",
+            "とおりじゃない"
+          ]
+        }
       ]
     },
     {
@@ -3602,6 +3922,16 @@
       "tags": [
         "result-consequence",
         "emotion-expression"
+      ],
+      "quiz": [
+        {
+          "sentence": "もう決まったことだから、反対しても【しょうがない】。",
+          "wrong": [
+            "たまらない",
+            "ならない",
+            "いられない"
+          ]
+        }
       ]
     }
   ],
@@ -3656,6 +3986,16 @@
       "tags": [
         "direction-movement",
         "degree-extent"
+      ],
+      "quiz": [
+        {
+          "sentence": "子どもたちが次々とプールに【飛び込んだ】。",
+          "wrong": [
+            "飛び直した",
+            "飛び合った",
+            "飛びきった"
+          ]
+        }
       ]
     },
     {
@@ -3682,6 +4022,16 @@
       "tags": [
         "attempt",
         "change-of-state"
+      ],
+      "quiz": [
+        {
+          "sentence": "番号を間違えたので、電話を【かけ直した】。",
+          "wrong": [
+            "かけ合った",
+            "かけ込んだ",
+            "かけきった"
+          ]
+        }
       ]
     },
     {
@@ -3699,14 +4049,24 @@
           "en": "We talked it over as a family and decided to move."
         },
         {
-          "jp": "二人は目を見合わせて、笑った。",
-          "en": "The two of them looked at each other and laughed."
+          "jp": "困ったときは、お互いに助け合いましょう。",
+          "en": "Let's help each other in times of trouble."
         }
       ],
       "summary": "Stem + 合う = do… mutually, with each other.",
       "details": "- 困ったときは助け**合おう**。 Let's help each other when times are hard.\n- 問題について話し**合った**。 We discussed the problem.\n- 大学で妻と知り**合った**。 I met my wife at university.",
       "tags": [
         "simultaneous-action"
+      ],
+      "quiz": [
+        {
+          "sentence": "家族で【話し合って】、引っ越すことに決めた。",
+          "wrong": [
+            "話しかけて",
+            "話しきって",
+            "話し上げて"
+          ]
+        }
       ]
     },
     {
@@ -3733,6 +4093,16 @@
       "tags": [
         "completion",
         "degree-extent"
+      ],
+      "quiz": [
+        {
+          "sentence": "料理が多すぎて、二人では【食べきれなかった】。",
+          "wrong": [
+            "食べ直さなかった",
+            "食べ合わなかった",
+            "食べ出さなかった"
+          ]
+        }
       ]
     },
     {
@@ -3759,6 +4129,16 @@
       "tags": [
         "completion",
         "creation-completion"
+      ],
+      "quiz": [
+        {
+          "sentence": "三年かけて、やっと小説を【書き上げた】。",
+          "wrong": [
+            "書き合った",
+            "書き込んだ",
+            "書きすぎた"
+          ]
+        }
       ]
     },
     {
@@ -3785,6 +4165,16 @@
       "tags": [
         "completion",
         "habit-effort"
+      ],
+      "quiz": [
+        {
+          "sentence": "大変な仕事だったが、最後まで【やり通した】。",
+          "wrong": [
+            "やり合った",
+            "やり始めた",
+            "やりすぎた"
+          ]
+        }
       ]
     }
   ],
@@ -3864,6 +4254,16 @@
       "details": "- 和食、**例えば**すしや天ぷら**など**が好きだ。 I like Japanese food, for example sushi and tempura.\n- **例えば**、宝くじが当たったら、何をしますか。 Say you won the lottery, what would you do?",
       "tags": [
         "listing-examples"
+      ],
+      "quiz": [
+        {
+          "sentence": "スポーツ、【例えば】テニスやサッカーなどをするのが好きです。",
+          "wrong": [
+            "ところが",
+            "つまり",
+            "それとも"
+          ]
+        }
       ]
     },
     {
@@ -3924,8 +4324,8 @@
       "section": "grammar",
       "lesson": 22,
       "title": "N は〜の一つだ",
-      "structure": "N1 は + N2（plural idea）の一つだ",
-      "meaning": "\"N1 is one of the…\".",
+      "structure": "A は + B（plural idea）の一つだ",
+      "meaning": "\"A is one of the…\".",
       "explanation": "の一つだ places something in a larger group, often with a superlative: 日本で最も高い山の一つ. The group is understood as plural even though Japanese nouns do not change.",
       "examples": [
         {
@@ -3941,6 +4341,16 @@
       "details": "- 京都は日本で最も人気がある町**の一つだ**。 Kyoto is one of the most popular cities in Japan.\n- それは大きな問題**の一つです**。 That is one of the big problems.",
       "tags": [
         "definition-meaning"
+      ],
+      "quiz": [
+        {
+          "sentence": "これは、わたしがいちばん好きな歌の【一つです】。",
+          "wrong": [
+            "一人です",
+            "一度です",
+            "一番です"
+          ]
+        }
       ]
     }
   ],
@@ -3951,8 +4361,8 @@
       "section": "grammar",
       "lesson": 23,
       "title": "〜は〜で有名だ",
-      "structure": "N1 は N2 で有名だ",
-      "meaning": "\"N1 is famous for N2\".",
+      "structure": "A は B で有名だ",
+      "meaning": "\"A is famous for B\".",
       "explanation": "で marks the reason for the fame. The pattern is common in descriptions of places and people: この町は温泉で有名だ. For \"famous as\", use として: 歌手として有名だ.",
       "examples": [
         {
@@ -3969,6 +4379,16 @@
       "tags": [
         "cause-reason",
         "definition-meaning"
+      ],
+      "quiz": [
+        {
+          "sentence": "この寺は、秋の紅葉【で】有名です。",
+          "wrong": [
+            "を",
+            "へ",
+            "と"
+          ]
+        }
       ]
     },
     {
@@ -4046,6 +4466,16 @@
       "tags": [
         "meta-conjugation",
         "formal-written"
+      ],
+      "quiz": [
+        {
+          "sentence": "この問題について、もう少し【具体的に】説明してください。",
+          "wrong": [
+            "具体的な",
+            "具体的で",
+            "具体的の"
+          ]
+        }
       ]
     },
     {
@@ -4100,6 +4530,16 @@
       "tags": [
         "passive",
         "emotion-expression"
+      ],
+      "quiz": [
+        {
+          "sentence": "電車の中で赤ちゃんに【泣かれて】、困ってしまった。",
+          "wrong": [
+            "泣いて",
+            "泣かせて",
+            "泣けて"
+          ]
+        }
       ]
     },
     {
@@ -4156,6 +4596,16 @@
       "tags": [
         "change-of-state",
         "habit-effort"
+      ],
+      "quiz": [
+        {
+          "sentence": "辛い料理を食べるのに【慣れていない】ので、少し苦手だ。",
+          "wrong": [
+            "慣れている",
+            "慣れたい",
+            "慣れすぎた"
+          ]
+        }
       ]
     },
     {

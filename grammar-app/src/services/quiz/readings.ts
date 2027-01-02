@@ -69,6 +69,11 @@ export function takeApart(word: string, reading: string | null): ReadWord | null
   return KANA.test(core) ? { word, reading, kanji: [...run[0]], core, before, after } : null;
 }
 
+/** Kana that follow whole words (散歩する, 静かな): what stands before them is a reading of its own. */
+const WHOLE_BEFORE = /^(する|します|な|の)?$/;
+const withoutNote = (after: string): string => after.replace(/\s*[[［].*$/, '');
+const isWhole = (w: ReadWord): boolean => w.before === '' && WHOLE_BEFORE.test(withoutNote(w.after));
+
 /** How easily one reading is taken for the other; a little chance keeps the choice from repeating. */
 function likeness(a: ReadWord, b: ReadWord, random: Random): number {
   return (
@@ -76,13 +81,16 @@ function likeness(a: ReadWord, b: ReadWord, random: Random): number {
     (a.core[0] === b.core[0] ? 1 : 0) +
     (a.core.at(-1) === b.core.at(-1) ? 1 : 0) +
     (b.kanji.some((k) => a.kanji.includes(k)) ? 2 : 0) +
+    (a.after === b.after ? 3 : 0) +
     2 * random()
   );
 }
 
 /**
  * Three wrong readings for the word, taken from others with as many kanji and set into its own kana
- * (食べます: たべます, のべます), so the kana never give the answer away. null when that can't be done safely.
+ * (食べます: たべます, のべます), so the kana never give the answer away. A word without kana of its own
+ * takes them only from whole words: だい, cut from 大きい, is no reading for 大人.
+ * null when that can't be done safely.
  */
 export function wrongReadings(
   answer: ReadWord,
@@ -97,6 +105,7 @@ export function wrongReadings(
   const scored = new Map<string, number>();
   for (const other of level) {
     if (other.kanji.length !== answer.kanji.length || alsoRight.has(other.core) || scored.has(other.core)) continue;
+    if (isWhole(answer) && !isWhole(other)) continue;
     scored.set(other.core, likeness(answer, other, random));
   }
   const wrong: string[] = [];

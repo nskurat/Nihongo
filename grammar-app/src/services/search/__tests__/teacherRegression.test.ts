@@ -236,8 +236,8 @@ describe('teacher regression set (06-teacher-review §3)', () => {
     }
     expect((await run('明い')).groups.vocab[0].title).toBe('明るい');
   });
-  it('#49 引っ越し → 引越し (N2)', async () => {
-    expect((await run('引っ越し')).groups.vocab.some((h) => h.title === '引越し' && h.level === 'N2')).toBe(true);
+  it.each(['引っ越し', '引越し'])('#49 %s → 引っ越し (N2)', async (query) => {
+    expect((await run(query)).groups.vocab.some((h) => h.title === '引っ越し')).toBe(true);
   });
   // ---- F9 honorific lemmas
   it('#50 いらっしゃって → lemma いらっしゃる (not いらっしゃう)', async () => {

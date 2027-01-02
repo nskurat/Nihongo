@@ -25,7 +25,7 @@ Run from the repo root (`Nihongo/`). There is no nested `package.json`.
 | `npm run land -- <PR>` | Merges a PR once CI passes, waits for the deploy, tidies up. `--keep` keeps the worktree. Only when the owner says to merge |
 | `npm run typecheck` | `tsc --noEmit` — must stay clean |
 | `npm run lint` | ESLint — must stay clean |
-| `npm run validate:data` | Zod-validates every content JSON file; warnings auto-log to `docs/backlog.md` |
+| `npm run validate:data` | Validates every content JSON file (zod, and the rules in `scripts/lib/contentRules.ts`); warnings auto-log to `docs/backlog.md` |
 | `npm run check:bundle` | After `build`: fails if the initial load or any lazy chunk is over its gzipped budget |
 
 ## Layout
@@ -88,8 +88,7 @@ grammar-app/
 
 - **Lessons are numbered independently per level**, always from 1, with different
   maxima: N5 = 1–25, N4 = 1–25, N3 = 1–24, N2 = 1–26, N1 = 1–32. Never assume a max. Source of truth:
-  `utils/levels.ts` (`LESSON_RANGES`, also the single source `scripts/validate-content.ts`
-  mirrors). Text cross-references to another level's lesson name it, e.g. "N5 Lesson 23".
+  `utils/lessonRanges.ts` (`LESSON_RANGES`, read by the app through `utils/levels.ts` and by scripts). Text cross-references to another level's lesson name it, e.g. "N5 Lesson 23".
 - **`src/data/*.json` is generated content.** Do not hand-edit rows to make code or
   tests pass. Schema changes go through `scripts/` migrations.
 - **AI calls cost the user money.** Never invoke a provider from a test, a script, or

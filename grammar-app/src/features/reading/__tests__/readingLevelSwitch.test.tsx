@@ -41,14 +41,14 @@ describe('Reading generation across a level switch', () => {
     const reply = holdProviderReply();
     const { currentPath } = renderWithRouter(<App />, { route: '/n5/reading/1' });
 
-    await user.click(await screen.findByRole('button', { name: /Generate N5 Reading Material/ }));
+    await user.click(await screen.findByRole('button', { name: /Write an N5 story/ }));
     await user.click(screen.getByRole('button', { name: 'N4' }));
     expect(currentPath()).toBe('/n4/reading/1');
     // N4 shows the other level's generation is busy, not a passage
-    expect(await screen.findByRole('button', { name: /Generating N5 passage/ })).toBeDisabled();
+    expect(await screen.findByRole('button', { name: /Writing an N5 story/ })).toBeDisabled();
 
     await act(async () => reply.resolve(PASSAGE));
-    expect(await screen.findByText('No N4 passage yet')).toBeInTheDocument();
+    expect(await screen.findByText('No N4 story yet')).toBeInTheDocument();
     expect(screen.queryByText('N4 Passage')).not.toBeInTheDocument();
     expect(screen.queryByText('N5 Passage')).not.toBeInTheDocument();
 
@@ -61,16 +61,29 @@ describe('Reading generation across a level switch', () => {
     const reply = holdProviderReply();
     renderWithRouter(<App />, { route: '/n5/reading/1' });
 
-    await user.click(await screen.findByRole('button', { name: /Generate N5 Reading Material/ }));
+    await user.click(await screen.findByRole('button', { name: /Write an N5 story/ }));
     await user.click(screen.getByRole('button', { name: 'N4' }));
-    await screen.findByRole('button', { name: /Generating N5 passage/ });
+    await screen.findByRole('button', { name: /Writing an N5 story/ });
 
     await act(async () => reply.reject(aiErrorFromStatus('Gemini', 400, 'Model overloaded')));
-    expect(await screen.findByRole('button', { name: /Generate N4 Reading Material/ })).toBeEnabled();
-    expect(screen.queryByText('Generation Error')).not.toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: /Write an N4 story/ })).toBeEnabled();
+    expect(screen.queryByText('Couldn’t write the story')).not.toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'N5' }));
-    expect(await screen.findByText('Generation Error')).toBeInTheDocument();
-    expect(screen.getByText(/Model overloaded/)).toBeInTheDocument();
+    expect(await screen.findByText('Couldn’t write the story')).toBeInTheDocument();
+    expect(screen.getByText(/The AI provider returned an error \(400\)/)).toBeInTheDocument();
+  });
+
+  it('leaving while a passage is made and coming back does not offer a second one, and opens the first', async () => {
+    const user = userEvent.setup();
+    const reply = holdProviderReply();
+    const { unmount } = renderWithRouter(<App />, { route: '/n5/reading/1' });
+    await user.click(await screen.findByRole('button', { name: /Write an N5 story/ }));
+    unmount();
+
+    renderWithRouter(<App />, { route: '/n5/reading/1' });
+    expect(await screen.findByRole('button', { name: /Writing the story/ })).toBeDisabled();
+    await act(async () => reply.resolve(PASSAGE));
+    expect(await screen.findByText('N5 Passage')).toBeInTheDocument();
   });
 });

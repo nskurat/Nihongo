@@ -5711,8 +5711,8 @@
       "section": "vocab",
       "lesson": 7,
       "word": "華奢",
-      "reading": "かしゃ",
-      "meaning": "luxury, pomp, delicate, slender, gorgeous",
+      "reading": "きゃしゃ",
+      "meaning": "delicate, slender",
       "pos": "na-adjective"
     },
     {
@@ -5763,8 +5763,8 @@
       "section": "vocab",
       "lesson": 7,
       "word": "甲",
-      "reading": "きのえ",
-      "meaning": "1st in rank, first sign of the Chinese calendar, shell, instep, grade A",
+      "reading": "こう",
+      "meaning": "the former (of two); shell; grade A",
       "pos": "noun"
     },
     {
@@ -7521,7 +7521,7 @@
       "section": "vocab",
       "lesson": 9,
       "word": "潮",
-      "reading": "うしお",
+      "reading": "しお",
       "meaning": "tide",
       "pos": "noun"
     },
@@ -7572,7 +7572,7 @@
       "lesson": 9,
       "word": "脚色",
       "reading": "きゃくしょく",
-      "meaning": "dramatization (e.g., film",
+      "meaning": "dramatization (of a book, for film or stage)",
       "pos": "noun",
       "suru": true
     },
@@ -7828,8 +7828,8 @@
       "section": "vocab",
       "lesson": 9,
       "word": "殿",
-      "reading": "しんがり",
-      "meaning": "rear, rear unit guard",
+      "reading": "との",
+      "meaning": "lord",
       "pos": "noun"
     },
     {
@@ -8253,7 +8253,7 @@
       "lesson": 9,
       "word": "捲る",
       "reading": "まくる",
-      "meaning": "verb suffix to indicate reckless abandon to the activity",
+      "meaning": "to roll up (sleeves); (after a verb stem) to do non-stop, recklessly",
       "pos": "verb-godan"
     },
     {
@@ -8582,8 +8582,8 @@
       "section": "vocab",
       "lesson": 10,
       "word": "件",
-      "reading": "くだん",
-      "meaning": "example, precedent, the usual, the said, the above-mentioned, (man) in question",
+      "reading": "けん",
+      "meaning": "matter, case",
       "pos": "noun"
     },
     {
@@ -9230,9 +9230,9 @@
       "section": "vocab",
       "lesson": 10,
       "word": "優",
-      "reading": "やさ",
-      "meaning": "gentle, affectionate",
-      "pos": "prefix"
+      "reading": "ゆう",
+      "meaning": "excellent (grade)",
+      "pos": "noun"
     },
     {
       "uid": "n1-vocab-10-81",
@@ -9973,7 +9973,7 @@
       "lesson": 11,
       "word": "配給",
       "reading": "はいきゅう",
-      "meaning": "distribution (e.g., films, rice",
+      "meaning": "distribution (of films, rationed food)",
       "pos": "noun",
       "suru": true
     },
@@ -10851,7 +10851,7 @@
       "section": "vocab",
       "lesson": 12,
       "word": "発足",
-      "reading": "はっそく",
+      "reading": "ほっそく",
       "meaning": "starting, inauguration",
       "pos": "noun",
       "suru": true
@@ -12879,7 +12879,7 @@
       "level": "N1",
       "section": "vocab",
       "lesson": 14,
-      "word": "亜爾加里",
+      "word": "アルカリ",
       "reading": "アルカリ",
       "meaning": "alkali",
       "pos": "noun"
@@ -13978,8 +13978,8 @@
       "level": "N1",
       "section": "vocab",
       "lesson": 16,
-      "word": "贋物",
-      "reading": "がんぶつ",
+      "word": "偽物",
+      "reading": "にせもの",
       "meaning": "imitation, counterfeit, forgery, sham",
       "pos": "noun"
     },
@@ -14299,7 +14299,7 @@
       "lesson": 16,
       "word": "辿る",
       "reading": "たどる",
-      "meaning": "to follow (road, to pursue (course), to follow up",
+      "meaning": "to follow (a road, a track), to trace",
       "pos": "verb-godan"
     },
     {
@@ -14875,7 +14875,7 @@
       "lesson": 17,
       "word": "傍ら",
       "reading": "かたわら",
-      "meaning": "beside(s, while, nearby",
+      "meaning": "beside, nearby; while (doing something else)",
       "pos": "noun"
     },
     {
@@ -15257,7 +15257,7 @@
       "lesson": 17,
       "word": "著",
       "reading": "ちょ",
-      "meaning": "counter for suits of clothing, arriving at ..",
+      "meaning": "written by; a work (by an author)",
       "pos": "noun"
     },
     {
@@ -18970,8 +18970,8 @@
       "section": "vocab",
       "lesson": 21,
       "word": "鈍る",
-      "reading": "なまる",
-      "meaning": "to become less capable, to grow dull, to become blunt, to weaken",
+      "reading": "にぶる",
+      "meaning": "to become dull, to weaken",
       "pos": "verb-godan"
     },
     {
@@ -21566,8 +21566,8 @@
       "section": "vocab",
       "lesson": 24,
       "word": "尉",
-      "reading": "じょう",
-      "meaning": "jailer, old man, rank, company officer",
+      "reading": "い",
+      "meaning": "company officer (military rank)",
       "pos": "noun"
     },
     {
@@ -22032,8 +22032,8 @@
       "section": "vocab",
       "lesson": 25,
       "word": "明白",
-      "reading": "あからさま",
-      "meaning": "obvious, overt, plainly, frankly",
+      "reading": "めいはく",
+      "meaning": "obvious, clear",
       "pos": "na-adjective"
     },
     {
@@ -22980,8 +22980,8 @@
       "section": "vocab",
       "lesson": 26,
       "word": "歪む",
-      "reading": "いがむ",
-      "meaning": "to warp, to swerve, to deflect, to be crooked, to be distorted, to be bent, to incline, to slant, to be perv",
+      "reading": "ゆがむ",
+      "meaning": "to warp, to be distorted",
       "pos": "verb-godan"
     },
     {
@@ -24442,7 +24442,7 @@
       "lesson": 27,
       "word": "入賞",
       "reading": "にゅうしょう",
-      "meaning": "winning a prize or place (in a contest",
+      "meaning": "winning a prize or place (in a contest)",
       "pos": "noun",
       "suru": true
     },
@@ -24840,8 +24840,8 @@
       "section": "vocab",
       "lesson": 28,
       "word": "埋まる",
-      "reading": "うずまる",
-      "meaning": "to be buried, to be surrounded, to overflow, to be filled",
+      "reading": "うまる",
+      "meaning": "to be buried, to be filled",
       "pos": "verb-godan"
     },
     {
@@ -26709,9 +26709,9 @@
       "level": "N1",
       "section": "vocab",
       "lesson": 30,
-      "word": "哉",
+      "word": "かな",
       "reading": "かな",
-      "meaning": "question mark",
+      "meaning": "I wonder …; (literary) how …!",
       "pos": "particle"
     },
     {
@@ -27222,7 +27222,7 @@
       "lesson": 30,
       "word": "干し物",
       "reading": "ほしもの",
-      "meaning": "dried washing (clothes",
+      "meaning": "washing hung out to dry",
       "pos": "noun"
     },
     {
@@ -28687,7 +28687,7 @@
       "lesson": 32,
       "word": "商",
       "reading": "しょう",
-      "meaning": "quotient",
+      "meaning": "trade, business; quotient",
       "pos": "noun"
     },
     {

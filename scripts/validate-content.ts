@@ -2,21 +2,12 @@ import { gapProblem } from './lib/grammarQuiz';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { z } from 'zod';
+import { LESSON_RANGES } from '../grammar-app/src/utils/lessonRanges';
+import { lessonProblems, rowProblems, type ContentRow } from './lib/contentRules';
 import { isPosValue, takesSuruMark } from './lib/vocabPos';
 
 type Level = 'N5' | 'N4' | 'N3' | 'N2' | 'N1';
 type ContentSection = 'grammar' | 'vocab' | 'kanji';
-
-// Mirrors grammar-app/src/utils/levels.ts's LESSON_RANGES. Scripts run outside
-// the app's Vite/browser TS project, so this is a deliberate plain-value copy
-// rather than an import - keep it in sync if the ranges ever change.
-const LESSON_RANGES: Record<Level, { min: number; max: number }> = {
-  N5: { min: 1, max: 25 },
-  N4: { min: 1, max: 25 },
-  N3: { min: 1, max: 24 },
-  N2: { min: 1, max: 26 },
-  N1: { min: 1, max: 32 },
-};
 
 interface FileTarget {
   path: string;
@@ -39,7 +30,7 @@ const FILES: FileTarget[] = LEVELS.flatMap((level) =>
   }))
 ).filter((target) => target.section === 'grammar' || existsSync(resolve(process.cwd(), target.path)));
 
-const baseItemSchema = z.object({
+const baseItemSchema = z.strictObject({
   uid: z.string(),
   level: z.enum(['N5', 'N4', 'N3', 'N2', 'N1']),
   section: z.enum(['grammar', 'vocab', 'kanji']),
@@ -54,9 +45,10 @@ const grammarItemSchema = baseItemSchema.extend({
   explanation: z.string(),
   summary: z.string().optional(),
   details: z.string().optional(),
+  note: z.string().optional(),
   tags: z.array(z.string()).optional(),
-  examples: z.array(z.object({ jp: z.string(), en: z.string() })).optional(),
-  quiz: z.array(z.object({ sentence: z.string(), wrong: z.array(z.string()) })).optional(),
+  examples: z.array(z.strictObject({ jp: z.string(), en: z.string() })).optional(),
+  quiz: z.array(z.strictObject({ sentence: z.string(), wrong: z.array(z.string()) })).optional(),
 });
 
 const vocabItemSchema = baseItemSchema.extend({
@@ -87,7 +79,7 @@ const kanjiItemSchema = baseItemSchema.extend({
   // pre-existing content gap, surfaced as a warning below rather than a schema error.
   compounds: z
     .array(
-      z.object({
+      z.strictObject({
         word: z.string(),
         reading: z.string().nullable(),
         meaning: z.string().nullable(),
@@ -116,6 +108,8 @@ function validateFile(target: FileTarget): void {
   const schema = SCHEMAS[target.section];
   const range = LESSON_RANGES[target.level];
 
+  errors.push(...lessonProblems(data as Record<string, ContentRow[]>, range).map((p) => `${target.path}: ${p}`));
+
   for (const lessonKey of Object.keys(data)) {
     const lessonFromKey = Number(lessonKey);
 
@@ -132,6 +126,7 @@ function validateFile(target: FileTarget): void {
         return;
       }
       const item = parsed.data;
+      errors.push(...rowProblems(rawItem as ContentRow).map((p) => `${location} (${item.uid}): ${p}`));
 
       // uid format
       const match = UID_RE.exec(item.uid);

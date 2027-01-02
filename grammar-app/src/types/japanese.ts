@@ -11,12 +11,14 @@ export interface GrammarItem extends StudyItem {
   explanation: string;
   summary?: string;
   details?: string;
+  /** A short extra remark, shown after the explanation. */
+  note?: string;
   tags?: string[];
   examples?: Array<{
     jp: string;
     en: string;
   }>;
-  /** N5 and N4: hand-written quiz questions, each an example with its 【answer】 marked (scripts/add-grammar-quiz.ts). */
+  /** Hand-written quiz questions (N5, N4, and N3–N1 points that cannot make their own), each an example with its 【answer】 marked (scripts/add-grammar-quiz.ts). */
   quiz?: Array<{ sentence: string; wrong: string[] }>;
 }
 

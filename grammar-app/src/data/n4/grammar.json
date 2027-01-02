@@ -16,7 +16,7 @@
         },
         {
           "jp": "昨日、財布をなくしたんです。",
-          "en": "It's that I lost my wallet yesterday."
+          "en": "I lost my wallet yesterday, you see."
         },
         {
           "jp": "この漢字の読み方が分からないんですが…。",
@@ -928,7 +928,7 @@
       "section": "grammar",
       "lesson": 4,
       "title": "または",
-      "structure": "N1 または N2 ／ S1。または、S2。",
+      "structure": "A または B ／ S1。または、S2。",
       "meaning": "\"Or\": offers a choice between alternatives.",
       "explanation": "または is the formal \"or\" found in instructions, forms and announcements. In everyday speech か or それか is more common: 電話かメール.",
       "examples": [
@@ -1480,7 +1480,7 @@
       "section": "grammar",
       "lesson": 6,
       "title": "やっと",
-      "structure": "やっと + V（past, or ている／た-form)",
+      "structure": "やっと + V（past, or ている／た-form）",
       "meaning": "\"At last\", \"finally\": something you waited for or worked for happens.",
       "explanation": "やっと carries relief after waiting or effort. It goes with things you wanted. For a bad result after a long time, とうとう is more natural.",
       "examples": [
@@ -2952,7 +2952,7 @@
       "section": "grammar",
       "lesson": 12,
       "title": "〜という N",
-      "structure": "N1 という N2 ／ plain form + という N",
+      "structure": "A という B ／ plain form + という N",
       "meaning": "\"An N called…\", \"the N that…\": names something the listener may not know, or gives the content of a noun.",
       "explanation": "Use 〜という N when introducing a name the listener might not know: 森という人 (a person called Mori), 「さくら」という店. With a clause, という links content to nouns like 話, ニュース, 意見: 雪が降るという話.",
       "examples": [

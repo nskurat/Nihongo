@@ -17,8 +17,8 @@ if (typeof window !== 'undefined' && 'scrollRestoration' in window.history) {
 /**
  * Saves window scroll per history entry (`location.key`) while the page is shown and, on a
  * Back/Forward (POP) into that entry, restores it once `ready` (content rendered).
- * Used by the lesson sections and /search (03-ux §7.1). `scrollTopOnPush` scrolls a fresh
- * (PUSH) entry to the top; REPLACE (typing, filters) leaves scroll alone.
+ * Used by every page (03-ux §7.1). `scrollTopOnPush` scrolls a fresh (PUSH) entry to the top; a
+ * `?focus=` item is scrolled to after that (useFocusItem). REPLACE (typing, filters) leaves scroll alone.
  */
 export function useScrollRestore(ready: boolean, { scrollTopOnPush = false } = {}): void {
   const { key } = useLocation();
@@ -45,8 +45,8 @@ export function useScrollRestore(ready: boolean, { scrollTopOnPush = false } = {
   useEffect(() => {
     if (!ready) return;
     if (navType === 'POP') {
-      const y = positions.get(key);
-      if (y !== undefined) window.scrollTo(0, y);
+      // An entry that was never scrolled was left at the top.
+      window.scrollTo(0, positions.get(key) ?? 0);
     } else if (navType === 'PUSH' && scrollTopOnPush) {
       window.scrollTo(0, 0);
     }

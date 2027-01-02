@@ -4,6 +4,8 @@ import { Link } from 'react-router-dom';
 import { NEW_PER_SESSION } from '../../services/progress/session';
 import type { Grade } from '../../services/progress/srs';
 import { FOCUS, LINK_BUTTON, PANEL, plural, PRIMARY, SECONDARY } from '../practiceStyles';
+import { useScrollRestore } from '../useScrollRestore';
+import { useTapGuard } from '../useTapGuard';
 import Flashcard from './Flashcard';
 import type { StudyDeck } from './loadDeck';
 import { useFlashcards } from './useFlashcards';
@@ -25,14 +27,20 @@ interface StudySessionProps {
   showSource?: boolean;
   /** Shown when the deck has no cards and nothing in it was ever studied. */
   empty: ReactNode;
+  /** Heading once every card is answered; the number of cards unless given. */
+  doneTitle?: string;
+  /** Where to go from the end, before the way back. The first is the main button when no new cards are left. */
+  next?: Array<{ to: string; label: string }>;
 }
 
 /** The flashcard screen: one card at a time, then a summary. Mount it once per deck. */
-export default function StudySession({ load, title, back, showSource = false, empty }: StudySessionProps) {
+export default function StudySession({ load, title, back, showSource = false, empty, doneTitle, next = [] }: StudySessionProps) {
   const s = useFlashcards(load);
+  useScrollRestore(true, { scrollTopOnPush: true });
   const { item, grade, undo } = s;
   const [revealedTurn, setRevealedTurn] = useState<number | null>(null);
   const revealed = revealedTurn === s.turn;
+  const guard = useTapGuard(s.loading ? null : s.turn, revealed);
   const panelRef = useRef<HTMLDivElement>(null);
   /** Set by every action that changes the panel, so opening the page never moves focus. */
   const moveFocus = useRef(false);
@@ -52,6 +60,7 @@ export default function StudySession({ load, title, back, showSource = false, em
     void action();
   };
 
+  const isEmpty = s.deckSize === 0 && s.nextDueIn === null;
   const grades = s.isNew ? GRADES : GRADES.filter((g) => g.grade !== 'easy');
 
   useEffect(() => {
@@ -100,6 +109,12 @@ export default function StudySession({ load, title, back, showSource = false, em
         )}
       </div>
 
+      {item && (
+        <div aria-hidden="true" className="h-1 rounded-full bg-slate-200 overflow-hidden">
+          <div className="h-full bg-emerald-700 transition-[width]" style={{ width: `${(s.doneCount / s.total) * 100}%` }} />
+        </div>
+      )}
+
       {s.saveFailed && (
         <p role="alert" className="p-3 rounded-lg border border-amber-300 bg-amber-50 text-sm text-amber-900">
           Your progress is not being saved: this browser's storage is full or blocked. You can keep studying,
@@ -125,7 +140,7 @@ export default function StudySession({ load, title, back, showSource = false, em
             <Flashcard item={item} revealed={revealed} hasTwin={s.hasTwin} showSource={showSource} />
           </div>
           <div className="flex justify-end min-h-11">{undoButton}</div>
-          <div className="sticky bottom-0 -mx-4 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-slate-50 md:static">
+          <div {...guard} className="sticky bottom-0 -mx-4 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-slate-50 md:static">
             {revealed ? (
               <div className={`grid gap-2 ${grades.length === 3 ? 'grid-cols-3' : 'grid-cols-2'}`}>
                 {grades.map((g) => (
@@ -148,16 +163,22 @@ export default function StudySession({ load, title, back, showSource = false, em
 
       {!s.loading && !s.error && !item && (
         <>
-          <div ref={panelRef} tabIndex={-1} className={PANEL}>
-            {s.deckSize === 0 && s.nextDueIn === null ? empty : <SessionEnd {...s} />}
+          <div {...guard} ref={panelRef} tabIndex={-1} className={PANEL}>
+            {isEmpty ? empty : <SessionEnd {...s} title={doneTitle} />}
           </div>
           <div className="flex justify-end min-h-11">{undoButton}</div>
-          <div className="flex flex-col gap-2 pb-4">
+          <div {...guard} className="flex flex-col gap-2 pb-4">
             {s.newLeft > 0 && (
               <button type="button" onClick={() => act(s.startNext)} className={PRIMARY}>
                 Study {plural(Math.min(NEW_PER_SESSION, s.newLeft), 'more new card')}
               </button>
             )}
+            {!isEmpty &&
+              next.map(({ to, label }, i) => (
+                <Link key={to} to={to} className={`${LINK_BUTTON} ${i === 0 && s.newLeft === 0 ? PRIMARY : SECONDARY}`}>
+                  {label}
+                </Link>
+              ))}
             <Link to={back.to} className={`${LINK_BUTTON} ${SECONDARY}`}>
               Back to {back.label}
             </Link>
@@ -169,17 +190,19 @@ export default function StudySession({ load, title, back, showSource = false, em
 }
 
 function SessionEnd({
+  title,
   doneCount,
   dueTomorrow,
   nextDueIn,
-}: Pick<ReturnType<typeof useFlashcards>, 'doneCount' | 'dueTomorrow' | 'nextDueIn'>) {
+}: Pick<ReturnType<typeof useFlashcards>, 'doneCount' | 'dueTomorrow' | 'nextDueIn'> & { title?: string }) {
   const next =
     nextDueIn === null ? null : nextDueIn <= 1 ? 'Next review: tomorrow.' : `Next review: in ${nextDueIn} days.`;
   return (
     <>
       <p className="text-2xl font-extrabold text-slate-800">
-        {doneCount > 0 ? `${plural(doneCount, 'card')} done` : 'Nothing to review today'}
+        {doneCount === 0 ? 'Nothing to review today' : (title ?? `${plural(doneCount, 'card')} done`)}
       </p>
+      {title && doneCount > 0 && <p className="mt-2 text-slate-600">{plural(doneCount, 'card')} done</p>}
       <p className="mt-2 text-slate-600">
         {dueTomorrow > 0 ? `${dueTomorrow} to see again tomorrow.` : next}
       </p>

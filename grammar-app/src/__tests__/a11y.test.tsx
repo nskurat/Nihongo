@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from '../App';
@@ -12,6 +12,9 @@ import { setSearchSource } from '../services/search/SearchSource';
 import { FixtureSearchSource } from '../features/search/__fixtures__/FixtureSearchSource';
 import type { ReadingPracticeData } from '../types/ai';
 import { DATA_SOURCES } from '../utils/sources';
+
+// These tests click faster than anyone taps; the guard has its own test (features/__tests__/tapGuard.test.tsx).
+vi.mock('../features/useTapGuard', () => ({ useTapGuard: () => ({}) }));
 
 /**
  * The accessibility gate (Phase 7): axe-core over every page and dialog, plus the
@@ -67,13 +70,13 @@ describe('axe: pages', () => {
 
   it('Reading Studio has no violations', async () => {
     renderWithRouter(<App />, { route: '/n5/reading/1' });
-    await screen.findByText('No N5 passage yet');
+    await screen.findByText('No N5 story yet');
     expect(await axeViolations()).toEqual([]);
   });
 
   it('the Story Library, empty and with a story, has no violations', async () => {
     renderWithRouter(<App />, { route: '/n5/reading/1?view=library' });
-    await screen.findByText('No Saved Stories Yet');
+    await screen.findByText('No saved stories yet');
     expect(await axeViolations()).toEqual([]);
   });
 
@@ -247,18 +250,18 @@ describe('keyboard and screen-reader semantics', () => {
   it('Reading views are a tablist driven by the arrow keys', async () => {
     const user = userEvent.setup();
     const { currentPath } = renderWithRouter(<App />, { route: '/n5/reading/1' });
-    const studio = await screen.findByRole('tab', { name: /Practice Studio/ });
-    const library = screen.getByRole('tab', { name: /Story Library/ });
+    const studio = await screen.findByRole('tab', { name: /New story/ });
+    const library = screen.getByRole('tab', { name: /Saved stories/ });
     expect(studio).toHaveAttribute('aria-selected', 'true');
     expect(library).toHaveAttribute('tabindex', '-1');
-    expect(screen.getByRole('tabpanel', { name: /Practice Studio/ })).toBeInTheDocument();
+    expect(screen.getByRole('tabpanel', { name: /New story/ })).toBeInTheDocument();
 
     studio.focus();
     await user.keyboard('{ArrowRight}');
     expect(library).toHaveFocus();
     expect(library).toHaveAttribute('aria-selected', 'true');
     expect(currentPath()).toBe('/n5/reading/1?view=library');
-    expect(await screen.findByRole('tabpanel', { name: /Story Library/ })).toBeInTheDocument();
+    expect(await screen.findByRole('tabpanel', { name: /Saved stories/ })).toBeInTheDocument();
 
     await user.keyboard('{Home}');
     expect(studio).toHaveFocus();

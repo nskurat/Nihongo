@@ -34,7 +34,7 @@ export default function KanjiSection({ activeLevel, activeLesson }: KanjiSection
     mnemonics,
   } = useKanji(activeLevel, activeLesson);
   const focus = useFocusItem(!loading, () => setSearchQuery(''));
-  useScrollRestore(!loading);
+  useScrollRestore(!loading, { scrollTopOnPush: true });
 
   return (
     <SectionLayout
@@ -60,7 +60,7 @@ export default function KanjiSection({ activeLevel, activeLesson }: KanjiSection
             key={item.uid}
             data-uid={item.uid}
             tabIndex={-1}
-            className={`bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden hover:border-rose-300 transition-all flex flex-col md:flex-row group scroll-mt-32 max-md:scroll-mt-60 focus:outline-none ${focusCardClass(item.uid, focus)}`}
+            className={`bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden hover:border-rose-300 transition-all flex flex-col md:flex-row group scroll-mt-32 max-md:scroll-mt-16 focus:outline-none ${focusCardClass(item.uid, focus)}`}
           >
             {/* Left Canvas - The Kanji itself */}
             <div className="bg-gradient-to-br from-rose-50 to-white md:w-48 p-6 flex flex-col items-center justify-center border-b md:border-b-0 md:border-r border-rose-100 shrink-0">
@@ -87,13 +87,13 @@ export default function KanjiSection({ activeLevel, activeLesson }: KanjiSection
                       <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1 flex items-center gap-1.5">
                         <Languages size={12} /> Onyomi
                       </div>
-                      <div className="font-semibold text-slate-700">{item.onyomi?.length ? item.onyomi.join('、') : '—'}</div>
+                      <div lang="ja" className="font-semibold text-slate-700">{item.onyomi?.length ? item.onyomi.join('、') : '—'}</div>
                     </div>
                     <div>
                       <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1 flex items-center gap-1.5">
                         <Layers size={12} /> Kunyomi
                       </div>
-                      <div className="font-semibold text-slate-700">{item.kunyomi?.length ? item.kunyomi.join('、') : '—'}</div>
+                      <div lang="ja" className="font-semibold text-slate-700">{item.kunyomi?.length ? item.kunyomi.join('、') : '—'}</div>
                     </div>
                   </div>
                   
@@ -109,8 +109,8 @@ export default function KanjiSection({ activeLevel, activeLesson }: KanjiSection
                             <span className="flex items-center gap-1">
                               <SpeakButton text={wordSpeech(ex.word, ex.reading)} label={ex.word} className="-ml-1.5" />
                               <span className="flex flex-col" lang="ja">
-                                <span className="font-bold text-slate-700">{ex.word}</span>
-                                {ex.reading && <span className="text-xs text-slate-500">{ex.reading}</span>}
+                                <span lang="ja" className="font-bold text-slate-700">{ex.word}</span>
+                                {ex.reading && <span lang="ja" className="text-sm text-slate-600">{ex.reading}</span>}
                               </span>
                             </span>
                             <span className="text-slate-500 text-xs">

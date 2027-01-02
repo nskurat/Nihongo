@@ -2944,7 +2944,7 @@
       "level": "N2",
       "section": "vocab",
       "lesson": 5,
-      "word": "引越し",
+      "word": "引っ越し",
       "reading": "ひっこし",
       "meaning": "moving (dwelling etc.), changing residence",
       "pos": "noun",
@@ -4011,7 +4011,7 @@
       "level": "N2",
       "section": "vocab",
       "lesson": 7,
-      "word": "卒直",
+      "word": "率直",
       "reading": "そっちょく",
       "meaning": "frank, candid, honest",
       "pos": "na-adjective"
@@ -9287,8 +9287,8 @@
       "level": "N2",
       "section": "vocab",
       "lesson": 15,
-      "word": "タイア",
-      "reading": "タイア",
+      "word": "タイヤ",
+      "reading": "タイヤ",
       "meaning": "tire, tyre",
       "pos": "noun"
     },
@@ -9961,7 +9961,7 @@
       "level": "N2",
       "section": "vocab",
       "lesson": 17,
-      "word": "落着く",
+      "word": "落ち着く",
       "reading": "おちつく",
       "meaning": "to calm down, to settle down",
       "pos": "verb-godan"
@@ -11823,7 +11823,7 @@
       "lesson": 20,
       "word": "佚",
       "reading": "いつ",
-      "meaning": "be lost, peace, hide, mistake, beautiful, in turn",
+      "meaning": "lost, scattered (rare; seen only in compounds)",
       "pos": "noun"
     },
     {

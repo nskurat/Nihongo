@@ -1,0 +1,806 @@
+{
+  "n4-grammar-4-10": {
+    "structure": "A または B ／ S1。または、S2。"
+  },
+  "n4-grammar-12-6": {
+    "structure": "A という B ／ plain form + という N"
+  },
+  "n3-grammar-4-4": {
+    "structure": "A（time／place）から B にかけて"
+  },
+  "n3-grammar-12-3": {
+    "structure": "A も Vば／い-adj ければ／な-adj・N なら、B も 〜"
+  },
+  "n3-grammar-22-6": {
+    "meaning": "\"A is one of the…\".",
+    "structure": "A は + B（plural idea）の一つだ"
+  },
+  "n3-grammar-23-1": {
+    "meaning": "\"A is famous for B\".",
+    "structure": "A は B で有名だ"
+  },
+  "n5-grammar-1-1": {
+    "structure": "Aは Bです",
+    "details": "| Part | Role |\n| :--- | :--- |\n| **Aは** | the topic: what the sentence is about |\n| **Bです** | what is said about it, politely |\n\nThe subject is often dropped once it is clear: asked what you do, you can answer just 学生です。"
+  },
+  "n5-grammar-1-2": {
+    "structure": "Aは Bじゃ ありません／では ありません"
+  },
+  "n5-grammar-1-5": {
+    "structure": "Aは Bです。Cも Bです。"
+  },
+  "n5-grammar-1-6": {
+    "structure": "Aの B",
+    "summary": "Aの B: B that belongs to or is part of A."
+  },
+  "n5-grammar-2-4": {
+    "meaning": "の for who owns something or what it is about; Aの alone means \"A's one\".",
+    "structure": "Aの B／Aの"
+  },
+  "n5-grammar-4-5": {
+    "structure": "A や B［など］"
+  },
+  "n5-grammar-5-3": {
+    "structure": "A と B"
+  },
+  "n5-grammar-6-5": {
+    "structure": "Aから Bまで"
+  },
+  "n5-grammar-12-3": {
+    "structure": "Aは Bより adj です"
+  },
+  "n5-grammar-12-4": {
+    "structure": "Aと Bと どちらが adj ですか …Aの ほうが adj です"
+  },
+  "n5-grammar-16-5": {
+    "structure": "Aは Bが adj"
+  },
+  "n4-grammar-6-8": {
+    "structure": "やっと + V（past, or ている／た-form）"
+  },
+  "n4-vocab-10-1": {
+    "reading": "このへん",
+    "romaji": "kono hen"
+  },
+  "n4-vocab-15-9": {
+    "reading": "まちがいでんわ",
+    "romaji": "machigaidenwa"
+  },
+  "n3-vocab-8-5": {
+    "reading": "コンピューターしつ"
+  },
+  "n3-vocab-10-53": {
+    "reading": "たかみのけんぶつ"
+  },
+  "n3-vocab-17-79": {
+    "reading": "ずっと"
+  },
+  "n3-vocab-6-4": {
+    "meaning": "(bargain) sale"
+  },
+  "n4-kanji-4-11": {
+    "meaning": "reason (in 理由)"
+  },
+  "n4-kanji-16-8": {
+    "meaning": "to produce, to give birth; product"
+  },
+  "n4-kanji-20-10": {
+    "meaning": "feeling, sense (in 残念)"
+  },
+  "n4-vocab-10-8": {
+    "exampleJp": "飛行機は午後三時に空港に到着します。",
+    "exampleEn": "The plane arrives at the airport at three in the afternoon."
+  },
+  "n1-vocab-9-8": {
+    "meaning": "dramatization (of a book, for film or stage)"
+  },
+  "n1-vocab-11-63": {
+    "meaning": "distribution (of films, rationed food)"
+  },
+  "n1-vocab-16-44": {
+    "meaning": "to follow (a road, a track), to trace"
+  },
+  "n1-vocab-17-11": {
+    "meaning": "beside, nearby; while (doing something else)"
+  },
+  "n1-vocab-27-64": {
+    "meaning": "winning a prize or place (in a contest)"
+  },
+  "n1-vocab-30-73": {
+    "meaning": "washing hung out to dry"
+  },
+  "n1-kanji-9-30": {
+    "compounds": [
+      {
+        "word": "脚色",
+        "reading": "きゃくしょく",
+        "meaning": "dramatization (of a book, for film or stage)"
+      },
+      {
+        "word": "脚本",
+        "reading": "きゃくほん",
+        "meaning": "scenario"
+      }
+    ]
+  },
+  "n1-kanji-17-23": {
+    "compounds": [
+      {
+        "word": "傍ら",
+        "reading": "かたわら",
+        "meaning": "beside, nearby; while (doing something else)"
+      }
+    ]
+  },
+  "n1-kanji-4-27": {
+    "compounds": [
+      {
+        "word": "弾力",
+        "reading": "だんりょく",
+        "meaning": "elasticity, flexibility"
+      },
+      {
+        "word": "弾く",
+        "reading": "はじく",
+        "meaning": "to flip, to flick; to repel"
+      },
+      {
+        "word": "弾む",
+        "reading": "はずむ",
+        "meaning": "to bounce, to be encouraged, to splurge on"
+      },
+      {
+        "word": "爆弾",
+        "reading": "ばくだん",
+        "meaning": "bomb"
+      }
+    ]
+  },
+  "n3-vocab-23-104": {
+    "word": "たま",
+    "meaning": "occasional, rare (たまに: once in a while)"
+  },
+  "n3-vocab-18-159": {
+    "meaning": "versus, against; to (in scores: 3対1)",
+    "pos": "noun"
+  },
+  "n3-vocab-23-85": {
+    "word": "なお",
+    "meaning": "still, even more; furthermore",
+    "pos": "adverb"
+  },
+  "n3-vocab-17-144": {
+    "meaning": "the end (of a period); after (much …)"
+  },
+  "n3-vocab-24-146": {
+    "meaning": "base, ingredient (e.g. soup base)"
+  },
+  "n3-vocab-18-172": {
+    "meaning": "time, occasion (〜たびに: every time)"
+  },
+  "n1-vocab-17-48": {
+    "meaning": "written by; a work (by an author)"
+  },
+  "n1-vocab-30-23": {
+    "word": "かな",
+    "meaning": "I wonder …; (literary) how …!"
+  },
+  "n1-vocab-9-74": {
+    "meaning": "to roll up (sleeves); (after a verb stem) to do non-stop, recklessly"
+  },
+  "n1-vocab-24-46": {
+    "reading": "い",
+    "meaning": "company officer (military rank)"
+  },
+  "n1-vocab-7-5": {
+    "reading": "きゃしゃ",
+    "meaning": "delicate, slender"
+  },
+  "n1-vocab-25-3": {
+    "reading": "めいはく",
+    "meaning": "obvious, clear"
+  },
+  "n1-vocab-26-8": {
+    "reading": "ゆがむ",
+    "meaning": "to warp, to be distorted"
+  },
+  "n1-vocab-12-60": {
+    "reading": "ほっそく"
+  },
+  "n2-vocab-20-5": {
+    "meaning": "lost, scattered (rare; seen only in compounds)"
+  },
+  "n1-vocab-10-17": {
+    "reading": "けん",
+    "meaning": "matter, case"
+  },
+  "n1-vocab-7-10": {
+    "reading": "こう",
+    "meaning": "the former (of two); shell; grade A"
+  },
+  "n1-vocab-9-3": {
+    "reading": "しお"
+  },
+  "n1-vocab-10-80": {
+    "reading": "ゆう",
+    "meaning": "excellent (grade)",
+    "pos": "noun"
+  },
+  "n1-vocab-32-42": {
+    "meaning": "trade, business; quotient"
+  },
+  "n1-vocab-28-15": {
+    "reading": "うまる",
+    "meaning": "to be buried, to be filled"
+  },
+  "n1-vocab-21-58": {
+    "reading": "にぶる",
+    "meaning": "to become dull, to weaken"
+  },
+  "n1-vocab-9-33": {
+    "reading": "との",
+    "meaning": "lord"
+  },
+  "n2-vocab-15-59": {
+    "word": "タイヤ",
+    "reading": "タイヤ"
+  },
+  "n2-vocab-7-28": {
+    "word": "率直"
+  },
+  "n1-vocab-14-83": {
+    "word": "アルカリ"
+  },
+  "n3-vocab-18-94": {
+    "word": "トン",
+    "meaning": "ton (unit of weight)"
+  },
+  "n3-vocab-18-106": {
+    "word": "ほぼ"
+  },
+  "n3-vocab-12-77": {
+    "word": "曇り"
+  },
+  "n1-vocab-16-13": {
+    "word": "偽物",
+    "reading": "にせもの"
+  },
+  "n2-vocab-5-45": {
+    "word": "引っ越し"
+  },
+  "n2-vocab-17-3": {
+    "word": "落ち着く"
+  },
+  "n4-vocab-11-38": {
+    "word": "看護師",
+    "reading": "かんごし",
+    "meaning": "nurse"
+  },
+  "n3-vocab-12-76": {
+    "meaning": "horse"
+  },
+  "n3-vocab-12-59": {
+    "meaning": "plum, plum tree"
+  },
+  "n3-vocab-12-117": {
+    "meaning": "shadow, silhouette"
+  },
+  "n3-vocab-12-124": {
+    "meaning": "shade; behind, out of sight"
+  },
+  "n3-vocab-18-26": {
+    "exampleEn": "It's not a serious injury, so please don't worry."
+  },
+  "n3-vocab-5-13": {
+    "exampleEn": "Nothing beats a hot pot on a cold winter's day."
+  },
+  "n3-vocab-1-86": {
+    "exampleEn": "Nuclear families have been increasing in Japan in recent years."
+  },
+  "n3-vocab-9-88": {
+    "exampleJp": "文末に「。」をつけてください。",
+    "exampleEn": "Please put a 。 at the end of the sentence."
+  },
+  "n4-vocab-1-16": {
+    "meaning": "reserve, restraint"
+  },
+  "n4-vocab-1-21": {
+    "meaning": "attendance"
+  },
+  "n4-vocab-1-26": {
+    "meaning": "discussion, consultation"
+  },
+  "n4-vocab-3-20": {
+    "meaning": "life, living"
+  },
+  "n4-vocab-3-21": {
+    "meaning": "exercise"
+  },
+  "n4-vocab-3-22": {
+    "meaning": "meal"
+  },
+  "n4-vocab-4-20": {
+    "meaning": "breakdown"
+  },
+  "n4-vocab-6-21": {
+    "meaning": "check"
+  },
+  "n4-vocab-6-35": {
+    "meaning": "preparation"
+  },
+  "n4-vocab-7-26": {
+    "meaning": "entering a school or university"
+  },
+  "n4-vocab-7-27": {
+    "meaning": "plan"
+  },
+  "n4-vocab-10-25": {
+    "meaning": "driving"
+  },
+  "n4-vocab-10-34": {
+    "meaning": "departure"
+  },
+  "n4-vocab-11-18": {
+    "meaning": "leaving hospital"
+  },
+  "n4-vocab-11-35": {
+    "meaning": "going into hospital, hospitalisation"
+  },
+  "n4-vocab-19-22": {
+    "meaning": "export"
+  },
+  "n4-vocab-19-29": {
+    "meaning": "production"
+  },
+  "n4-vocab-19-37": {
+    "meaning": "broadcast"
+  },
+  "n4-vocab-22-18": {
+    "meaning": "invitation"
+  },
+  "n4-vocab-22-21": {
+    "meaning": "quarrel, fight"
+  },
+  "n4-vocab-23-15": {
+    "meaning": "care, looking after"
+  },
+  "n4-vocab-24-17": {
+    "meaning": "greeting"
+  },
+  "n4-vocab-24-19": {
+    "meaning": "consent, agreement"
+  },
+  "n4-vocab-24-27": {
+    "meaning": "guidance, showing around"
+  },
+  "n5-vocab-6-46": {
+    "meaning": "study"
+  },
+  "n5-vocab-13-10": {
+    "meaning": "walk, stroll"
+  },
+  "n5-vocab-14-26": {
+    "meaning": "copy"
+  },
+  "n5-vocab-18-13": {
+    "meaning": "practice"
+  },
+  "n5-vocab-19-16": {
+    "meaning": "cleaning"
+  },
+  "n3-kanji-18-4": {
+    "meaning": "store up, save, accumulate"
+  },
+  "n3-kanji-22-6": {
+    "meaning": "leak, escape"
+  },
+  "n3-kanji-11-7": {
+    "meaning": "land"
+  },
+  "n3-kanji-21-5": {
+    "meaning": "crumble, collapse"
+  },
+  "n3-kanji-18-1": {
+    "meaning": "by chance, even number",
+    "compounds": [
+      {
+        "word": "偶然",
+        "reading": "ぐうぜん",
+        "meaning": "(by) chance, unexpectedly"
+      },
+      {
+        "word": "偶",
+        "reading": "たま",
+        "meaning": "occasional, rare (usually written たま)"
+      },
+      {
+        "word": "偶々",
+        "reading": "たまたま",
+        "meaning": "unexpectedly, accidentally, by chance"
+      },
+      {
+        "word": "偶数",
+        "reading": "ぐうすう",
+        "meaning": "even number"
+      }
+    ]
+  },
+  "n3-kanji-20-2": {
+    "meaning": "approve, praise"
+  },
+  "n3-kanji-16-3": {
+    "meaning": "play music"
+  },
+  "n3-kanji-14-2": {
+    "meaning": "suitable"
+  },
+  "n2-kanji-10-1": {
+    "meaning": "occupy, tell fortunes"
+  },
+  "n2-kanji-15-4": {
+    "meaning": "space, heaven; eaves"
+  },
+  "n3-kanji-18-7": {
+    "compounds": [
+      {
+        "word": "反対",
+        "reading": "はんたい",
+        "meaning": "oppose, opposition, resistance"
+      },
+      {
+        "word": "絶対",
+        "reading": "ぜったい",
+        "meaning": "definitely, without fail, absoluteness"
+      },
+      {
+        "word": "対",
+        "reading": "たい",
+        "meaning": "versus, against; to (in scores: 3対1)"
+      },
+      {
+        "word": "対象",
+        "reading": "たいしょう",
+        "meaning": "target; object (of worship, study, etc.); subject (i.e., of taxation)"
+      }
+    ]
+  },
+  "n2-kanji-14-6": {
+    "compounds": [
+      {
+        "word": "著す",
+        "reading": "あらわす",
+        "meaning": "to write, to publish"
+      },
+      {
+        "word": "著者",
+        "reading": "ちょしゃ",
+        "meaning": "author, writer"
+      },
+      {
+        "word": "著",
+        "reading": "ちょ",
+        "meaning": "written by; a work (by an author)"
+      },
+      {
+        "word": "著書",
+        "reading": "ちょしょ",
+        "meaning": "literary work, book"
+      }
+    ]
+  },
+  "n3-kanji-9-9": {
+    "compounds": [
+      {
+        "word": "末",
+        "reading": "すえ",
+        "meaning": "the end (of a period); after (much …)"
+      },
+      {
+        "word": "粗末",
+        "reading": "そまつ",
+        "meaning": "humble, miserable, crude"
+      },
+      {
+        "word": "結末",
+        "reading": "けつまつ",
+        "meaning": "ending"
+      }
+    ]
+  },
+  "n1-kanji-30-29": {
+    "compounds": [
+      {
+        "word": "哉",
+        "reading": "かな",
+        "meaning": "I wonder …; (literary) how …!"
+      }
+    ]
+  },
+  "n1-kanji-24-19": {
+    "compounds": [
+      {
+        "word": "尉",
+        "reading": "い",
+        "meaning": "company officer (military rank)"
+      }
+    ]
+  },
+  "n1-kanji-7-28": {
+    "compounds": [
+      {
+        "word": "華奢",
+        "reading": "きゃしゃ",
+        "meaning": "delicate, slender"
+      },
+      {
+        "word": "華美",
+        "reading": "かび",
+        "meaning": "pomp, splendor, gaudiness"
+      },
+      {
+        "word": "華やか",
+        "reading": "はなやか",
+        "meaning": "brilliant, gorgeous, florid"
+      },
+      {
+        "word": "華々しい",
+        "reading": "はなばなしい",
+        "meaning": "brilliant, magnificent, spectacular"
+      }
+    ]
+  },
+  "n1-kanji-7-20": {
+    "compounds": [
+      {
+        "word": "甲",
+        "reading": "こう",
+        "meaning": "the former (of two); shell; grade A"
+      }
+    ]
+  },
+  "n1-kanji-9-31": {
+    "compounds": [
+      {
+        "word": "潮",
+        "reading": "しお",
+        "meaning": "tide"
+      }
+    ]
+  },
+  "n2-kanji-18-8": {
+    "compounds": [
+      {
+        "word": "埋める",
+        "reading": "うめる",
+        "meaning": "to bury, to fill up, to fill (a seat, a vacant position)"
+      },
+      {
+        "word": "埋蔵",
+        "reading": "まいぞう",
+        "meaning": "buried property, treasure trove"
+      },
+      {
+        "word": "埋まる",
+        "reading": "うまる",
+        "meaning": "to be buried, to be filled"
+      },
+      {
+        "word": "埋め込む",
+        "reading": "うめこむ",
+        "meaning": "to embed, implant"
+      }
+    ]
+  },
+  "n2-kanji-24-10": {
+    "compounds": [
+      {
+        "word": "鈍い",
+        "reading": "にぶい",
+        "meaning": "dull (e.g., a knife), thickheaded, slow (opposite of fast), stupid"
+      },
+      {
+        "word": "鈍い",
+        "reading": "のろい",
+        "meaning": "dull (e.g., a knife), slow (opposite of fast), stupid"
+      },
+      {
+        "word": "鈍感",
+        "reading": "どんかん",
+        "meaning": "thickheadedness, stolidity"
+      },
+      {
+        "word": "鈍る",
+        "reading": "にぶる",
+        "meaning": "to become dull, to weaken"
+      }
+    ]
+  },
+  "n2-kanji-20-3": {
+    "compounds": [
+      {
+        "word": "殿",
+        "reading": "との",
+        "meaning": "lord"
+      },
+      {
+        "word": "宮殿",
+        "reading": "きゅうでん",
+        "meaning": "palace"
+      },
+      {
+        "word": "神殿",
+        "reading": "しんでん",
+        "meaning": "temple, sacred place"
+      },
+      {
+        "word": "沈殿",
+        "reading": "ちんでん",
+        "meaning": "precipitation, deposition, settlement"
+      }
+    ]
+  },
+  "n3-kanji-12-11": {
+    "compounds": [
+      {
+        "word": "跡",
+        "reading": "あと",
+        "meaning": "trace; remains; scar"
+      },
+      {
+        "word": "足跡",
+        "reading": "あしあと",
+        "meaning": "footprint"
+      }
+    ]
+  },
+  "n2-kanji-5-4": {
+    "compounds": [
+      {
+        "word": "含める",
+        "reading": "ふくめる",
+        "meaning": "to include, to instruct, to make one understand"
+      },
+      {
+        "word": "含む",
+        "reading": "ふくむ",
+        "meaning": "to contain, to include"
+      },
+      {
+        "word": "含有",
+        "reading": "がんゆう",
+        "meaning": "containing (an ingredient)"
+      }
+    ]
+  },
+  "n2-kanji-6-10": {
+    "compounds": [
+      {
+        "word": "旧",
+        "reading": "きゅう",
+        "meaning": "ex-"
+      },
+      {
+        "word": "旧知",
+        "reading": "きゅうち",
+        "meaning": "old friend, old friendship"
+      },
+      {
+        "word": "旧式",
+        "reading": "きゅうしき",
+        "meaning": "old type, old style"
+      },
+      {
+        "word": "復旧",
+        "reading": "ふっきゅう",
+        "meaning": "restoration, restitution, rehabilitation"
+      }
+    ]
+  },
+  "n5-kanji-23-4": {
+    "compounds": [
+      {
+        "word": "南",
+        "reading": "みなみ",
+        "meaning": "south"
+      },
+      {
+        "word": "南アメリカ",
+        "reading": "みなみアメリカ",
+        "meaning": "South America"
+      },
+      {
+        "word": "東南アジア",
+        "reading": "とうなんアジア",
+        "meaning": "South East Asia"
+      }
+    ]
+  },
+  "n3-grammar-21-4": {
+    "examples": [
+      {
+        "jp": "家族で話し合って、引っ越すことに決めた。",
+        "en": "We talked it over as a family and decided to move."
+      },
+      {
+        "jp": "困ったときは、お互いに助け合いましょう。",
+        "en": "Let's help each other in times of trouble."
+      }
+    ]
+  },
+  "n3-grammar-18-6": {
+    "examples": [
+      {
+        "jp": "この絵は写真のように見える。",
+        "en": "This painting looks like a photograph."
+      },
+      {
+        "jp": "彼は何も知らないように見える。",
+        "en": "He looks as if he doesn't know anything."
+      }
+    ]
+  },
+  "n3-grammar-3-8": {
+    "examples": [
+      {
+        "jp": "確かに彼は頭がいいが、少し冷たいところがある。",
+        "en": "He's certainly clever, but he can be a bit cold."
+      },
+      {
+        "jp": "確かに値段は高いけど、質はとてもいい。",
+        "en": "It's true that it's expensive, but the quality is very good."
+      }
+    ]
+  },
+  "n3-grammar-13-7": {
+    "examples": [
+      {
+        "jp": "「エコ」というのは、環境にやさしいという意味です。",
+        "en": "\"Eco\" means environmentally friendly."
+      },
+      {
+        "jp": "「積読」というのは、買った本を読まないで置いておくことだ。",
+        "en": "“Tsundoku” means leaving the books you've bought unread."
+      }
+    ]
+  },
+  "n1-grammar-31-4": {
+    "examples": [
+      {
+        "jp": "あの彼が会社の社長になるとは。",
+        "en": "To think that he of all people would become company president!"
+      },
+      {
+        "jp": "こんな所で昔の友達に会うとは。",
+        "en": "Fancy meeting an old friend in a place like this!"
+      }
+    ]
+  },
+  "n2-grammar-26-2": {
+    "examples": [
+      {
+        "jp": "引っ越しの準備やら仕事やらで、毎日忙しい。",
+        "en": "What with preparing to move and work and so on, I'm busy every day."
+      },
+      {
+        "jp": "合格の知らせを聞いて、うれしいやらびっくりするやらで、言葉が出なかった。",
+        "en": "When I heard I'd passed, I was so happy and surprised I couldn't speak."
+      }
+    ]
+  },
+  "n4-grammar-1-1": {
+    "examples": [
+      {
+        "jp": "ケンさん、元気がないですね。どうしたんですか。",
+        "en": "Ken, you look down. What's wrong?"
+      },
+      {
+        "jp": "昨日、財布をなくしたんです。",
+        "en": "I lost my wallet yesterday, you see."
+      },
+      {
+        "jp": "この漢字の読み方が分からないんですが…。",
+        "en": "I don't know how to read this kanji, so…"
+      }
+    ]
+  }
+}

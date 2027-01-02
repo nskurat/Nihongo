@@ -3,7 +3,7 @@ import { Eye, EyeOff, GraduationCap, Bot, Layers, ListChecks } from 'lucide-reac
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { getActiveProviderId, getProvider, getStoredApiKey } from '../../services/ai/registry';
 import { LevelType, SectionType } from '../../types/japanese';
-import { DEFAULT_LAST_LESSON, useAppStore } from '../../store/useAppStore';
+import { DEFAULT_LAST_LESSON, startLesson, useAppStore } from '../../store/useAppStore';
 import { useAiUiStore } from '../../store/useAiStore';
 import { parseLevel, getDefaultLesson, clampLessonForLevel, isSectionAvailable } from '../../utils/levels';
 import { SECTIONS } from '../../utils/sections';
@@ -51,11 +51,13 @@ export default function Header() {
 
   // On these pages there is no lesson in the path: the last visited lesson stands in (its level
   // is the ranking level the badge shows, and the pills/tabs navigate relative to it).
-  const activeLevel: LevelType = outsideLessons ? lastLesson.level : parseLevel(rawLevel);
+  // For a new visitor that is N5, except on /search, which ranks for the stored level and says so.
+  const standIn = onSearch ? lastLesson : startLesson(lastLesson);
+  const activeLevel: LevelType = outsideLessons ? standIn.level : parseLevel(rawLevel);
   const activeSection: SectionType = outsideLessons
-    ? lastLesson.section
+    ? standIn.section
     : ((LESSON_SECTIONS.includes(rawSection) ? rawSection : 'grammar') as SectionType);
-  const activeLesson = outsideLessons ? String(lastLesson.lesson) : rawLesson || String(getDefaultLesson(activeLevel));
+  const activeLesson = outsideLessons ? String(standIn.lesson) : rawLesson || String(getDefaultLesson(activeLevel));
   const isLessonRoute = !outsideLessons && /^n[1-5]$/i.test(rawLevel ?? '') && LESSON_SECTIONS.includes(rawSection);
 
   useEffect(() => {
@@ -113,9 +115,12 @@ export default function Header() {
   };
 
   return (
-    // A card needs the whole phone screen; the page has its own way back.
+    // A card needs the whole phone screen; the page has its own way back. Elsewhere phones keep only
+    // the section tabs while scrolling: the negative offset is the height of the rows above them.
     <header
-      className={`bg-indigo-600 text-white shadow-lg sticky top-0 z-20 transition-all ${onDeck || onReview || onCustomQuiz ? 'max-md:hidden' : ''}`}
+      className={`bg-indigo-600 text-white shadow-lg sticky top-0 z-20 ${
+        onDeck || onReview || onCustomQuiz ? 'max-md:hidden' : ''
+      } ${onSearch ? '' : 'max-md:-top-[11.125rem] max-md:has-[:focus-visible]:top-0'}`}
     >
       {/* Top Banner */}
       <div
@@ -135,10 +140,10 @@ export default function Header() {
                 <GraduationCap size={24} className="text-indigo-100" />
               </div>
               <div>
-                <h1 className="text-xl font-bold tracking-tight flex items-center gap-2">
+                <h1 className="text-xl max-[379px]:text-base font-bold tracking-tight whitespace-nowrap flex items-center gap-2">
                   Japanese Study Guide{' '}
                   {!noLevel && (
-                    <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-500 border border-indigo-400/80">{activeLevel}</span>
+                    <span className="max-md:hidden text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-500 border border-indigo-400/80">{activeLevel}</span>
                   )}
                 </h1>
                 <p className="text-indigo-200 text-xs font-medium max-md:hidden">
@@ -222,16 +227,21 @@ export default function Header() {
             className="flex items-center gap-2 bg-indigo-500 hover:bg-indigo-700 transition-colors px-3 max-[379px]:px-2 py-1.5 max-md:min-h-10 rounded-full text-xs font-medium border border-indigo-400 shadow-sm cursor-pointer"
           >
             {showTranslations ? <EyeOff size={14} aria-hidden="true" /> : <Eye size={14} aria-hidden="true" />}
-            <span><span className="max-md:hidden">{showTranslations ? 'Hide ' : 'Show '}</span>English</span>
+            <span>
+              {showTranslations ? 'Hide ' : 'Show '}
+              <span className="md:hidden">EN</span>
+              <span className="max-md:hidden">English</span>
+            </span>
           </button>
         </div>
       </div>
 
       {/* Sub-Header Section Navigation Tabs */}
       <div className="max-w-6xl mx-auto px-4 flex items-center gap-3">
+        {/* pr-px: Safari rounds the scrolling edge to a whole pixel, which would trim the last tab. */}
         <nav
           aria-label="Sections"
-          className={`flex gap-1 overflow-x-auto scrollbar-none min-w-0 ${onSearch ? 'max-md:hidden' : ''}`}
+          className={`flex gap-1 max-[379px]:gap-0 max-[379px]:-mx-2 overflow-x-auto scrollbar-none min-w-0 pr-px ${onSearch ? 'max-md:hidden' : ''}`}
         >
         {sections.map((sec) => {
           const Icon = sec.icon;
@@ -241,14 +251,16 @@ export default function Header() {
               key={sec.id}
               onClick={() => handleSectionChange(sec.id)}
               aria-current={isActive ? 'page' : undefined}
-              className={`flex items-center gap-2 px-5 py-2.5 font-semibold text-sm border-b-2 transition-all cursor-pointer whitespace-nowrap ${
+              className={`relative flex items-center gap-2 px-5 max-lg:px-3 max-[379px]:px-1.5 py-2.5 font-semibold text-sm max-[379px]:text-xs border-b-2 transition-all cursor-pointer whitespace-nowrap ${
                 isActive
                   ? 'border-white text-white bg-white/10 rounded-t-lg'
                   : 'border-transparent text-indigo-200 hover:text-white hover:bg-white/5 rounded-t-lg'
               }`}
             >
-              <Icon size={16} />
-              <span>{sec.label}</span>
+              <Icon size={16} aria-hidden="true" className="max-md:hidden" />
+              <span>
+                {sec.id === 'reading' ? <>Reading<span className="max-lg:sr-only"> Practice</span></> : sec.label}
+              </span>
             </button>
           );
         })}

@@ -52,6 +52,18 @@ describe('quiz setup', () => {
     expect((await main()).getByLabelText('N5, first lesson')).toHaveValue('2');
   });
 
+  it('says what the quiz will be, and takes a whole level in one press', async () => {
+    const user = userEvent.setup();
+    const { currentPath } = renderWithRouter(<App />, { route: '/quiz?ask=vocab-kanji&n5=1-10&n4=3' });
+    const page = await main();
+    expect(await page.findByRole('status')).toHaveTextContent(
+      'Up to 10 questions on vocabulary and kanji: N5 lessons 1–10, N4 lesson 3'
+    );
+    await user.click(page.getByRole('button', { name: 'All 25 lessons of N4' }));
+    expect(currentPath()).toBe('/quiz?ask=vocab-kanji&n5=1-10&n4=1-25');
+    expect(page.getByRole('status')).toHaveTextContent('N5 lessons 1–10, all of N4');
+  });
+
   it('asks as many questions as chosen', async () => {
     const meanings = 'apple bridge candle doctor engine forest garden hammer island jacket kettle ladder mirror needle orange pencil rabbit saddle ticket umbrella violin window yogurt zebra'.split(' ');
     const more = meanings.map((meaning, i) => {

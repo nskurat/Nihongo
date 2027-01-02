@@ -133,8 +133,8 @@ The random source is passed in, so tests are repeatable.
 | Reading of a word | words with kanji | 7,762 words |
 | Kanji to meaning | all kanji | 2,214 |
 | Reading of a kanji in a compound | kanji with a complete compound | 1,772 |
-| Fill in the grammar pattern | N3 to N1 points whose pattern appears word for word in an example | 323 of 391 |
-| Fill in the gap, hand-written | N5 and N4 points: one or two examples each, with wrong options chosen by hand, because a generated one is often right too (は and が). Edit `scripts/batches/grammar-quiz/`, then run `add-grammar-quiz.ts` | 297 of 298 |
+| Fill in the grammar pattern | N3 to N1 points whose pattern appears word for word in an example | 312 of 391 |
+| Fill in the gap, hand-written | N5 and N4 points: one or two examples each, with wrong options chosen by hand, because a generated one is often right too (は and が). Also N3 to N1 points that a generated question can't reach or got wrong. Edit `scripts/batches/grammar-quiz/`, then run `add-grammar-quiz.ts` | 297 of 298, and 51 of 391 |
 | Choose the verb form (て, た, ない, dictionary) | verbs with one clear group | about 1,730 |
 | Choose the adjective form (くない, かった) | い-adjectives | about 250 |
 

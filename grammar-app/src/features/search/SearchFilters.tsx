@@ -154,11 +154,11 @@ export default function SearchFilters({ state, facetCounts, functionLabel, rankL
 
       {/* Chip rows < lg (sticky under the mobile search bar) */}
       <div className="lg:hidden space-y-2 max-md:sticky max-md:top-14 max-md:z-10 max-md:-mx-4 max-md:px-4 max-md:py-2 max-md:bg-slate-50/95 max-md:backdrop-blur-sm">
-        <div role="group" aria-label={S.type} className="flex gap-1.5 overflow-x-auto scrollbar-none">
+        <div role="group" aria-label={S.type} className="relative flex gap-1.5 overflow-x-auto scrollbar-none">
           {typeButton(null, 'chip')}
           {DOC_TYPES.map((t) => typeButton(t, 'chip'))}
         </div>
-        <div role="group" aria-label={S.level} className="flex gap-1.5 overflow-x-auto scrollbar-none items-center">
+        <div role="group" aria-label={S.level} className="relative flex gap-1.5 overflow-x-auto scrollbar-none items-center">
           <ScopeToggle state={state} rankLevel={rankLevel} onChange={onChange} />
           {LEVELS.map((l) => levelButton(l, 'chip'))}
           {functionActive && <FunctionPill state={state} label={functionLabel} onChange={onChange} />}

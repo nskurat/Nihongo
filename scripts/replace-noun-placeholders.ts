@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { refuseReplay } from './lib/finishedScript';
 
 /**
  * One-time migration: renames the noun slots in grammar patterns from N1/N2/N3
@@ -11,9 +12,11 @@ import { resolve } from 'node:path';
  * uses are rewritten: N3 directly followed by a particle (N3を, N3も) or by
  * "(the object)" / "the topic". Any N1/N2 left afterwards fails the run.
  *
- * uid, level and section are never touched. Safe to re-run (a second run finds
- * nothing to replace). Pass --dry-run to print counts without writing.
+ * uid, level and section are never touched. Finished: N2 rows now name real levels, which a
+ * rerun would rewrite. Pass --dry-run to print counts without writing.
  */
+
+refuseReplay('would rewrite real JLPT level names in N2 rows');
 
 type Json = string | number | boolean | null | Json[] | { [key: string]: Json };
 

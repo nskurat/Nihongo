@@ -41,7 +41,7 @@ export default class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBo
     if (!error) return this.props.children;
 
     return (
-      <div role="alert" className="max-w-xl mx-auto my-12 p-8 bg-white rounded-xl border border-dashed border-red-300 text-center space-y-3">
+      <div role="alert" className="max-w-xl mx-4 sm:mx-auto my-12 p-8 bg-white rounded-xl border border-dashed border-red-300 text-center space-y-3">
         <h2 className="text-lg font-bold text-red-700">Something went wrong</h2>
         <p className="text-sm text-slate-600">
           This part of the page hit an unexpected error. Your saved stories, AI results and settings are untouched.

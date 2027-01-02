@@ -1,20 +1,7 @@
 import { LevelType, SectionType } from '../types/japanese';
+import { LESSON_RANGES } from './lessonRanges';
 
-interface LessonRange {
-  min: number;
-  max: number;
-  default: number;
-}
-
-// Every level numbers its lessons independently from 1.
-// Exported as the single source of truth for scripts/validate-content.ts.
-export const LESSON_RANGES: Record<LevelType, LessonRange> = {
-  N5: { min: 1, max: 25, default: 1 },
-  N4: { min: 1, max: 25, default: 1 },
-  N3: { min: 1, max: 24, default: 1 },
-  N2: { min: 1, max: 26, default: 1 },
-  N1: { min: 1, max: 32, default: 1 },
-};
+export { LESSON_RANGES };
 
 const ALL_SECTIONS: SectionType[] = ['grammar', 'vocab', 'kanji', 'reading'];
 

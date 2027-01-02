@@ -9,6 +9,9 @@ import { DEFAULT_LAST_LESSON, useAppStore } from '../../../store/useAppStore';
 import { FIXTURE_CONTENT, restoreContentSource, serveFixtureContent } from '../../../test/fixtures';
 import { renderWithRouter } from '../../../test/renderWithRouter';
 
+// These tests click faster than anyone taps; the guard has its own test (features/__tests__/tapGuard.test.tsx).
+vi.mock('../../useTapGuard', () => ({ useTapGuard: () => ({}) }));
+
 const N4_WORD = {
   uid: 'n4-vocab-2-1', level: 'N4' as const, section: 'vocab' as const, lesson: 2,
   word: '地震', reading: 'じしん', meaning: 'earthquake',
@@ -55,7 +58,9 @@ describe('review', () => {
     expect(screen.getByText('Next review: tomorrow.')).toBeInTheDocument();
     expect(await screen.findByRole('link', { name: 'Review' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /more new/ })).not.toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Back to N5 Lesson 1' })).toHaveAttribute('href', '/n5/vocab/1');
+    expect(screen.getByText('All done for today')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Continue N5 Vocabulary, Lesson 1' })).toHaveAttribute('href', '/n5/vocab/1');
+    expect(screen.getByRole('link', { name: 'Back to Home' })).toHaveAttribute('href', '/');
   });
 
   it('mixes words and kanji', async () => {
@@ -81,6 +86,8 @@ describe('review', () => {
   it('explains itself when nothing was ever studied', async () => {
     renderWithRouter(<App />, { route: '/review' });
     expect(await screen.findByText('Nothing to review yet')).toBeInTheDocument();
+    // A new visitor starts at N5, whatever level search ranks for.
+    expect(main().getByRole('link', { name: 'Study N5 Vocabulary, Lesson 1' })).toHaveAttribute('href', '/n5/flashcards/vocab-1');
   });
 
   it('gives the next date when nothing is due', async () => {

@@ -1,4 +1,4 @@
-import { expect, expectNoSidewaysScroll, expectReadableContrast, scrollY, test } from './fixtures';
+import { doubleTap, expect, expectNoSidewaysScroll, expectReadableContrast, scrollY, tapGuardOver, test } from './fixtures';
 
 test('a quiz runs from the lesson to its result', async ({ page }) => {
   await page.goto('n5/vocab/2');
@@ -11,13 +11,20 @@ test('a quiz runs from the lesson to its result', async ({ page }) => {
     await expect(page.getByText(`Question ${n} / 10`, { exact: true })).toBeVisible();
     expect(await scrollY(page)).toBe(0);
     await expect(options).toHaveCount(4);
-    await options.nth(n % 4).click();
+    // By pointer once; the keyboard is never held up after a change.
+    if (n === 1) {
+      await tapGuardOver(page);
+      await options.nth(1).click();
+    } else await options.nth(n % 4).press('Enter');
     await expect(status).toContainText(/Correct|Not quite/);
     const next = page.getByRole('button', { name: n === 10 ? 'See result' : 'Next', exact: true });
     await expect(next).toBeInViewport({ ratio: 1 });
     await expectNoSidewaysScroll(page);
-    if (n === 1) await expectReadableContrast(page);
-    await next.click();
+    if (n === 1) {
+      await expectReadableContrast(page);
+      await tapGuardOver(page);
+      await next.click();
+    } else await next.press('Enter');
   }
   await expect(page.getByText(/^\d+ of 10 correct$/)).toBeVisible();
   await expectNoSidewaysScroll(page);
@@ -25,12 +32,32 @@ test('a quiz runs from the lesson to its result', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Back to Lesson 2' })).toBeVisible();
 
   // Always picking by position, some of ten answers are wrong (all right: one in a million).
+  await tapGuardOver(page);
   await page.getByRole('button', { name: /^Add \d+ missed cards? to Review$/ }).click();
   await expect(page.getByText(/^\d+ missed cards? added to today's Review\.$/)).toBeVisible();
   await page.getByRole('button', { name: /^Practise / }).click();
   await expect(page.getByText(/^Practice: Question 1 \/ \d+$/)).toBeVisible();
   await page.goto('review');
   await expect(page.getByRole('button', { name: 'Show answer' })).toBeVisible();
+});
+
+test('a double tap on "Next" or "See result" presses nothing on the next screen', async ({ page }) => {
+  await page.goto('n5/quiz/vocab-2');
+  const options = page.getByRole('main').locator('ol').getByRole('button');
+  for (let n = 1; n <= 10; n++) {
+    await expect(page.getByText(`Question ${n} / 10`, { exact: true })).toBeVisible();
+    await options.first().press('Enter');
+    const next = page.getByRole('button', { name: n === 10 ? 'See result' : 'Next', exact: true });
+    await expect(next).toBeVisible();
+    await tapGuardOver(page);
+    await doubleTap(page, next, [60, 150, 250][n % 3]);
+    if (n === 10) break;
+    await expect(page.getByText(`Question ${n + 1} / 10`, { exact: true })).toBeVisible();
+    await expect(options.first()).toBeEnabled();
+    await expect(page.getByRole('status')).toBeEmpty();
+  }
+  await expect(page.getByText(/^\d+ of 10 correct$/)).toBeVisible();
+  await expect(page).toHaveURL(/\/n5\/quiz\/vocab-2$/);
 });
 
 test('a mix of levels fits a very narrow screen and large text', async ({ page }) => {

@@ -1,4 +1,4 @@
-import { expect, lessonItems, test } from './fixtures';
+import { expect, lessonItems, scrollY, test } from './fixtures';
 
 test('switches level and section', async ({ page }) => {
   await page.goto('n5/grammar/2');
@@ -9,6 +9,31 @@ test('switches level and section', async ({ page }) => {
   await page.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Kanji' }).click();
   await expect(page).toHaveURL(/\/Nihongo\/n4\/kanji\/2$/);
   await expect(page.getByText(lessonItems('n4', 'kanji', 2)[0].kanji, { exact: true }).first()).toBeVisible();
+});
+
+test('another lesson opens at its top, and Back returns to the old place', async ({ page }) => {
+  const first = (lesson: number) => page.getByText(lessonItems('n5', 'vocab', lesson)[0].meaning, { exact: true }).first();
+  await page.goto('n5/vocab/3');
+  await expect(first(3)).toBeVisible();
+  await page.getByRole('link', { name: 'Next: Lesson 4' }).scrollIntoViewIfNeeded();
+  // Positions are saved once scrolling has settled.
+  await page.waitForTimeout(300);
+  const left = await scrollY(page);
+  expect(left).toBeGreaterThan(1000);
+  await page.getByRole('link', { name: 'Next: Lesson 4' }).click();
+  await expect(page).toHaveURL(/\/Nihongo\/n5\/vocab\/4$/);
+  await expect(first(4)).toBeVisible();
+  await expect.poll(() => scrollY(page)).toBe(0);
+  await page.goBack();
+  await expect.poll(() => scrollY(page)).toBe(left);
+});
+
+test('every section tab is in view, also while scrolling', async ({ page }) => {
+  await page.goto('n5/vocab/3');
+  await expect(page.getByRole('heading', { name: 'Lesson 3', exact: true })).toBeVisible();
+  const tabs = page.getByRole('navigation', { name: 'Sections' }).getByRole('button');
+  await page.evaluate(() => window.scrollTo(0, 1500));
+  for (const tab of await tabs.all()) await expect(tab).toBeInViewport({ ratio: 1 });
 });
 
 test('global search finds a word', async ({ page }) => {

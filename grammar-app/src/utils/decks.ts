@@ -21,7 +21,7 @@ export const CUSTOM_QUIZ_PATH = '/quiz';
 
 /** null for anything that is not a quiz this level has. */
 export function parseQuizDeck(level: LevelType, raw: string | undefined): QuizDeck | null {
-  const match = /^(vocab|kanji|grammar)-([1-9]\d*)$/.exec(raw ?? '');
+  const match = /^(vocab|kanji|grammar)-([1-9]\d*)$/.exec((raw ?? '').toLowerCase());
   if (!match) return null;
   const section = match[1] as QuizSection;
   const lesson = Number(match[2]);

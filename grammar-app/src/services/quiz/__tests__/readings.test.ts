@@ -52,6 +52,13 @@ describe('wrongReadings', () => {
     expect(offered(level[0], level, [kanji('私', ['シ'], [])])).toEqual(new Set(['いぬ', 'ねこ', 'とり']));
   });
 
+  it('takes whole readings, not pieces, for a word without kana of its own', () => {
+    const level = [read('大人', 'おとな'), read('大好き', 'だいすき'), read('学生', 'がくせい'), read('練習する', 'れんしゅうする'), read('元気[な]', 'げんき[な]')];
+    expect(offered(level[0], level, [kanji('大', ['ダイ'], ['おお・きい']), kanji('人', ['ジン'], ['ひと'])])).toEqual(
+      new Set(['がくせい', 'れんしゅう', 'げんき'])
+    );
+  });
+
   it('gives up when a kanji is not known, or the level has too few words', () => {
     expect(wrongReadings(verbs[0], verbs, kanjiReadings([]), seeded())).toBeNull();
     expect(wrongReadings(verbs[0], verbs.slice(0, 3), kanjiReadings([EAT]), seeded())).toBeNull();

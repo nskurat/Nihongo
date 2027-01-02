@@ -2,6 +2,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { masuToDict } from '../grammar-app/src/services/search/keys/masuToDict';
 import { stripAnnotation } from './lib/jlptContent';
 import { findRedundant, type DedupeRow } from './lib/vocabDedupe';
+import { refuseReplay } from './lib/finishedScript';
 
 /**
  * Removes redundant vocab rows across N5–N1 — the same word taught twice, typically a
@@ -15,6 +16,8 @@ import { findRedundant, type DedupeRow } from './lib/vocabDedupe';
  * (store/aiCacheMigration.ts) can drop notes cached under shifted uids.
  * Kept rows still cover every removed word, so the other content scripts don't re-add them.
  */
+
+refuseReplay('would remove rows and shift uids in six lessons, detaching saved review progress');
 
 interface Vocab extends Record<string, unknown> {
   uid: string;

@@ -2327,6 +2327,18 @@
       "reading": "れい",
       "meaning": "zero, nought",
       "pos": "noun"
+    },
+    {
+      "uid": "n5-vocab-5-53",
+      "level": "N5",
+      "section": "vocab",
+      "lesson": 5,
+      "word": "何人",
+      "reading": "なんにん",
+      "meaning": "how many people",
+      "pos": "noun",
+      "exampleJp": "家族は何人ですか。",
+      "exampleEn": "How many people are there in your family?"
     }
   ],
   "6": [
@@ -2844,7 +2856,7 @@
       "lesson": 6,
       "word": "勉強",
       "reading": "べんきょう",
-      "meaning": "to study",
+      "meaning": "study",
       "pos": "noun",
       "suru": true
     },
@@ -3484,6 +3496,18 @@
       "reading": "バス",
       "meaning": "bus; bath; bass",
       "pos": "noun"
+    },
+    {
+      "uid": "n5-vocab-7-49",
+      "level": "N5",
+      "section": "vocab",
+      "lesson": 7,
+      "word": "何月",
+      "reading": "なんがつ",
+      "meaning": "what month",
+      "pos": "noun",
+      "exampleJp": "誕生日は何月ですか。",
+      "exampleEn": "What month is your birthday?"
     }
   ],
   "8": [
@@ -4005,6 +4029,30 @@
       "reading": "さとう",
       "meaning": "sugar",
       "pos": "noun"
+    },
+    {
+      "uid": "n5-vocab-8-47",
+      "level": "N5",
+      "section": "vocab",
+      "lesson": 8,
+      "word": "りんご",
+      "reading": "りんご",
+      "meaning": "apple",
+      "pos": "noun",
+      "exampleJp": "りんごを三つ買いました。",
+      "exampleEn": "I bought three apples."
+    },
+    {
+      "uid": "n5-vocab-8-48",
+      "level": "N5",
+      "section": "vocab",
+      "lesson": 8,
+      "word": "バナナ",
+      "reading": "バナナ",
+      "meaning": "banana",
+      "pos": "noun",
+      "exampleJp": "毎朝バナナを食べます。",
+      "exampleEn": "I eat a banana every morning."
     }
   ],
   "9": [
@@ -4426,6 +4474,30 @@
       "reading": "ふうとう",
       "meaning": "envelope",
       "pos": "noun"
+    },
+    {
+      "uid": "n5-vocab-9-36",
+      "level": "N5",
+      "section": "vocab",
+      "lesson": 9,
+      "word": "スマホ",
+      "reading": "スマホ",
+      "meaning": "smartphone",
+      "pos": "noun",
+      "exampleJp": "スマホで写真を撮ります。",
+      "exampleEn": "I take photos with my smartphone."
+    },
+    {
+      "uid": "n5-vocab-9-37",
+      "level": "N5",
+      "section": "vocab",
+      "lesson": 9,
+      "word": "インターネット",
+      "reading": "インターネット",
+      "meaning": "the internet",
+      "pos": "noun",
+      "exampleJp": "インターネットでニュースを読みます。",
+      "exampleEn": "I read the news on the internet."
     }
   ],
   "10": [
@@ -5819,7 +5891,7 @@
       "lesson": 13,
       "word": "散歩",
       "reading": "さんぽ",
-      "meaning": "to stroll",
+      "meaning": "walk, stroll",
       "pos": "noun",
       "suru": true
     },
@@ -6174,7 +6246,7 @@
       "lesson": 14,
       "word": "コピー",
       "reading": "コピー",
-      "meaning": "to copy",
+      "meaning": "copy",
       "pos": "noun",
       "suru": true
     },
@@ -6787,6 +6859,18 @@
       "reading": "はな",
       "meaning": "nose",
       "pos": "noun"
+    },
+    {
+      "uid": "n5-vocab-16-29",
+      "level": "N5",
+      "section": "vocab",
+      "lesson": 16,
+      "word": "顔",
+      "reading": "かお",
+      "meaning": "face",
+      "pos": "noun",
+      "exampleJp": "朝、顔を洗います。",
+      "exampleEn": "I wash my face in the morning."
     }
   ],
   "17": [
@@ -7204,7 +7288,7 @@
       "lesson": 18,
       "word": "練習",
       "reading": "れんしゅう",
-      "meaning": "to practice",
+      "meaning": "practice",
       "pos": "noun",
       "suru": true
     },
@@ -7462,7 +7546,7 @@
       "lesson": 19,
       "word": "掃除",
       "reading": "そうじ",
-      "meaning": "to clean, to sweep",
+      "meaning": "cleaning",
       "pos": "noun",
       "suru": true
     },
@@ -8886,6 +8970,30 @@
       "reading": "かてい",
       "meaning": "home; family",
       "pos": "noun"
+    },
+    {
+      "uid": "n5-vocab-24-26",
+      "level": "N5",
+      "section": "vocab",
+      "lesson": 24,
+      "word": "父",
+      "reading": "ちち",
+      "meaning": "(my) father",
+      "pos": "noun",
+      "exampleJp": "父は会社員です。",
+      "exampleEn": "My father is an office worker."
+    },
+    {
+      "uid": "n5-vocab-24-27",
+      "level": "N5",
+      "section": "vocab",
+      "lesson": 24,
+      "word": "母",
+      "reading": "はは",
+      "meaning": "(my) mother",
+      "pos": "noun",
+      "exampleJp": "母は料理が上手です。",
+      "exampleEn": "My mother is good at cooking."
     }
   ],
   "25": [

@@ -54,7 +54,7 @@ export default function StoryModal({ studio }: { studio: ReadingStudio }) {
           >
             <Compass size={13} />
             <span>
-              {modalStory.level === activeLevel ? 'Open in Studio' : openStoryLabel(modalStory.level, activeLevel)}
+              {openStoryLabel(modalStory.level, activeLevel)}
             </span>
           </button>
           <button

@@ -10,6 +10,8 @@ import type { LevelSpan } from '../../utils/decks';
 import { LESSON_RANGES } from '../../utils/levels';
 import { SECTIONS } from '../../utils/sections';
 import { FOCUS, PRIMARY } from '../practiceStyles';
+import { useScrollRestore } from '../useScrollRestore';
+import { NAMES } from './names';
 
 const TOGGLE = `relative flex-auto min-h-12 px-3 min-[380px]:px-5 md:px-8 rounded-xl border font-semibold text-sm cursor-pointer transition-colors ${FOCUS}`;
 const TOGGLE_ON = 'bg-emerald-50 border-emerald-700 text-emerald-900';
@@ -25,10 +27,23 @@ function noteFor({ sections, spans }: CustomQuiz): string | null {
   return null;
 }
 
+const isWhole = ({ level, from, to }: LevelSpan) => from === LESSON_RANGES[level].min && to === LESSON_RANGES[level].max;
+
+/** "Up to 20 questions on vocabulary and kanji: N5 lessons 1–10, all of N4". Short lessons can give fewer. */
+function summary({ sections, spans, count }: CustomQuiz): string {
+  const names = sections.map((s) => NAMES[s].title);
+  const asked = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : names[0];
+  const lessons = spans.map((s) =>
+    isWhole(s) ? `all of ${s.level}` : s.from === s.to ? `${s.level} lesson ${s.from}` : `${s.level} lessons ${s.from}–${s.to}`
+  );
+  return `Up to ${count} questions on ${asked}: ${lessons.join(', ')}`;
+}
+
 /** `/quiz`: choose what to ask about and which lessons, then start. The address keeps the choices. */
 export default function QuizSetupPage() {
   const navigate = useNavigate();
   const [search] = useSearchParams();
+  useScrollRestore(true, { scrollTopOnPush: true });
   const lastLesson = useAppStore((state) => state.lastLesson);
   const [quiz, setQuiz] = useState(
     () => parseCustomQuiz(search) ?? suggestQuiz(lastLesson === DEFAULT_LAST_LESSON ? null : lastLesson)
@@ -70,10 +85,9 @@ export default function QuizSetupPage() {
   return (
     <main className="max-w-xl mx-auto w-full p-4 md:py-8">
       <h2 className="text-2xl font-extrabold text-slate-900">Make a quiz</h2>
-      <p className="mt-1 text-slate-600">Questions are shared evenly between everything you choose.</p>
 
       <form
-        className="mt-6 space-y-6"
+        className="mt-4 md:mt-6 space-y-5 md:space-y-6"
         onSubmit={(e) => {
           e.preventDefault();
           if (ready) navigate(runPath(quiz));
@@ -112,7 +126,18 @@ export default function QuizSetupPage() {
                   <LessonSelect level={level} end="first" value={from} onChange={(n) => setEnd(level, 'from', n)} />
                   <span className="text-slate-600">to</span>
                   <LessonSelect level={level} end="last" value={to} onChange={(n) => setEnd(level, 'to', n)} />
-                  <span className="ml-auto text-sm text-slate-600 max-[379px]:hidden">of {LESSON_RANGES[level].max}</span>
+                  {isWhole({ level, from, to }) ? (
+                    <span className="ml-auto text-sm text-slate-600">All {LESSON_RANGES[level].max}</span>
+                  ) : (
+                    <button
+                      type="button"
+                      aria-label={`All ${LESSON_RANGES[level].max} lessons of ${level}`}
+                      onClick={() => change({ ...quiz, spans: spans.map((s) => (s.level === level ? wholeLevel(level) : s)) })}
+                      className={`ml-auto min-h-11 px-2 -mr-2 rounded-lg text-sm font-semibold text-emerald-800 underline decoration-emerald-300 underline-offset-2 hover:decoration-emerald-800 cursor-pointer ${FOCUS}`}
+                    >
+                      All {LESSON_RANGES[level].max}
+                    </button>
+                  )}
                 </li>
               ))}
             </ul>
@@ -129,11 +154,11 @@ export default function QuizSetupPage() {
               </label>
             ))}
           </div>
-          <p className="mt-2 text-sm text-slate-600">A small choice of lessons can give fewer.</p>
         </fieldset>
 
-        <div>
-          <p role="status" className={note ? 'mb-3 text-sm text-slate-700' : ''}>{note}</p>
+        {/* Stays in reach on a phone, where five levels push it off the screen. */}
+        <div className="sticky bottom-0 -mx-4 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-slate-50 border-t border-slate-200 md:static md:mx-0 md:px-0 md:pb-0 md:border-0">
+          <p role="status" className="mb-2 text-sm text-slate-700">{note ?? summary(quiz)}</p>
           <button
             type="submit"
             aria-disabled={!ready || undefined}

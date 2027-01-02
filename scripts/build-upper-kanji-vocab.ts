@@ -17,11 +17,12 @@ import {
   pickCompounds,
   splitEvenly,
 } from './lib/upper-kanji-vocab';
+import { refuseReplay } from './lib/finishedScript';
 
 /**
  * Generates grammar-app/src/data/n1/kanji.json and vocab.json from the vendored
- * JLPT lists in scripts/sources/ (Waller's N1 lists, KANJIDIC, JMdict). Offline and
- * deterministic: rerunning it on unchanged inputs rewrites identical files.
+ * JLPT lists in scripts/sources/ (Waller's N1 lists, KANJIDIC, JMdict). Offline.
+ * Finished: the files have been corrected since, so a rerun would lose those corrections.
  *
  *   npx tsx scripts/build-upper-kanji-vocab.ts --level N2|N1 [--dry-run]
  *
@@ -38,6 +39,8 @@ import {
  *
  * Vocab rows carry no example sentences: the lists have none and we don't invent them.
  */
+
+refuseReplay('would rewrite the N2/N1 files, losing parts of speech, reviewed glosses and uids');
 
 // grammar-app/src/utils/levels.ts LESSON_RANGES
 const LESSONS: Record<'N2' | 'N1', number> = { N2: 26, N1: 32 };

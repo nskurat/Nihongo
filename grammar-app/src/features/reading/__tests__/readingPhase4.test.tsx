@@ -33,7 +33,7 @@ describe('Reading Studio after Phase 4', () => {
     renderWithRouter(<App />, { route: '/n5/reading/1' });
     expect(await screen.findByRole('alert')).toHaveTextContent("Couldn't load the N5 lessons");
     // General passages still work: the generator is there
-    expect(screen.getByRole('button', { name: /Generate N5 Reading Material/ })).toBeEnabled();
+    expect(screen.getByRole('button', { name: /Write an N5 story/ })).toBeEnabled();
   });
 
   it('closes the story reader on Escape', async () => {
