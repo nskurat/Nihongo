@@ -1,6 +1,6 @@
 # Say why after a wrong grammar answer: spec
 
-Status: **proposed 2027-01-02**, waiting for the owner. Not built.
+Status: **approved by the owner 2027-01-02**. Not built yet; the owner says when.
 
 ## Why
 
@@ -32,12 +32,13 @@ Only after a **wrong** answer to a **grammar** question, in the bar at the botto
    Rejected: the one-line `summary` (the first idea in the backlog). At N3 it mostly repeats the meaning
    that is already on the screen ("〜ふりをする = pretend to…").
    Rejected: asking the AI. It costs money, needs a key and can be wrong.
-2. **Wrong answers only.** A right answer keeps the short bar, so a good run stays fast.
+2. **Wrong answers only** (owner, 2027-01-02). A right answer keeps the short bar, so a good run stays fast.
    Rejected: always showing it. A lucky guess gets no explanation; that is the price.
 3. **"You chose …" appears when the wrong option is itself a grammar point.** That is every generated
    question, which is most of N3, N2 and N1. It shows that point's meaning, remembered when the question is made.
    Hand-written questions (almost all of N5 and N4) don't get the line: their options are mostly particles
    and verb endings, and で or に has too many uses to look one up safely. Never guess it from the text.
+   Leaving the line out at N5 and N4 in this version is the owner's decision (2027-01-02); step 2 below follows it.
 4. **It sits in the bottom bar, above "Next".** Tried in the real quiz on 2027-01-02: under the options it is
    hidden behind the bar at 390 and 320 px. In the bar it is always seen; the bar grows from about 170 to
    260 px on a 390 x 664 screen for a typical text, and to 320 px for the longest. It covers some options,
@@ -73,13 +74,18 @@ Only after a **wrong** answer to a **grammar** question, in the bar at the botto
 | Every generated question of N3, N2 and N1, fixed seeds | each wrong option has a meaning; every question has an explanation |
 | Longest explanation at 390 x 664 and 320 x 568; 130% text | "Next" fully in view, no sideways scroll, readable contrast, no axe violations |
 
-## Later, not in this change
+## Step 2, after this version: why it doesn't fit, at N5 and N4
 
-- **Why each wrong option is wrong, at N5 and N4** (を here, not が). The most useful text for a beginner, but
-  about 1,000 options would need a line each, written and checked as Japanese teaching. Decide after using this version.
+Approved by the owner 2027-01-02 as the next step, in a PR of its own. A beginner's mistake is usually the
+particle or the form, not the meaning: 泊まって, 泊まり and 泊まる all mean "stay", but ことがあります needs 泊まった.
+So these options need a line on **why it doesn't fit**, such as "を would make your mother the thing being made."
+
+- About 1,000 wrong options in 334 questions, each line written by hand as Japanese teaching (`content-review`,
+  `japanese-teacher`), never by a cheaper model or from a lookup.
+- **Start with a small batch of N5 particle questions.** The owner looks at it and decides whether to go on.
+- No native speaker checks it, so a line that is not certain is left out: the rule still shows.
+- Where the lines are stored is decided in that step's own spec section, before any are written.
+
+## Later, not planned
+
 - The same "You chose" line for vocabulary and kanji.
-
-## Open: for the owner
-
-1. Explanation after wrong answers only (proposed), or after every grammar answer?
-2. Is the gap at N5 and N4 (no "You chose" line) fine for the first version?
