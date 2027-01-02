@@ -11,7 +11,8 @@ vocabulary (with verb and adjective forms at N5 and N4), kanji and grammar quizz
 each on one lesson, every lesson up to it, the whole level, or several levels.
 Ideas for later: a mix of the earlier levels in full and this level up to the lesson; forms at N3 and up; those listed at the end of the spec's "Pull requests".
 
-- **Say why after a wrong grammar answer:** spec proposed in `docs/quiz-explanations-spec.md`, waiting for the owner.
+- **Say why after a wrong grammar answer:** spec approved 2027-01-02, `docs/quiz-explanations-spec.md`; not built yet. Build it with the
+  `delivery` skill (its first use here). Then its step 2: why each wrong option doesn't fit, starting with a small batch at N5.
 
 ## Later: Beyond JLPT
 
