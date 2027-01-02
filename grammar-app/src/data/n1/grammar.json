@@ -1173,7 +1173,17 @@
         "direction-movement",
         "formal-written"
       ],
-      "details": "長い議論**を経て**、ようやく結論が出た。\n*(After a long discussion, a conclusion was finally reached.)*\nこの飛行機は香港**を経て**、シンガポールへ向かう。\n*(This plane goes to Singapore via Hong Kong.)*\n\nRead をへて. Used for places on a route, processes (審査を経て), and time (10年の歳月を経て). It's formal and common in news and biographies."
+      "details": "長い議論**を経て**、ようやく結論が出た。\n*(After a long discussion, a conclusion was finally reached.)*\nこの飛行機は香港**を経て**、シンガポールへ向かう。\n*(This plane goes to Singapore via Hong Kong.)*\n\nRead をへて. Used for places on a route, processes (審査を経て), and time (10年の歳月を経て). It's formal and common in news and biographies.",
+      "quiz": [
+        {
+          "sentence": "長い議論【を経て】、ようやく結論が出た。",
+          "wrong": [
+            "をものともせず",
+            "なくして",
+            "ともなると"
+          ]
+        }
+      ]
     }
   ],
   "12": [
@@ -1280,7 +1290,17 @@
         "concession-contrast",
         "formal-written"
       ],
-      "details": "試験の結果**いかんで**、進学できるかどうかが決まる。\n*(Whether you can go on to university depends on your exam results.)*\n理由の**いかんによらず**、遅刻は認められません。\n*(Regardless of the reason, lateness will not be accepted.)*\n\nいかん means 'how / what state'. A formal version of 次第で (N2) and にかかわらず (N2). Typical nouns: 結果, 理由, 成績, 対応."
+      "details": "試験の結果**いかんで**、進学できるかどうかが決まる。\n*(Whether you can go on to university depends on your exam results.)*\n理由の**いかんによらず**、遅刻は認められません。\n*(Regardless of the reason, lateness will not be accepted.)*\n\nいかん means 'how / what state'. A formal version of 次第で (N2) and にかかわらず (N2). Typical nouns: 結果, 理由, 成績, 対応.",
+      "quiz": [
+        {
+          "sentence": "試験の結果【いかんで】、進学できるかどうかが決まる。",
+          "wrong": [
+            "をよそに",
+            "を皮切りに",
+            "ながらに"
+          ]
+        }
+      ]
     }
   ],
   "13": [
@@ -3305,8 +3325,8 @@
           "en": "To think that he of all people would become company president!"
         },
         {
-          "jp": "こんな所で昔の友達に会うとは思わなかった。",
-          "en": "I never thought I'd meet an old friend in a place like this."
+          "jp": "こんな所で昔の友達に会うとは。",
+          "en": "Fancy meeting an old friend in a place like this!"
         }
       ],
       "summary": "とは at the end of a clause expresses surprise — 'to think that...!'.",

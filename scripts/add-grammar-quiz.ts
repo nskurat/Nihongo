@@ -2,20 +2,21 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { gapProblem, type QuizGap } from './lib/grammarQuiz';
 
 /**
- * Writes the hand-written quiz questions in scripts/batches/grammar-quiz/{n5,n4}.json onto their
+ * Writes the hand-written quiz questions in scripts/batches/grammar-quiz/{n5,n4,n3,n2,n1}.json onto their
  * grammar rows. To correct a question, edit the batch and run this again; a row that is no longer
  * in the batch loses its questions. Deterministic and idempotent.
  *
  *   npx tsx scripts/add-grammar-quiz.ts
  *
  * N5 and N4 patterns are particles and endings, where a generated wrong option is often right too
- * (は and が), so every option there is chosen by hand. N3 to N1 generate theirs.
+ * (は and が), so every option there is chosen by hand. N3 to N1 generate theirs, except
+ * for the points in their batch: the title is not found in the examples, or a generated option was also right.
  */
 
 type Row = { uid: string; examples?: { jp: string; en: string }[]; quiz?: QuizGap[] };
 
 const errors: string[] = [];
-const files = ['n5', 'n4'].map((level) => {
+const files = ['n5', 'n4', 'n3', 'n2', 'n1'].map((level) => {
   const path = `grammar-app/src/data/${level}/grammar.json`;
   const file = JSON.parse(readFileSync(path, 'utf-8')) as Record<string, Row[]>;
   const batch = JSON.parse(readFileSync(`scripts/batches/grammar-quiz/${level}.json`, 'utf-8')) as Record<string, QuizGap[]>;

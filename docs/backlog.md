@@ -40,9 +40,7 @@ opens from any level. Write the spec first. In order:
 
 ## Search
 
-- `/search` scrolls sideways on phones (58 px at 390 px, 127 px at 320 px): the `sr-only` spans in
-  the filter chips are positioned outside their scrolling strip (`SearchFilters.tsx`); `relative`
-  on the strip should hold them. Then remove `skip: 'sideways scroll'` in `e2e/pages.spec.ts`.
+- Long vowels typed in romaji: "koohii", "takushii" and "tookyoo" find nothing (`romaji.ts` chooses not to guess).
 - Radical filter for kanji.
 - Respellings 斯う/然る (old kanji for こう/しかる) as search aliases.
 
@@ -57,8 +55,34 @@ Data in `src/data/*.json` is generated: fix through `scripts/`, never by hand.
   need a native speaker's check.
 - **Readings of kanji example words**: only those that also have a vocabulary row were compared
   (2027-01), so a rare reading of any other word could remain. Needs a native speaker's check.
-- **Quiz options that give the answer away**: a bracket in both prompt and option (宛[友人〜],
-  n3-vocab-10-72); a reading cut from a word with kana after it (だいす for 大人, n5-kanji-3-6).
+- **Quiz points without a question**: N2 (12) 7-1, 7-4, 8-1, 9-1, 10-1, 10-2, 10-3, 13-2, 16-4, 24-1, 25-2, 26-2;
+  N1 (16) 2-2, 8-4, 10-3, 11-1, 15-1, 16-3, 17-3, 17-4, 22-4, 27-1, 30-1 to 30-4, 31-1, 31-4. The example
+  inflects the pattern or the title has two halves. Write each into `scripts/batches/grammar-quiz/`.
+- **Word-list rows with another word's meaning**: 23 found and fixed in a sample (2027-01), so more are likely
+  among the N3–N1 rows not read. Rare rows to remove or mark (removal moves uids, so the owner decides), all
+  n1-vocab: 2-25, 3-2, 4-5, 5-26, 5-44, 8-37, 8-68, 9-28, 9-65, 10-5, 11-55, 12-62, 14-1, 20-16, 20-66, 23-19,
+  23-27, 26-14, 26-30, 28-32, 28-42, 29-13, 29-52, 29-72, 30-7, 30-25, 30-74, 31-32, 31-60, 32-7, 32-20; and n2-vocab-20-5.
+- **Missing common words**: N3 件, つい, 昨年, 専門家, 弁護士, 保育園, 宝物, 参加者, 偽物, 充電, 携帯電話, 割り勘, 会費.
+  N2 残業, 履歴書, 更新, 解消, 最新, 最適, うなずく, 脅かす, 専念, 総額, 対照的, 抽象的, 追求, 返却, 求人, 粘り強い,
+  影響力, 欠かす. N1, about 110, first 懸念, 支援, 支障, 顕著, 連携, 隣接, 倫理, 浸透, 遂行, 却下, 潜在, 摂取, 阻害, 断念,
+  譲渡, 遮断, 撤回, 敗北, 膨張, 委ねる, 陥る, 拒む, 育む, 償う, 偽る, 培う, 欠如, 顧客, 画期的, 判明, 抜粋, 負荷, 稼働, 和解,
+  速やか, 辞任, 引き継ぐ, 違和感, 縁起. Add with `scripts/add-missing-words.ts` (it only appends).
+- **Kanji without a row though vocabulary uses them**: 坊, 可, 丈, 頃, 誰, 鍋, 匂, 里. N3 kanji glosses carry rare senses
+  (about 1 row in 6): a pass over the column.
+- **Missing grammar**: N3 〜てたまらない, 〜に決まっている, 〜ことはない, 〜ことだ (advice), 〜ものだ／ものではない,
+  〜からといって, 〜としても, 〜もの／〜んだもの, 〜に代わって, 〜ところに／へ／を, 〜させてもらう, 〜ますように.
+  N2 〜ないわけにはいかない, 〜だけましだ, 〜てはならない, 〜につけ, 〜と同時に, 〜というのに, 〜ねばならない, 〜も同然,
+  〜てみせる, 〜なくはない, 〜ところをみると. N1 〜といわず〜といわず, 〜てまで, 〜とて, 〜を押して, 〜に忍びない,
+  〜てかなわない, ひとり〜だけでなく, 〜なりとも.
+- **N2/N1 grammar explanations** are right but thin: one line separating near-synonyms would help most
+  (や否や／なり／が早いか; あげく／末に; からには／以上). Their `details` repeat the examples shown below them.
+- **The same word taught twice**: 94 groups share word and reading, mostly across levels, so one word gets two cards
+  and two review schedules. Merging moves uids. First make a move to another level carry its progress:
+  `moveProgress` renames only inside the level it reads (`ProgressStore.ts`).
+- **Stored but not shown**: `romaji` (571 rows), example sentences on 97 N3 kanji, compounds past the third (439 kanji).
+  438 N1 kanji have no compounds; 151 N4 radicals have no name.
+- **Lesson facts kept in code twice**: which lesson teaches which verb form, in `services/ai/prompts.ts` and
+  `services/quiz/formQuestions.ts`. One table, with a test against the lesson titles.
 - **Owner's local runs** (downloads the sandbox can't reach; run all checks before and after):
   - JMdict refresh: add `--simplified` to `fetch-jmdict-pos.ts` (jmdict-simplified release),
     then `fill-vocab-pos.ts --relabel`, which must never touch the 571 hand-labelled N5/N4 rows
@@ -70,6 +94,8 @@ Data in `src/data/*.json` is generated: fix through `scripts/`, never by hand.
 
 ## AI
 
+- Never tested with a real key since the 2027-01 fixes: Gemini's replies were simulated, OpenAI's and Anthropic's not at all.
+- Notes cut off before those fixes stay saved; vocabulary and kanji notes have no "Regenerate".
 - Live "Refresh models" in AI settings (the catalog changes only via `npm run update:models`);
   maybe a weekly Action that opens a PR.
 - Check generated kanji against the level lists in code; component data for rare N2/N1
@@ -82,6 +108,14 @@ per-level furigana/English toggles; filter the library by in-progress.
 
 ## UI
 
+- Needs the owner's yes: remember the last lesson of each level (adds saved data); drop Deep Dive, which mostly
+  repeats the card; a bottom tab bar on phones.
+- At 320 px with five levels chosen, the quiz's Start bar takes about a third of the screen.
+- "Try again" after a page's code failed to download never works, "Reload page" does (`ErrorBoundary.tsx`); when the
+  AI settings code fails, the error shows below the footer, and when the backup dialog's does, it replaces Review (`App.tsx`, `ReviewPage.tsx`).
+- Damaged saved values (only ever made by hand): an unknown level in `lastLesson`, or broken AI cache entries, crash pages.
+  Progress of a word that no longer exists keeps "Review 1" in the header (`useDueCount.ts`).
+- Palette: indigo gradients on the header, dialogs and banners; changing them is a decision for the whole app.
 - Audio (`SpeakButton`) covers vocab, kanji compounds and grammar examples; not yet Reading
   Practice or search results. Words are spoken from kana, so pitch accent may be off.
 

@@ -1,0 +1,24 @@
+{
+  "vocab": [
+    { "lesson": "n5-24", "word": "父", "reading": "ちち", "meaning": "(my) father", "pos": "noun", "exampleJp": "父は会社員です。", "exampleEn": "My father is an office worker." },
+    { "lesson": "n5-24", "word": "母", "reading": "はは", "meaning": "(my) mother", "pos": "noun", "exampleJp": "母は料理が上手です。", "exampleEn": "My mother is good at cooking." },
+    { "lesson": "n5-16", "word": "顔", "reading": "かお", "meaning": "face", "pos": "noun", "exampleJp": "朝、顔を洗います。", "exampleEn": "I wash my face in the morning." },
+    { "lesson": "n5-8", "word": "りんご", "reading": "りんご", "meaning": "apple", "pos": "noun", "exampleJp": "りんごを三つ買いました。", "exampleEn": "I bought three apples." },
+    { "lesson": "n5-8", "word": "バナナ", "reading": "バナナ", "meaning": "banana", "pos": "noun", "exampleJp": "毎朝バナナを食べます。", "exampleEn": "I eat a banana every morning." },
+    { "lesson": "n5-9", "word": "スマホ", "reading": "スマホ", "meaning": "smartphone", "pos": "noun", "exampleJp": "スマホで写真を撮ります。", "exampleEn": "I take photos with my smartphone." },
+    { "lesson": "n5-9", "word": "インターネット", "reading": "インターネット", "meaning": "the internet", "pos": "noun", "exampleJp": "インターネットでニュースを読みます。", "exampleEn": "I read the news on the internet." },
+    { "lesson": "n5-5", "word": "何人", "reading": "なんにん", "meaning": "how many people", "pos": "noun", "exampleJp": "家族は何人ですか。", "exampleEn": "How many people are there in your family?" },
+    { "lesson": "n5-7", "word": "何月", "reading": "なんがつ", "meaning": "what month", "pos": "noun", "exampleJp": "誕生日は何月ですか。", "exampleEn": "What month is your birthday?" },
+    { "lesson": "n4-2", "word": "スーパー", "reading": "スーパー", "meaning": "supermarket", "pos": "noun", "exampleJp": "家の近くに大きいスーパーができました。", "exampleEn": "A big supermarket has opened near my house." },
+    { "lesson": "n3-5", "word": "朝食", "reading": "ちょうしょく", "meaning": "breakfast", "pos": "noun", "exampleJp": "ホテルの朝食は七時からです。", "exampleEn": "Breakfast at the hotel starts at seven." },
+    { "lesson": "n3-5", "word": "夕食", "reading": "ゆうしょく", "meaning": "dinner, evening meal", "pos": "noun", "exampleJp": "夕食のあとで散歩をした。", "exampleEn": "I took a walk after dinner." },
+    { "lesson": "n3-5", "word": "温める", "reading": "あたためる", "meaning": "to warm up, to heat", "pos": "verb-ichidan", "exampleJp": "牛乳を温めて飲んだ。", "exampleEn": "I warmed up some milk and drank it." },
+    { "lesson": "n3-5", "word": "混ぜる", "reading": "まぜる", "meaning": "to mix, to stir", "pos": "verb-ichidan", "exampleJp": "卵と砂糖をよく混ぜてください。", "exampleEn": "Please mix the eggs and sugar well." }
+  ],
+  "kanji": [
+    { "lesson": "n3-23", "kanji": "的", "onyomi": ["テキ"], "kunyomi": ["まと"], "meaning": "target; -like, -al", "strokes": 8, "radical": "白 (white)", "compounds": [
+      { "word": "目的", "reading": "もくてき", "meaning": "purpose" }, { "word": "積極的", "reading": "せっきょくてき", "meaning": "active, positive" }, { "word": "的確", "reading": "てきかく", "meaning": "accurate" }] },
+    { "lesson": "n3-23", "kanji": "身", "onyomi": ["シン"], "kunyomi": ["み"], "meaning": "body; oneself", "strokes": 7, "radical": "身 (body)", "compounds": [
+      { "word": "身長", "reading": "しんちょう", "meaning": "height (of a person)" }, { "word": "出身", "reading": "しゅっしん", "meaning": "where one comes from" }, { "word": "中身", "reading": "なかみ", "meaning": "contents" }] }
+  ]
+}

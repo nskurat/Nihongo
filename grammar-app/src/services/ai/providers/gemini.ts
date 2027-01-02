@@ -1,9 +1,9 @@
 import { AiProvider, AiPromptOptions } from '../../../types/ai';
-import { missingKeyError, requestJson } from '../errors';
+import { missingKeyError, refuseCutOff, requestJson } from '../errors';
 import { MODEL_CATALOG, getDefaultModelId, toModelOptions } from '../modelCatalog';
 
 /** The part of a generateContent reply this app reads. */
-type ProviderReply = { candidates?: { content?: { parts?: { text?: string }[] } }[] };
+type ProviderReply = { candidates?: { finishReason?: string; content?: { parts?: { text?: string; thought?: boolean }[] } }[] };
 
 // The floating alias never goes stale: Google moves it to the newest stable Flash.
 const models = toModelOptions(MODEL_CATALOG.providers.gemini, 'gemini-flash-latest');
@@ -40,6 +40,8 @@ export const geminiProvider: AiProvider = {
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
       body: JSON.stringify(payload),
     })) as ProviderReply;
-    return data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    const reply = data.candidates?.[0];
+    refuseCutOff('Gemini', reply?.finishReason === 'MAX_TOKENS');
+    return (reply?.content?.parts ?? []).filter((p) => !p.thought).map((p) => p.text ?? '').join('');
   },
 };

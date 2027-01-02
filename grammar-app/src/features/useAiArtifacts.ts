@@ -1,7 +1,7 @@
 import { useCallback } from 'react';
 import { ArtifactData, ArtifactKind, artifactKey, getArtifact } from '../services/ai/artifactCache';
 import { AiError, aiErrorMessage, toAiError } from '../services/ai/errors';
-import { useAiArtifactStore, useAiUiStore } from '../store/useAiStore';
+import { isAiCacheSaved, useAiArtifactStore, useAiUiStore } from '../store/useAiStore';
 
 /** Requests in flight, shared by every caller: a second click joins the first request. */
 const inflight = new Map<string, Promise<void>>();
@@ -50,6 +50,7 @@ export function useAiArtifacts<K extends ArtifactKind>(kind: K): AiArtifacts<K> 
           const data = await producer(current);
           if (isEmpty(data)) throw new AiError('bad-response', 'The reply was empty.');
           useAiArtifactStore.getState().put(kind, uid, data);
+          if (!isAiCacheSaved()) ui.setError(key, new AiError('not-saved', 'Browser storage is full or blocked.'));
         } catch (err) {
           const error = toAiError(err);
           if (error.kind === 'missing-key') ui.handleApiError(error);

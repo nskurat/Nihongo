@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { expect, expectNoSidewaysScroll, expectReadableContrast, lessonItems, scrollY, test } from './fixtures';
+import { doubleTap, expect, expectNoSidewaysScroll, expectReadableContrast, lessonItems, scrollY, tapGuardOver, test } from './fixtures';
 
 // The first N5 lesson whose first word is not written the way it is read, so the front of
 // the card has a reading to hide.
@@ -17,8 +17,9 @@ const word = (page: Page, index: number) => page.getByRole('main').getByText(wor
 const position = (page: Page, n: number, total: number) => page.getByText(`Card ${n} / ${total}`, { exact: true });
 
 async function answer(page: Page, grade: 'Again' | 'Got it') {
-  await button(page, 'Show answer').click();
-  await button(page, grade).click();
+  // By keyboard, which is never held up after a change.
+  await button(page, 'Show answer').press('Enter');
+  await button(page, grade).press('Enter');
 }
 
 test('Study opens the deck at the top, with the answer hidden', async ({ page }) => {
@@ -43,6 +44,7 @@ test('Study opens the deck at the top, with the answer hidden', async ({ page })
   await expect(main).not.toContainText(meaning);
   await expect(button(page, 'Show answer')).toBeInViewport({ ratio: 1 });
 
+  await tapGuardOver(page);
   await button(page, 'Show answer').click();
   await expect(main).toContainText(reading);
   await expect(main).toContainText(meaning);
@@ -75,6 +77,25 @@ test('a session: Again returns, Undo works, and it ends', async ({ page }) => {
   expect(returned, 'the card marked "Again" was shown again').toBe(true);
   await expect(page.getByText(`${SESSION} cards done`)).toBeVisible();
   await expect(page.getByRole('link', { name: `Back to Lesson ${lesson}` })).toBeVisible();
+});
+
+test('a double tap on "Show answer" does not grade the card', async ({ page }) => {
+  await page.goto(DECK);
+  for (const gap of [60, 150, 250]) {
+    await expect(button(page, 'Show answer')).toBeVisible();
+    await tapGuardOver(page);
+    await doubleTap(page, button(page, 'Show answer'), gap);
+    await expect(button(page, 'Got it')).toBeVisible();
+    await expect(position(page, 1, SESSION)).toBeVisible();
+    expect(await page.evaluate(() => localStorage.getItem('nihongo_progress_n5'))).toBeNull();
+    await page.reload();
+  }
+  await expect(button(page, 'Show answer')).toBeVisible();
+  await tapGuardOver(page);
+  await button(page, 'Show answer').click();
+  await tapGuardOver(page);
+  await button(page, 'Got it').click();
+  await expect(position(page, 2, SESSION)).toBeVisible();
 });
 
 test('grades are kept after a reload', async ({ page }) => {
@@ -120,7 +141,7 @@ test('due cards appear in Review, and the header count drops after grading', asy
   await answer(page, 'Got it');
   await expect(word(page, 1)).toBeVisible();
 
-  // Phones hide the header while studying, so the count is read back on the lesson.
-  await page.getByRole('link', { name: `N5 Lesson ${lesson}`, exact: true }).click();
+  // Phones hide the header while studying, so the count is read back on the landing page.
+  await page.getByRole('link', { name: 'Home', exact: true }).click();
   await expect(page.getByRole('link', { name: 'Review 1 due' })).toBeVisible();
 });

@@ -1,7 +1,7 @@
-import { useState, useEffect, startTransition } from 'react';
+import { useState, useEffect, useRef, startTransition } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { generateReadingPractice, getActiveProviderId, getProvider } from '../../services/ai/registry';
-import { createStoryId, readingRepository } from '../../services/ai/readingStorage';
+import { ACTIVE_STORAGE_KEY, createStoryId, HISTORY_STORAGE_KEY, PROGRESS_STORAGE_KEY, readingRepository } from '../../services/ai/readingStorage';
 import {
   LibraryFilter,
   ReadingView,
@@ -18,7 +18,7 @@ import {
 import { LevelType } from '../../types/japanese';
 import { ActiveReadings, ReadingHistoryEntry, ReadingProgress } from '../../types/ai';
 import { useAiUiStore } from '../../store/useAiStore';
-import { isMissingKey } from '../../services/ai/errors';
+import { AiError, aiErrorMessage, isMissingKey } from '../../services/ai/errors';
 import { useReadingData } from './useReadingData';
 
 export const PRESET_TOPICS = [
@@ -37,7 +37,7 @@ export const PRESET_TOPICS = [
  * features/reading/ only render this.
  */
 export function useReadingStudio(activeLevel: LevelType) {
-  const { setShowKeyModal } = useAiUiStore();
+  const { setShowKeyModal, setReadingRun, generatingReading: generatingLevel, readingError: error, readingsSaved } = useAiUiStore();
   const { grammarData, vocabData, allowedKanji, error: contentError } = useReadingData(activeLevel);
   const navigate = useNavigate();
   // Studio vs Library, and the library's level filter, live in the URL (?view=library&filter=all)
@@ -78,11 +78,10 @@ export function useReadingStudio(activeLevel: LevelType) {
   const [activeReadings, setActiveReadings] = useState<ActiveReadings>({});
   // Answers per story id - shared by Studio and the quick reader, restored on reopen.
   const [progress, setProgress] = useState<ReadingProgress>({});
+  // As last read from storage: writing that back could undo a passage saved in the meantime.
+  const loadedReadings = useRef<ActiveReadings | null>(null);
   const [hydrated, setHydrated] = useState<boolean>(false);
   const [savedHistory, setSavedHistory] = useState<ReadingHistoryEntry[]>([]);
-  // The level a generation was started for (null when idle), and the level an error belongs to.
-  const [generatingLevel, setGeneratingLevel] = useState<LevelType | null>(null);
-  const [error, setError] = useState<{ level: LevelType; message: string } | null>(null);
   const [copied, setCopied] = useState<boolean>(false);
 
   // Bumped by Start over / a new passage: QuestionList is keyed on it, which clears its
@@ -101,29 +100,45 @@ export function useReadingStudio(activeLevel: LevelType) {
   const levelError = error?.level === activeLevel ? error.message : '';
   const levelLibraryCount = savedHistory.filter((h) => h.level === activeLevel).length;
 
-  // Load each level's current passage & the library from the repository on mount
+  // Load each level's current passage & the library from the repository: on mount, when a passage
+  // started before this page was opened has been saved, and when another tab has changed them.
   useEffect(() => {
     let isMounted = true;
-    (async () => {
+    const load = async () => {
       // Progress first: it reads the legacy per-level answers before anything rewrites them.
       const storedProgress = await readingRepository.getProgress();
       const active = await readingRepository.getActiveReadings();
       const history = await readingRepository.getHistory();
       if (isMounted) {
         setProgress(storedProgress);
+        loadedReadings.current = active;
         setActiveReadings(active);
         setSavedHistory(history);
         setHydrated(true);
       }
-    })();
+    };
+    const onStorage = (e: StorageEvent) => {
+      if (e.key && [ACTIVE_STORAGE_KEY, HISTORY_STORAGE_KEY, PROGRESS_STORAGE_KEY].includes(e.key)) void load();
+    };
+    void load();
+    window.addEventListener('storage', onStorage);
     return () => {
       isMounted = false;
+      window.removeEventListener('storage', onStorage);
     };
-  }, []);
+  }, [readingsSaved]);
+
+  // An old error is not shown again on the next visit; one from a passage still being made is.
+  useEffect(
+    () => () => {
+      if (!useAiUiStore.getState().generatingReading) setReadingRun({ readingError: null });
+    },
+    [setReadingRun]
+  );
 
   // Persist the per-level passages and per-story answers once they have been loaded
   useEffect(() => {
-    if (hydrated) readingRepository.setActiveReadings(activeReadings);
+    if (hydrated && activeReadings !== loadedReadings.current) readingRepository.setActiveReadings(activeReadings);
   }, [activeReadings, hydrated]);
   useEffect(() => {
     if (hydrated) readingRepository.setProgress(progress);
@@ -174,8 +189,8 @@ export function useReadingStudio(activeLevel: LevelType) {
   const handleGenerate = async () => {
     // Captured so a result that arrives after a level switch lands on the level it was made for.
     const level = activeLevel;
-    setGeneratingLevel(level);
-    setError(null);
+    if (useAiUiStore.getState().generatingReading) return;
+    setReadingRun({ generatingReading: level, readingError: null });
 
     try {
       const topicToUse = customTopic.trim() || selectedTopic;
@@ -196,9 +211,8 @@ export function useReadingStudio(activeLevel: LevelType) {
       // The passage is saved to the library under the same id it is opened with, so its
       // answers (keyed by story id) follow it whether it is reopened from Studio or the library.
       const storyId = createStoryId();
-      setActiveReadings((prev) =>
-        withReading(prev, { storyId, level, lesson: lessonNum, topic: topicToUse, data: result })
-      );
+      const story = { storyId, level, lesson: lessonNum, topic: topicToUse, data: result };
+      setActiveReadings((prev) => withReading(prev, story));
       setResetCount((n) => n + 1);
       const updatedHistory = await readingRepository.saveToHistory({
         reading: result,
@@ -208,15 +222,22 @@ export function useReadingStudio(activeLevel: LevelType) {
         topic: topicToUse,
       });
       setSavedHistory(updatedHistory);
+      if (updatedHistory.some((entry) => entry.id === storyId)) {
+        // This page may be gone by now, and its state with it: the passage is opened in storage too.
+        await readingRepository.setActiveReadings(withReading(await readingRepository.getActiveReadings(), story));
+        setReadingRun({ readingsSaved: useAiUiStore.getState().readingsSaved + 1 });
+      } else {
+        setReadingRun({ readingError: { level, message: aiErrorMessage(new AiError('not-saved', 'Passage not saved')) } });
+      }
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : String(err);
       if (isMissingKey(err)) {
         setShowKeyModal(true);
       } else {
-        setError({ level, message: msg || 'Failed to generate reading practice.' });
+        console.error('Reading practice failed', err);
+        setReadingRun({ readingError: { level, message: aiErrorMessage(err) } });
       }
     } finally {
-      setGeneratingLevel(null);
+      setReadingRun({ generatingReading: null });
     }
   };
 

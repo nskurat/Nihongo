@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { expect, test as base, type Page } from '@playwright/test';
+import { expect, test as base, type Locator, type Page } from '@playwright/test';
 import type axe from 'axe-core';
 import type { GrammarItem, KanjiItem, VocabItem } from '../grammar-app/src/types/japanese';
 
@@ -41,6 +41,18 @@ export function lessonItems<S extends keyof ContentItems>(level: string, section
   const file = new URL(`../grammar-app/src/data/${level}/${section}.json`, import.meta.url);
   const lessons = JSON.parse(readFileSync(file, 'utf8')) as Record<string, ContentItems[S][]>;
   return lessons[lesson];
+}
+
+/** Practice screens ignore pointer presses this soon after a change (TAP_GUARD_MS in features/useTapGuard.ts). */
+export const tapGuardOver = (page: Page) => page.waitForTimeout(400);
+
+/** Presses a button twice in the same place, the second time after `gap` ms, wherever that lands. */
+export async function doubleTap(page: Page, target: Locator, gap: number) {
+  const box = (await target.boundingBox())!;
+  const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+  await page.mouse.click(x, y);
+  await page.waitForTimeout(gap);
+  await page.mouse.click(x, y);
 }
 
 export const scrollY = (page: Page) => page.evaluate(() => window.scrollY);

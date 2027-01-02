@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { safeJsonStorage } from '../utils/safeStorage';
 import type { LevelType, SectionType } from '../types/japanese';
 
 export interface LastLesson {
@@ -23,6 +24,11 @@ interface AppState {
 
 export const DEFAULT_LAST_LESSON: LastLesson = { level: 'N3', section: 'grammar', lesson: 1 };
 
+const FIRST_LESSON: LastLesson = { level: 'N5', section: 'grammar', lesson: 1 };
+
+/** Where to go from a page outside the lessons: the last lesson, or the very first for a new visitor. */
+export const startLesson = (last: LastLesson): LastLesson => (last === DEFAULT_LAST_LESSON ? FIRST_LESSON : last);
+
 export const useAppStore = create<AppState>()(
   persist(
     (set) => ({
@@ -34,7 +40,21 @@ export const useAppStore = create<AppState>()(
     }),
     {
       name: 'app-ui-storage', // unique name
-      partialize: (state) => ({ showTranslations: state.showTranslations, lastLesson: state.lastLesson }),
+      storage: safeJsonStorage(),
+      partialize: (state) => ({
+        showTranslations: state.showTranslations,
+        // Left out until a lesson is opened, or a reload would take the default for a visited lesson.
+        lastLesson: state.lastLesson === DEFAULT_LAST_LESSON ? undefined : state.lastLesson,
+      }),
+      // A missing key keeps the default, also when it is there but undefined.
+      merge: (saved, state) => {
+        const { showTranslations, lastLesson } = (saved ?? {}) as Partial<AppState>;
+        return {
+          ...state,
+          showTranslations: showTranslations ?? state.showTranslations,
+          lastLesson: lastLesson ?? state.lastLesson,
+        };
+      },
     }
   )
 );

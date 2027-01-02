@@ -1,7 +1,7 @@
 import { useCallback } from 'react';
 import { Navigate, useParams } from 'react-router-dom';
 import type { LevelType } from '../../types/japanese';
-import { DeckSection, deckPath, parseDeck } from '../../utils/decks';
+import { DeckSection, deckPath, parseDeck, quizPath } from '../../utils/decks';
 import { parseLevel } from '../../utils/levels';
 import { loadLesson } from './loadDeck';
 import StudySession from './StudySession';
@@ -32,6 +32,7 @@ function LessonSession({ level, section, lesson }: { level: LevelType; section: 
       load={load}
       title={`Flashcards: ${level} ${names.title}, Lesson ${lesson}`}
       back={{ to: `/${level.toLowerCase()}/${section}/${lesson}`, label: `Lesson ${lesson}` }}
+      next={[{ to: quizPath(level, { section, lesson }), label: 'Quiz on this lesson' }]}
       empty={<p className="text-lg font-bold text-slate-800">{names.empty}</p>}
     />
   );

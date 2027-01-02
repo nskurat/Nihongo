@@ -8,6 +8,8 @@ import { sentenceSpeech, wordSpeech } from '../../services/speech/speechText';
 import type { QuizPart } from '../../utils/customQuiz';
 import { FOCUS, LINK_BUTTON, PANEL, plural, PRIMARY, SECONDARY } from '../practiceStyles';
 import { itemPath } from '../search/searchUrl';
+import { useScrollRestore } from '../useScrollRestore';
+import { useTapGuard } from '../useTapGuard';
 import { QuizItem, useQuiz } from './useQuiz';
 
 const ASK: Record<QuestionKind, string> = {
@@ -59,8 +61,11 @@ export default function QuizScreen({
   parts, onlyChosen = false, count, title, back, source, failed, tooFew, showLevel, picker, changed = false,
 }: QuizScreenProps) {
   const q = useQuiz(parts, onlyChosen, count);
+  useScrollRestore(true, { scrollTopOnPush: true });
   const { question, chosen, choose } = q;
   const answered = chosen !== null;
+  // Answering counts as a change too: on a phone, "Next" can appear over the option just tapped.
+  const guard = useTapGuard(question ?? q.loading, answered);
   const right = answered && chosen === question?.correct;
   const panelRef = useRef<HTMLDivElement>(null);
   const nextRef = useRef<HTMLButtonElement>(null);
@@ -162,7 +167,7 @@ export default function QuizScreen({
             {from && <p className="mt-3 text-xs text-slate-600">{`From ${from}`}</p>}
           </div>
 
-          <ol aria-labelledby="quiz-ask" className="flex flex-col gap-2">
+          <ol {...guard} aria-labelledby="quiz-ask" className="flex flex-col gap-2">
             {question.options.map((option, i) => (
               <li key={option}>
                 <Option
@@ -178,7 +183,7 @@ export default function QuizScreen({
           </ol>
 
           {/* Until there is an answer it is empty, and must not cover the last option. */}
-          <div className={answered ? 'sticky bottom-0 -mx-4 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-slate-50 md:static' : 'md:py-3'}>
+          <div {...guard} className={answered ? 'sticky bottom-0 -mx-4 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-slate-50 md:static' : 'md:py-3'}>
             <div className="flex items-center justify-between gap-3">
               <div role="status" className="min-w-0">
                 {answered && (
@@ -213,7 +218,7 @@ export default function QuizScreen({
 
       {!q.loading && !q.failed && !question && (
         <>
-          <div ref={panelRef} tabIndex={-1} className={PANEL}>
+          <div {...guard} ref={panelRef} tabIndex={-1} className={PANEL}>
             {q.total === 0 ? (
               <p className="text-lg font-bold text-slate-800">{tooFew}</p>
             ) : (
@@ -228,7 +233,7 @@ export default function QuizScreen({
               />
             )}
           </div>
-          <div className="flex flex-col gap-2 pb-4">
+          <div {...guard} className="flex flex-col gap-2 pb-4">
             {q.missed.length > 0 && (
               <button type="button" onClick={() => go(q.practise)} className={PRIMARY}>
                 {q.missed.length === 1 ? 'Practise this one again' : `Practise these ${q.missed.length} again`}

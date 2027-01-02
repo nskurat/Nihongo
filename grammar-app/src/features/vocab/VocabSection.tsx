@@ -35,7 +35,7 @@ export default function VocabSection({ activeLevel, activeLesson }: VocabSection
     vocabNotes,
   } = useVocab(activeLevel, activeLesson);
   const focus = useFocusItem(!loading, () => setSearchQuery(''));
-  useScrollRestore(!loading);
+  useScrollRestore(!loading, { scrollTopOnPush: true });
 
   return (
     <SectionLayout
@@ -58,18 +58,25 @@ export default function VocabSection({ activeLevel, activeLesson }: VocabSection
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {filteredContent.map((item) => {
           const dictionaryForm = irregularDictionaryForm(item);
+          const aiLabel = vocabNotes.isLoading(item.uid)
+            ? 'AI: Thinking...'
+            : vocabNotes.get(item.uid)
+            ? 'AI: Note Generated'
+            : 'AI: Explain Usage';
           return (
           <div
             key={item.uid}
             data-uid={item.uid}
             tabIndex={-1}
-            className={`bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden hover:border-emerald-300 transition-all flex flex-col justify-between group scroll-mt-32 max-md:scroll-mt-60 focus:outline-none ${focusCardClass(item.uid, focus)}`}
+            className={`bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden hover:border-emerald-300 transition-all flex flex-col justify-between group scroll-mt-32 max-md:scroll-mt-16 focus:outline-none ${focusCardClass(item.uid, focus)}`}
           >
             <div className="p-4 md:p-5 flex-grow">
               <div className="flex justify-between items-start mb-3">
                 <div className="flex-1">
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-1.5">
-                    <span className="text-xs font-bold text-slate-400 tracking-wider">{item.reading}</span>
+                    {item.reading !== item.word && (
+                      <span lang="ja" className="text-sm font-medium text-slate-600">{item.reading}</span>
+                    )}
                     {item.pos && (
                       <span
                         className={`px-1.5 py-0.5 rounded text-xs font-medium leading-none ${
@@ -85,10 +92,26 @@ export default function VocabSection({ activeLevel, activeLesson }: VocabSection
                     {focus.focusUid === item.uid && <FromSearchPill />}
                   </h3>
                 </div>
-                <SpeakButton text={wordSpeech(item.word, item.reading)} label={item.word} />
+                <div className="flex items-center gap-1 shrink-0">
+                  <button
+                    onClick={() => handleGenerateVocabHelp(item)}
+                    disabled={vocabNotes.isLoading(item.uid) || !!vocabNotes.get(item.uid)}
+                    aria-label={aiLabel}
+                    title={aiLabel}
+                    className="inline-flex items-center gap-1 px-2 h-8 max-md:h-10 rounded-lg text-xs font-semibold text-emerald-700 hover:bg-emerald-50 transition-colors disabled:opacity-50 cursor-pointer disabled:cursor-default"
+                  >
+                    {vocabNotes.isLoading(item.uid) ? (
+                      <Loader2 className="animate-spin" size={14} aria-hidden="true" />
+                    ) : (
+                      <Sparkles size={14} aria-hidden="true" />
+                    )}
+                    AI
+                  </button>
+                  <SpeakButton text={wordSpeech(item.word, item.reading)} label={item.word} />
+                </div>
               </div>
 
-              <p className="text-slate-700 font-medium text-sm border-l-2 border-emerald-400 pl-3 py-0.5">
+              <p className="text-slate-700 font-medium text-base border-l-2 border-emerald-400 pl-3 py-0.5">
                 {showTranslations ? item.meaning : '••••••••••••'}
               </p>
               {dictionaryForm && (
@@ -101,9 +124,9 @@ export default function VocabSection({ activeLevel, activeLesson }: VocabSection
               {item.exampleJp && (
                 <div className="mt-3 bg-slate-50/60 p-2.5 rounded-lg border border-slate-100 flex items-center gap-2">
                   <div className="flex-1 min-w-0">
-                    <div className="font-bold text-slate-800 text-sm">{item.exampleJp}</div>
+                    <div lang="ja" className="font-medium text-slate-800 text-base leading-relaxed">{item.exampleJp}</div>
                     {showTranslations && item.exampleEn && (
-                      <div className="text-slate-600 text-xs mt-0.5">{item.exampleEn}</div>
+                      <div className="text-slate-600 text-sm">{item.exampleEn}</div>
                     )}
                   </div>
                   <SpeakButton text={sentenceSpeech(item.exampleJp)} label={item.exampleJp} />
@@ -121,27 +144,8 @@ export default function VocabSection({ activeLevel, activeLesson }: VocabSection
               )}
             </div>
 
-            {/* Action Bar */}
-            <div className="bg-slate-50/80 px-4 py-2.5 border-t border-slate-100 flex justify-end">
-              <button
-                onClick={() => handleGenerateVocabHelp(item)}
-                disabled={vocabNotes.isLoading(item.uid) || !!vocabNotes.get(item.uid)}
-                className="flex items-center gap-1.5 px-3 py-1.5 max-md:min-h-10 bg-white hover:bg-emerald-50 text-emerald-700 rounded-lg text-xs font-semibold transition-colors border border-slate-200 hover:border-emerald-200 disabled:opacity-50 cursor-pointer shadow-2xs"
-              >
-                {vocabNotes.isLoading(item.uid) ? (
-                  <Loader2 className="animate-spin" size={13} />
-                ) : (
-                  <Sparkles size={13} />
-                )}
-                {vocabNotes.isLoading(item.uid)
-                  ? 'Thinking...'
-                  : vocabNotes.get(item.uid)
-                  ? 'Note Generated'
-                  : 'AI: Explain Usage'}
-              </button>
-            </div>
             {vocabNotes.errorOf(item.uid) && (
-              <div className="bg-slate-50/80 px-4 pb-3">
+              <div className="px-4 pb-3">
                 <AiErrorNote message={vocabNotes.errorOf(item.uid)} />
               </div>
             )}

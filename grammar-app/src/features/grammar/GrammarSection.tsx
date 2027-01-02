@@ -1,6 +1,7 @@
 import { Sparkles, Lightbulb, Loader2, BookOpen, Layers } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import GrammarDetailModal from './GrammarDetailModal';
+import GrammarExplanation from './GrammarExplanation';
 import MarkdownViewer from '../../components/common/MarkdownViewer';
 import AiErrorNote from '../../components/common/AiErrorNote';
 import SpeakButton from '../../components/common/SpeakButton';
@@ -55,7 +56,7 @@ export default function GrammarSection({ activeLevel, activeLesson }: GrammarSec
     nuance,
   } = useGrammar(activeLevel, activeLesson);
   const focus = useFocusItem(!loading, () => setSearchQuery(''));
-  useScrollRestore(!loading);
+  useScrollRestore(!loading, { scrollTopOnPush: true });
 
   return (
     <>
@@ -75,9 +76,6 @@ export default function GrammarSection({ activeLevel, activeLesson }: GrammarSec
         quizPath={quizPath(activeLevel, { section: 'grammar', lesson: activeLesson })}
         bannerExtra={
           <>
-            <p className="text-slate-500 text-sm mt-1">
-              Explore grammar patterns, conjugation formulas, nuances, and AI-powered examples.
-            </p>
             {missingSections.length > 0 && (
               <p className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-md px-2.5 py-1.5 mt-2">
                 {missingSections.length === 3 && `${activeLevel} covers grammar only. `}
@@ -105,10 +103,10 @@ export default function GrammarSection({ activeLevel, activeLesson }: GrammarSec
             key={item.uid}
             data-uid={item.uid}
             tabIndex={-1}
-            className={`bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden transition-all hover:border-slate-300 scroll-mt-32 max-md:scroll-mt-60 focus:outline-none ${focusCardClass(item.uid, focus)}`}
+            className={`bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden transition-all hover:border-slate-300 scroll-mt-32 max-md:scroll-mt-16 focus:outline-none ${focusCardClass(item.uid, focus)}`}
           >
             {/* Card Header */}
-            <div className="bg-gradient-to-r from-indigo-50/80 via-white to-slate-50 p-5 border-b border-indigo-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="bg-gradient-to-r from-indigo-50/80 via-white to-slate-50 p-4 md:p-5 border-b border-indigo-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-start gap-3">
                 <div className="bg-indigo-600 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold flex-shrink-0 mt-0.5 shadow-sm text-sm">
                   {index + 1}
@@ -144,7 +142,7 @@ export default function GrammarSection({ activeLevel, activeLesson }: GrammarSec
             </div>
 
             {/* Card Body */}
-            <div className="p-5 space-y-4">
+            <div className="p-4 md:p-5 space-y-4">
               {/* Structure Formula */}
               <div className="bg-slate-50 border border-slate-200/80 rounded-xl p-3.5 flex flex-col sm:flex-row items-start sm:items-center gap-2">
                 <span className="text-xs font-bold text-slate-500 uppercase tracking-wider bg-slate-200/60 px-2 py-0.5 rounded">
@@ -155,10 +153,7 @@ export default function GrammarSection({ activeLevel, activeLesson }: GrammarSec
                 </code>
               </div>
 
-              {/* Formatted Markdown Explanation */}
-              <div className="text-slate-600 text-sm leading-relaxed">
-                <MarkdownViewer content={item.details || item.explanation} />
-              </div>
+              <GrammarExplanation item={item} />
 
               {/* Static Example Sentences */}
               {item.examples && item.examples.length > 0 && (
@@ -170,8 +165,8 @@ export default function GrammarSection({ activeLevel, activeLesson }: GrammarSec
                     {item.examples.map((ex, idx) => (
                       <div key={idx} className="bg-slate-50/60 p-2.5 rounded-lg border border-slate-100 flex items-center gap-2">
                         <div className="flex-1 min-w-0">
-                          <div className="font-bold text-slate-800 text-sm">{ex.jp}</div>
-                          {showTranslations && <div className="text-slate-600 text-xs mt-0.5">{ex.en}</div>}
+                          <div lang="ja" className="font-medium text-slate-800 text-base leading-relaxed">{ex.jp}</div>
+                          {showTranslations && <div className="text-slate-600 text-sm">{ex.en}</div>}
                         </div>
                         <SpeakButton text={sentenceSpeech(ex.jp)} label={ex.jp} />
                       </div>
@@ -190,8 +185,8 @@ export default function GrammarSection({ activeLevel, activeLesson }: GrammarSec
                     {(examples.get(item.uid) ?? []).map((ex, idx) => (
                       <div key={idx} className="bg-amber-50/50 p-2.5 rounded-lg border border-amber-100 flex items-center gap-2">
                         <div className="flex-1 min-w-0">
-                          <div className="font-bold text-slate-900 text-sm">{ex.jp}</div>
-                          {showTranslations && <div className="text-slate-600 text-xs mt-0.5">{ex.en}</div>}
+                          <div lang="ja" className="font-medium text-slate-900 text-base leading-relaxed">{ex.jp}</div>
+                          {showTranslations && <div className="text-slate-600 text-sm">{ex.en}</div>}
                         </div>
                         <SpeakButton text={sentenceSpeech(ex.jp)} label={ex.jp} />
                       </div>

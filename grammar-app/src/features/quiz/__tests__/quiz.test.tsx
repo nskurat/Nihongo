@@ -11,6 +11,9 @@ import { mockSpeech } from '../../../test/mockSpeech';
 import { renderWithRouter } from '../../../test/renderWithRouter';
 import type { GrammarItem, KanjiItem, VocabItem } from '../../../types/japanese';
 
+// These tests click faster than anyone taps; the guard has its own test (features/__tests__/tapGuard.test.tsx).
+vi.mock('../../useTapGuard', () => ({ useTapGuard: () => ({}) }));
+
 const QUIZ = '/n5/quiz/vocab-1';
 const WORDS: VocabItem[] = [
   ['犬', 'いぬ', 'dog'], ['猫', 'ねこ', 'cat'], ['鳥', 'とり', 'bird'], ['馬', 'うま', 'horse'],

@@ -2,6 +2,7 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { geminiProvider } from '../providers/gemini';
 import { openaiProvider } from '../providers/openai';
+import { anthropicProvider } from '../providers/anthropic';
 
 function stubFetch(body: unknown) {
   const fetchMock = vi.fn(async () => ({ ok: true, status: 200, json: async () => body }));
@@ -54,5 +55,28 @@ describe('OpenAI request', () => {
       expect(body.response_format).toEqual({ type: 'json_object' });
       vi.unstubAllGlobals();
     }
+  });
+});
+
+describe('Replies', () => {
+  it('joins every text part of a Gemini reply, without its thoughts', async () => {
+    stubFetch({ candidates: [{ finishReason: 'STOP', content: { parts: [{ text: 'hm', thought: true }, { text: 'one ' }, { text: 'two' }] } }] });
+    expect(await geminiProvider.executePrompt('p', { apiKey: 'k' })).toBe('one two');
+  });
+
+  it.each([
+    [geminiProvider, { candidates: [{ finishReason: 'MAX_TOKENS', content: { parts: [{ text: 'half' }] } }] }],
+    [openaiProvider, { choices: [{ finish_reason: 'length', message: { content: 'half' } }] }],
+    [anthropicProvider, { stop_reason: 'max_tokens', content: [{ text: 'half' }] }],
+  ])('refuses a reply cut off at the length limit (%#)', async (provider, body) => {
+    stubFetch(body);
+    await expect(provider.executePrompt('p', { apiKey: 'k' })).rejects.toMatchObject({ kind: 'bad-response' });
+  });
+
+  it("reports Gemini's 400 for a bad key as a rejected key, and a page that is not JSON as a bad reply", async () => {
+    vi.stubGlobal('fetch', async () => ({ ok: false, status: 400, json: async () => ({ error: { message: 'API key not valid.' } }) }));
+    await expect(geminiProvider.executePrompt('p', { apiKey: 'k' })).rejects.toMatchObject({ kind: 'auth' });
+    vi.stubGlobal('fetch', async () => ({ ok: true, status: 200, json: async () => JSON.parse('<html>') }));
+    await expect(geminiProvider.executePrompt('p', { apiKey: 'k' })).rejects.toMatchObject({ kind: 'bad-response' });
   });
 });

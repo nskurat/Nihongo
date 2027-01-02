@@ -6,7 +6,7 @@
       "section": "grammar",
       "lesson": 1,
       "title": "Aは Bです",
-      "structure": "N1は N2です",
+      "structure": "Aは Bです",
       "meaning": "Says what or who something is: \"A is B.\"",
       "explanation": "は (read わ) marks the topic, the thing you are talking about; です closes the sentence politely. The same form covers \"I am\", \"you are\" and \"it is\": Japanese does not change the verb for the person.",
       "examples": [
@@ -25,7 +25,7 @@
       ],
       "summary": "The basic polite statement: topic + は, then what it is + です.",
       "note": "The particle は is always pronounced わ.",
-      "details": "| Part | Role |\n| :--- | :--- |\n| **N1は** | the topic: what the sentence is about |\n| **N2です** | what is said about it, politely |\n\nThe subject is often dropped once it is clear: asked what you do, you can answer just 学生です。",
+      "details": "| Part | Role |\n| :--- | :--- |\n| **Aは** | the topic: what the sentence is about |\n| **Bです** | what is said about it, politely |\n\nThe subject is often dropped once it is clear: asked what you do, you can answer just 学生です。",
       "tags": [
         "topic-focus-particle",
         "definition-meaning"
@@ -47,7 +47,7 @@
       "section": "grammar",
       "lesson": 1,
       "title": "Aは Bじゃ ありません",
-      "structure": "N1は N2じゃ ありません／では ありません",
+      "structure": "Aは Bじゃ ありません／では ありません",
       "meaning": "The negative of です: \"A is not B.\"",
       "explanation": "Replace です with じゃ ありません. では ありません means the same and sounds more formal; you will see it in writing and announcements.",
       "examples": [
@@ -161,7 +161,7 @@
       "section": "grammar",
       "lesson": 1,
       "title": "Nも",
-      "structure": "N1は N2です。N3も N2です。",
+      "structure": "Aは Bです。Cも Bです。",
       "meaning": "\"Also\": the same thing is true of another topic.",
       "explanation": "When what you say about a second topic is the same as what you said about the first, put も in place of は after the second topic.",
       "examples": [
@@ -198,7 +198,7 @@
       "section": "grammar",
       "lesson": 1,
       "title": "Aの B（belonging to a group）",
-      "structure": "N1の N2",
+      "structure": "Aの B",
       "meaning": "Links two nouns: here, the group or place a person belongs to.",
       "explanation": "の joins two nouns, and the first one describes the second. In introductions it tells where someone studies or works: 東京大学の学生 is \"a student at Tokyo University\".",
       "examples": [
@@ -211,7 +211,7 @@
           "en": "Mr. Mori is a Japanese teacher."
         }
       ],
-      "summary": "N1の N2: N2 that belongs to or is part of N1.",
+      "summary": "Aの B: B that belongs to or is part of A.",
       "details": "Read の phrases from the end: the last noun is the main one.\n\n| Phrase | Meaning |\n| :--- | :--- |\n| 東京大学**の**学生 | a student *at* Tokyo University |\n| ABC会社**の**会社員 | an employee *of* ABC company |\n| 日本語**の**先生 | a teacher *of* Japanese |",
       "tags": [
         "particle-usage",
@@ -398,8 +398,8 @@
       "section": "grammar",
       "lesson": 2,
       "title": "Aの B（owner, content）・Nの",
-      "structure": "N1の N2／N1の",
-      "meaning": "の for who owns something or what it is about; N1の alone means \"N1's one\".",
+      "structure": "Aの B／Aの",
+      "meaning": "の for who owns something or what it is about; Aの alone means \"A's one\".",
       "explanation": "Besides group membership (Lesson 1), の shows the owner (わたしの本, my book) or the content (日本語の本, a Japanese book). When the thing is already clear, drop it and say just the owner + の: これはわたしのです (this is mine).",
       "examples": [
         {
@@ -910,7 +910,7 @@
       "section": "grammar",
       "lesson": 4,
       "title": "A や B［など］",
-      "structure": "N1 や N2［など］",
+      "structure": "A や B［など］",
       "meaning": "\"A, B and so on\": naming some examples, not a full list.",
       "explanation": "や links nouns when you mention only some of the things. など at the end (\"etc.\") makes this clear. To list everything, use と (Lesson 5).",
       "examples": [
@@ -932,7 +932,7 @@
         {
           "sentence": "冷蔵庫に肉【や】野菜があります。",
           "wrong": [
-            "と",
+            "が",
             "を",
             "の"
           ]
@@ -1103,7 +1103,7 @@
       "section": "grammar",
       "lesson": 5,
       "title": "Aと B",
-      "structure": "N1 と N2",
+      "structure": "A と B",
       "meaning": "\"A and B\": joining nouns in a complete list.",
       "explanation": "と joins nouns only, never sentences or adjectives. It names every item; for a partial list use や (Lesson 4).",
       "examples": [
@@ -1336,7 +1336,7 @@
       "section": "grammar",
       "lesson": 6,
       "title": "Aから Bまで",
-      "structure": "N1から N2まで",
+      "structure": "Aから Bまで",
       "meaning": "\"From A to B\" in time or place.",
       "explanation": "から marks the start and まで the end. They can be used together or alone, and both can take です.",
       "examples": [
@@ -2885,7 +2885,7 @@
       "section": "grammar",
       "lesson": 12,
       "title": "Aは Bより adj です",
-      "structure": "N1は N2より adj です",
+      "structure": "Aは Bより adj です",
       "meaning": "\"A is more ... than B.\"",
       "explanation": "より marks the thing you compare against. The adjective does not change: Japanese has no separate \"-er\" form.",
       "examples": [
@@ -2920,7 +2920,7 @@
       "section": "grammar",
       "lesson": 12,
       "title": "Aと Bと どちらが adj ですか",
-      "structure": "N1と N2と どちらが adj ですか …N1の ほうが adj です",
+      "structure": "Aと Bと どちらが adj ですか …Aの ほうが adj です",
       "meaning": "\"Which is more ..., A or B?\" and its answer.",
       "explanation": "どちら asks which of two. Answer with the winner + の ほうが. If they are the same, say どちらも.",
       "examples": [
@@ -3359,7 +3359,7 @@
           "wrong": [
             "開けましたか",
             "開けませんでしたか",
-            "開けますよ"
+            "開けません"
           ]
         }
       ]
@@ -3779,7 +3779,7 @@
       "section": "grammar",
       "lesson": 16,
       "title": "Aは Bが adj",
-      "structure": "N1は N2が adj",
+      "structure": "Aは Bが adj",
       "meaning": "Describing a feature of something: \"A has a ... B\".",
       "explanation": "The whole thing is the topic with は, and the part you describe takes が: 森さんは背が高いです (Mr. Mori is tall, lit. as for Mr. Mori, height is high).",
       "examples": [
@@ -4536,9 +4536,9 @@
         {
           "sentence": "昼ご飯、もう食べた？…【ううん】、まだ。",
           "wrong": [
-            "うん",
-            "はい",
-            "ええ"
+            "ええと",
+            "じゃあ",
+            "どうぞ"
           ]
         }
       ]

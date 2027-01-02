@@ -188,7 +188,7 @@ describe('planOpenStory (library -> Studio)', () => {
   });
 
   it('labels the action with the level switch when there is one', () => {
-    expect(openStoryLabel('N3', 'N3')).toBe('Practice in Studio');
+    expect(openStoryLabel('N3', 'N3')).toBe('Open and practise');
     expect(openStoryLabel('N5', 'N3')).toBe('Open in N5 →');
   });
 });

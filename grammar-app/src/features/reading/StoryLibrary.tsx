@@ -3,6 +3,8 @@ import { stripFurigana } from '../../services/ai/readingParser';
 import { openStoryLabel, scoreStory } from '../../services/ai/readingSession';
 import { ReadingStudio } from './useReadingStudio';
 
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+
 /** Saved stories: search, level filter, cards with progress, delete and open. */
 export default function StoryLibrary({ studio }: { studio: ReadingStudio }) {
   const {
@@ -61,7 +63,7 @@ export default function StoryLibrary({ studio }: { studio: ReadingStudio }) {
 
         <div className="flex items-center gap-3 w-full md:w-auto justify-between md:justify-end">
           <span className="text-xs font-medium text-slate-500">
-            {filteredLibrary.length} Stories Saved
+            {plural(filteredLibrary.length, 'saved story', 'saved stories')}
           </span>
 
           {savedHistory.length > 0 && (
@@ -70,7 +72,7 @@ export default function StoryLibrary({ studio }: { studio: ReadingStudio }) {
               className="text-xs text-slate-400 hover:text-rose-600 font-semibold flex items-center gap-1 transition-colors px-2 py-1 cursor-pointer"
             >
               <Trash2 size={13} />
-              <span>Clear Library</span>
+              <span>Delete all</span>
             </button>
           )}
         </div>
@@ -100,9 +102,9 @@ export default function StoryLibrary({ studio }: { studio: ReadingStudio }) {
             <BookMarked size={28} />
           </div>
           <div>
-            <h3 className="text-base font-bold text-slate-800">No Saved Stories Yet</h3>
-            <p className="text-xs text-slate-500 max-w-sm mx-auto mt-1">
-              Passages you generate in the Practice Studio will automatically be archived here for future offline reading and reviews.
+            <h3 className="text-base font-bold text-slate-800">No saved stories yet</h3>
+            <p className="text-sm text-slate-600 max-w-sm mx-auto mt-1">
+              Every story you write is saved here, to read again at any time.
             </p>
           </div>
           <button
@@ -110,7 +112,7 @@ export default function StoryLibrary({ studio }: { studio: ReadingStudio }) {
             className="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl shadow-sm transition-all inline-flex items-center gap-1.5 cursor-pointer"
           >
             <Compass size={14} />
-            <span>Go to Practice Studio</span>
+            <span>Write a story</span>
           </button>
         </div>
       )}
@@ -233,8 +235,8 @@ export default function StoryLibrary({ studio }: { studio: ReadingStudio }) {
                     className="px-3 py-1.5 min-h-10 sm:min-h-0 bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white font-bold text-xs rounded-xl border border-indigo-200 hover:border-indigo-600 transition-all cursor-pointer shadow-2xs"
                     title={
                       crossLevel
-                        ? `Switch to ${item.level} and open this story in its Practice Studio`
-                        : 'Load into Studio for full interactive practice & quiz'
+                        ? `Switch to ${item.level} and open this story with its questions`
+                        : 'Open this story with its questions'
                     }
                   >
                     {openStoryLabel(item.level, activeLevel)}

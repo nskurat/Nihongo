@@ -1,9 +1,9 @@
 import { AiProvider, AiPromptOptions } from '../../../types/ai';
-import { missingKeyError, requestJson } from '../errors';
+import { missingKeyError, refuseCutOff, requestJson } from '../errors';
 import { MODEL_CATALOG, getDefaultModelId, isOpenAiReasoningModel, toModelOptions } from '../modelCatalog';
 
 /** The part of a chat-completions reply this app reads. */
-type ProviderReply = { choices?: { message?: { content?: string } }[] };
+type ProviderReply = { choices?: { finish_reason?: string; message?: { content?: string } }[] };
 
 // Default to the newest non-reasoning model: it accepts every parameter this provider sends.
 const models = toModelOptions(MODEL_CATALOG.providers.openai, undefined, (m) => !m.reasoning);
@@ -49,6 +49,7 @@ export const openaiProvider: AiProvider = {
       },
       body: JSON.stringify(payload),
     })) as ProviderReply;
+    refuseCutOff('OpenAI', data.choices?.[0]?.finish_reason === 'length');
     return data.choices?.[0]?.message?.content || '';
   },
 };

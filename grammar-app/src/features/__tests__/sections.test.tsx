@@ -3,7 +3,7 @@ import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from '../../App';
 import { renderWithRouter } from '../../test/renderWithRouter';
-import { restoreContentSource, serveFixtureContent } from '../../test/fixtures';
+import { FIXTURE_CONTENT, restoreContentSource, serveFixtureContent } from '../../test/fixtures';
 
 /**
  * Characterization tests: what the section pages do today, quirks included.
@@ -47,12 +47,12 @@ describe('Grammar section shell', () => {
     const user = userEvent.setup();
     renderWithRouter(<App />, { route: '/n5/grammar/1' });
     await screen.findByText('Noun です');
-    expect(screen.getByText('2 Patterns')).toBeInTheDocument();
+    expect(screen.getByText(/· 2 patterns$/)).toBeInTheDocument();
 
     await user.type(screen.getByRole('textbox', { name: /filter this lesson/i }), 'not');
     expect(screen.getByText('Noun じゃありません')).toBeInTheDocument();
     expect(screen.queryByText('Noun です')).not.toBeInTheDocument();
-    expect(screen.getByText('1 of 2 Patterns')).toBeInTheDocument();
+    expect(screen.getByText(/· 1 of 2 patterns$/)).toBeInTheDocument();
   });
 
   it('shows the empty state when the search matches nothing', async () => {
@@ -71,7 +71,33 @@ describe('Grammar section shell', () => {
   });
 });
 
+describe('a grammar point', () => {
+  it('shows its explanation, then the details, then the note, on the card and in Deep Dive', async () => {
+    const [first, ...rest] = FIXTURE_CONTENT.N5.grammar[1];
+    const full = { ...first, details: 'Some **details**.', note: 'A short remark.' };
+    serveFixtureContent({ ...FIXTURE_CONTENT, N5: { ...FIXTURE_CONTENT.N5, grammar: { ...FIXTURE_CONTENT.N5.grammar, 1: [full, ...rest] } } });
+    renderWithRouter(<App />, { route: '/n5/grammar/1' });
+    const inOrder = /Noun です explained\..*Some details\..*Note.*A short remark\./s;
+    const card = (await screen.findByText('Noun です')).closest('[data-uid]') as HTMLElement;
+    expect(card).toHaveTextContent(inOrder);
+    await userEvent.click(within(card).getByRole('button', { name: 'Deep Dive' }));
+    expect(screen.getByRole('dialog')).toHaveTextContent(inOrder);
+  });
+
+  it('has no note box without a note', async () => {
+    renderWithRouter(<App />, { route: '/n5/grammar/1' });
+    expect(await screen.findByText('Noun です explained.')).toBeInTheDocument();
+    expect(screen.queryByText('Note')).not.toBeInTheDocument();
+  });
+});
+
 describe('Vocab and Kanji sections (smoke)', () => {
+  it('does not repeat the reading of a word written in kana', async () => {
+    renderWithRouter(<App />, { route: '/n5/vocab/1' });
+    expect(await screen.findByText('がくせい')).toBeInTheDocument();
+    expect(screen.getAllByText('なさいます')).toHaveLength(1);
+  });
+
   it('vocab renders its lesson rows', async () => {
     renderWithRouter(<App />, { route: '/n5/vocab/1' });
     expect(await screen.findByText('学生')).toBeInTheDocument();

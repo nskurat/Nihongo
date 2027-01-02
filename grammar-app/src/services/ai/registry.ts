@@ -47,9 +47,14 @@ export function getActiveProviderId(): AiProviderId {
   return 'gemini';
 }
 
-export function setActiveProviderId(id: AiProviderId): void {
-  if (providers[id]) {
+/** The three setters return whether the browser kept the value: storage can be full or blocked. */
+export function setActiveProviderId(id: AiProviderId): boolean {
+  if (!providers[id]) return false;
+  try {
     localStorage.setItem(STORAGE_ACTIVE_PROVIDER, id);
+    return true;
+  } catch {
+    return false;
   }
 }
 
@@ -65,7 +70,7 @@ export function getStoredApiKey(providerId: AiProviderId): string {
   }
 }
 
-export function setStoredApiKey(providerId: AiProviderId, key: string): void {
+export function setStoredApiKey(providerId: AiProviderId, key: string): boolean {
   try {
     if (key.trim()) {
       localStorage.setItem(`${STORAGE_KEY_PREFIX}${providerId}`, key.trim());
@@ -78,8 +83,9 @@ export function setStoredApiKey(providerId: AiProviderId, key: string): void {
         localStorage.removeItem('gemini_api_key');
       }
     }
+    return true;
   } catch {
-    // ignore
+    return false;
   }
 }
 
@@ -93,11 +99,12 @@ export function getStoredModel(providerId: AiProviderId): string {
   }
 }
 
-export function setStoredModel(providerId: AiProviderId, modelId: string): void {
+export function setStoredModel(providerId: AiProviderId, modelId: string): boolean {
   try {
     localStorage.setItem(`${STORAGE_MODEL_PREFIX}${providerId}`, modelId);
+    return true;
   } catch {
-    // ignore
+    return false;
   }
 }
 

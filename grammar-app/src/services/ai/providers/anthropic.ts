@@ -1,9 +1,9 @@
 import { AiProvider, AiPromptOptions } from '../../../types/ai';
-import { missingKeyError, requestJson } from '../errors';
+import { missingKeyError, refuseCutOff, requestJson } from '../errors';
 import { MODEL_CATALOG, getDefaultModelId, toModelOptions } from '../modelCatalog';
 
 /** The part of a messages reply this app reads. */
-type ProviderReply = { content?: { text?: string }[] };
+type ProviderReply = { stop_reason?: string; content?: { text?: string }[] };
 
 const models = toModelOptions(MODEL_CATALOG.providers.anthropic, 'claude-sonnet-5-5');
 const DEFAULT_MODEL = getDefaultModelId(models);
@@ -42,6 +42,7 @@ export const anthropicProvider: AiProvider = {
       },
       body: JSON.stringify(payload),
     })) as ProviderReply;
-    return data.content?.[0]?.text || '';
+    refuseCutOff('Anthropic', data.stop_reason === 'max_tokens');
+    return (data.content ?? []).map((part) => part.text ?? '').join('');
   },
 };

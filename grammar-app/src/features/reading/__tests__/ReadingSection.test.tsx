@@ -7,6 +7,7 @@ import { restoreContentSource, serveFixtureContent } from '../../../test/fixture
 import { mockAi } from '../../../test/mockAi';
 import { blockedFetch } from '../../../test/setup.node';
 import { readingRepository } from '../../../services/ai/readingStorage';
+import { getActiveProviderId, setStoredApiKey } from '../../../services/ai/registry';
 import type { ReadingPracticeData } from '../../../types/ai';
 
 /**
@@ -46,14 +47,29 @@ const option = (scope: HTMLElement, text: string) =>
 beforeEach(() => serveFixtureContent());
 afterEach(() => restoreContentSource());
 
+describe('without an AI key', () => {
+  it('says what is needed before anything is filled in, and opens the settings', async () => {
+    renderWithRouter(<App />, { route: '/n5/reading/1' });
+    await userEvent.click(await screen.findByRole('button', { name: 'Set up AI' }));
+    expect(await screen.findByRole('dialog', { name: 'AI settings' })).toBeInTheDocument();
+  });
+
+  it('says nothing once there is a key', async () => {
+    setStoredApiKey(getActiveProviderId(), 'test-key');
+    renderWithRouter(<App />, { route: '/n5/reading/1' });
+    expect(await screen.findByRole('button', { name: 'Write an N5 story' })).toBeEnabled();
+    expect(screen.queryByRole('button', { name: 'Set up AI' })).not.toBeInTheDocument();
+  });
+});
+
 describe('Reading Studio flow', () => {
   it('generates a passage with a mocked provider, then quizzes and archives it', async () => {
     const user = userEvent.setup();
     const ai = mockAi(JSON.stringify(CAT));
     const { container } = renderWithRouter(<App />, { route: '/n5/reading/1' });
 
-    expect(await screen.findByText('No N5 passage yet')).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: /Generate N5 Reading Material/ }));
+    expect(await screen.findByText('No N5 story yet')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /Write an N5 story/ }));
 
     // Passage renders, with furigana as real <ruby>/<rt>
     expect(await screen.findByText('N5 Passage')).toBeInTheDocument();
@@ -87,30 +103,30 @@ describe('Reading Studio flow', () => {
     expect(option(q2, '学校')).toBeDisabled();
 
     // The passage landed in the library, with its progress
-    await user.click(screen.getByRole('tab', { name: /Story Library/ }));
+    await user.click(screen.getByRole('tab', { name: /Saved stories/ }));
     expect(await screen.findByRole('heading', { name: '猫の話' })).toBeInTheDocument();
-    expect(screen.getByText('1 Stories Saved')).toBeInTheDocument();
+    expect(screen.getByText('1 saved story')).toBeInTheDocument();
     expect(screen.getByText('Current N5')).toBeInTheDocument();
     expect(screen.getByText(/Done 1\/2/)).toBeInTheDocument();
     expect((await readingRepository.getHistory()).map((h) => h.level)).toEqual(['N5']);
   });
 
-  it('shows a Generation Error for an unusable response and keeps the empty state', async () => {
+  it('shows a Couldn’t write the story for an unusable response and keeps the empty state', async () => {
     const user = userEvent.setup();
     mockAi('{"japaneseText": "short"}');
     renderWithRouter(<App />, { route: '/n5/reading/1' });
-    await user.click(await screen.findByRole('button', { name: /Generate N5 Reading Material/ }));
-    expect(await screen.findByText('Generation Error')).toBeInTheDocument();
-    expect(screen.getByText(/"japaneseText" is missing or too short/)).toBeInTheDocument();
-    expect(screen.getByText('No N5 passage yet')).toBeInTheDocument();
+    await user.click(await screen.findByRole('button', { name: /Write an N5 story/ }));
+    expect(await screen.findByText('Couldn’t write the story')).toBeInTheDocument();
+    expect(screen.getByText(/The AI's reply couldn't be used/)).toBeInTheDocument();
+    expect(screen.getByText('No N5 story yet')).toBeInTheDocument();
   });
 
   it('opens the API key dialog instead of calling a provider when no key is stored', async () => {
     const user = userEvent.setup();
     renderWithRouter(<App />, { route: '/n5/reading/1' });
-    await user.click(await screen.findByRole('button', { name: /Generate N5 Reading Material/ }));
+    await user.click(await screen.findByRole('button', { name: /Write an N5 story/ }));
     expect(await screen.findByRole('dialog')).toBeInTheDocument();
-    expect(screen.queryByText('Generation Error')).not.toBeInTheDocument();
+    expect(screen.queryByText('Couldn’t write the story')).not.toBeInTheDocument();
     expect(blockedFetch).not.toHaveBeenCalled();
   });
 });
@@ -127,12 +143,12 @@ describe('Story Library flow', () => {
 
     expect(await screen.findByRole('heading', { name: '猫の話' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: '電車の旅' })).not.toBeInTheDocument();
-    expect(screen.getByText('1 Stories Saved')).toBeInTheDocument();
+    expect(screen.getByText('1 saved story')).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'ALL', pressed: false }));
     expect(currentPath()).toBe('/n5/reading/1?view=library&filter=all');
     expect(screen.getByRole('heading', { name: '電車の旅' })).toBeInTheDocument();
-    expect(screen.getByText('2 Stories Saved')).toBeInTheDocument();
+    expect(screen.getByText('2 saved stories')).toBeInTheDocument();
     expect(screen.getByText(/Showing all levels while you are/)).toBeInTheDocument();
 
     await user.type(screen.getByPlaceholderText('Search saved stories...'), '電車');
@@ -141,7 +157,7 @@ describe('Story Library flow', () => {
 
     await user.clear(screen.getByPlaceholderText('Search saved stories...'));
     await user.type(screen.getByPlaceholderText('Search saved stories...'), 'nothing-matches');
-    expect(screen.getByText('No Saved Stories Yet')).toBeInTheDocument();
+    expect(screen.getByText('No saved stories yet')).toBeInTheDocument();
   });
 
   it('opens a story in the modal, answers inside it, and the score shows on its card', async () => {
@@ -172,7 +188,7 @@ describe('Story Library flow', () => {
     const trainCard = screen.getByRole('heading', { name: '電車の旅' }).closest('div.group') as HTMLElement;
     await user.click(within(trainCard).getByTitle('Delete Story'));
     await waitFor(() => expect(screen.queryByRole('heading', { name: '電車の旅' })).not.toBeInTheDocument());
-    expect(screen.getByText('1 Stories Saved')).toBeInTheDocument();
+    expect(screen.getByText('1 saved story')).toBeInTheDocument();
     expect((await readingRepository.getHistory()).map((h) => h.id)).toEqual(['story-cat']);
   });
 
@@ -183,7 +199,7 @@ describe('Story Library flow', () => {
     await user.click(await screen.findByRole('heading', { name: '猫の話' }));
     const modal = screen.getByText('N5 Reader').closest('div.relative') as HTMLElement;
     await user.click(option(modal, '駅'));
-    await user.click(within(modal).getByRole('button', { name: /Open in Studio/ }));
+    await user.click(within(modal).getByRole('button', { name: /Open and practise/ }));
 
     expect(currentPath()).toBe('/n5/reading/1');
     expect(await screen.findByText('N5 Passage')).toBeInTheDocument();

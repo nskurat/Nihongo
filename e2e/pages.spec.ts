@@ -6,12 +6,12 @@ import { expect, expectNoSidewaysScroll, expectReadableContrast, lessonItems, te
  * A new page adds a line. `skip` is only for failures listed in docs/backlog.md; fixing one
  * there removes it here.
  */
-const PAGES: Array<{ path: string; shows: string; skip?: 'contrast' | 'sideways scroll' }> = [
+const PAGES: Array<{ path: string; shows: string; skip?: 'contrast' }> = [
   { path: './', shows: 'Choose a level' },
   { path: 'n5/grammar/2', shows: lessonItems('n5', 'grammar', 2)[0].title, skip: 'contrast' },
   { path: 'n4/vocab/2', shows: lessonItems('n4', 'vocab', 2)[0].word, skip: 'contrast' },
   { path: 'n3/kanji/2', shows: lessonItems('n3', 'kanji', 2)[0].kanji, skip: 'contrast' },
-  { path: 'n2/reading/1', shows: 'Configure Reading Material (N2)', skip: 'contrast' },
+  { path: 'n2/reading/1', shows: 'New N2 story', skip: 'contrast' },
   { path: 'n1/flashcards/vocab-2', shows: lessonItems('n1', 'vocab', 2)[0].word },
   { path: 'n3/quiz/vocab-2', shows: 'Question 1 / 10' },
   { path: 'n5/quiz/kanji-2', shows: 'Question 1 / 10' },
@@ -24,7 +24,7 @@ const PAGES: Array<{ path: string; shows: string; skip?: 'contrast' | 'sideways 
   { path: 'quiz', shows: 'Make a quiz' },
   { path: 'quiz/run?ask=vocab-kanji-grammar&n5=3-8&n3=1-24', shows: 'Question 1 / 10' },
   { path: 'review', shows: 'Nothing to review yet' },
-  { path: 'search?q=water', shows: '水', skip: 'sideways scroll' },
+  { path: 'search?q=water', shows: '水' },
 ];
 
 for (const { path, shows, skip } of PAGES) {
@@ -32,7 +32,7 @@ for (const { path, shows, skip } of PAGES) {
     await page.goto(path);
     await expect(page.getByRole('main').getByText(shows, { exact: true }).first()).toBeVisible();
     expect(new URL(page.url()).pathname).toBe(`/Nihongo/${path.replace('./', '').split('?')[0]}`);
-    if (skip !== 'sideways scroll') await expectNoSidewaysScroll(page);
+    await expectNoSidewaysScroll(page);
     if (skip !== 'contrast') await expectReadableContrast(page);
   });
 }

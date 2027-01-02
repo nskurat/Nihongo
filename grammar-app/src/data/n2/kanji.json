@@ -1634,9 +1634,9 @@
           "meaning": "to contain, to include"
         },
         {
-          "word": "含嗽",
-          "reading": "うがい",
-          "meaning": "gargle, rinse mouth"
+          "word": "含有",
+          "reading": "がんゆう",
+          "meaning": "containing (an ingredient)"
         }
       ],
       "strokeOrderLink": "https://jisho.org/search/%E5%90%AB%23kanji"
@@ -2218,9 +2218,9 @@
           "meaning": "old friend, old friendship"
         },
         {
-          "word": "旧事",
-          "reading": "くじ",
-          "meaning": "past events, bygones"
+          "word": "旧式",
+          "reading": "きゅうしき",
+          "meaning": "old type, old style"
         },
         {
           "word": "復旧",
@@ -3323,7 +3323,7 @@
         "し・める",
         "うらな・う"
       ],
-      "meaning": "fortune-telling, divining, forecasting",
+      "meaning": "occupy, tell fortunes",
       "strokes": 5,
       "radical": "卜 (divination)",
       "compounds": [
@@ -5031,7 +5031,7 @@
         {
           "word": "著",
           "reading": "ちょ",
-          "meaning": "counter for suits of clothing, arriving at .."
+          "meaning": "written by; a work (by an author)"
         },
         {
           "word": "著書",
@@ -5288,7 +5288,7 @@
         "ウ"
       ],
       "kunyomi": [],
-      "meaning": "eaves, roof, house, heaven",
+      "meaning": "space, heaven; eaves",
       "strokes": 6,
       "radical": "宀 (roof)",
       "compounds": [
@@ -6509,8 +6509,8 @@
         },
         {
           "word": "埋まる",
-          "reading": "うずまる",
-          "meaning": "to be buried, to be surrounded, to overflow, to be filled"
+          "reading": "うまる",
+          "meaning": "to be buried, to be filled"
         },
         {
           "word": "埋め込む",
@@ -7022,8 +7022,8 @@
       "compounds": [
         {
           "word": "殿",
-          "reading": "しんがり",
-          "meaning": "rear, rear unit guard"
+          "reading": "との",
+          "meaning": "lord"
         },
         {
           "word": "宮殿",
@@ -8600,8 +8600,8 @@
         },
         {
           "word": "鈍る",
-          "reading": "なまる",
-          "meaning": "to become less capable, to grow dull, to become blunt, to weaken"
+          "reading": "にぶる",
+          "meaning": "to become dull, to weaken"
         }
       ],
       "strokeOrderLink": "https://jisho.org/search/%E9%88%8D%23kanji"

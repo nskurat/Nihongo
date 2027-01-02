@@ -117,3 +117,20 @@ describe('Reading Parser & Furigana Tokenizer', () => {
     });
   });
 });
+
+describe('odd but readable replies', () => {
+  const japaneseText = '私の猫は毎日公園で遊びます。とても元気です。';
+  const question = (correctIndex: unknown) => ({ id: 'q1', question: '質問', options: ['A', 'B', 'C'], correctIndex });
+  const parse = (over: object) => parseReadingResponse(JSON.stringify({ title: 't', japaneseText, questions: [question(0)], ...over }));
+
+  it('reads a letter as the answer, and drops a question that names none', () => {
+    const { questions } = parse({ questions: [question('B'), question('the first'), question(9), question('2')] });
+    expect(questions.map((q) => [q.id, q.correctIndex])).toEqual([[1, 1], [4, 2]]);
+    expect(() => parse({ questions: [question(null)] })).toThrow();
+  });
+
+  it('keeps only glossary rows that can be shown', () => {
+    const { vocabulary } = parse({ vocabulary: [null, { word: '猫', reading: 'ねこ', meaning: 'cat' }, { word: '犬', reading: 'いぬ', meaning: { en: 'dog' } }] });
+    expect(vocabulary).toEqual([{ word: '猫', reading: 'ねこ', meaning: 'cat' }]);
+  });
+});

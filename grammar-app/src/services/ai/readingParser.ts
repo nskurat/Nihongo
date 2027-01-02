@@ -94,7 +94,6 @@ export function cleanJsonString(rawText: string = ''): string {
 }
 
 interface RawQuestion {
-  id?: number;
   question?: string;
   options?: string[];
   correctIndex?: number | string;
@@ -108,9 +107,27 @@ interface RawReadingResponse {
   titleEn?: string;
   japaneseText?: string;
   englishTranslation?: string;
-  vocabulary?: Array<{ word: string; reading: string; meaning: string }>;
-  grammarUsed?: Array<{ pattern: string; note: string }>;
+  vocabulary?: unknown;
+  grammarUsed?: unknown;
   questions?: RawQuestion[];
+}
+
+const asText = (value: unknown): string => (typeof value === 'string' || typeof value === 'number' ? String(value).trim() : '');
+
+/** The rows of a list the model wrote, as text. A row without its first or last field is dropped. */
+function textRows<K extends string>(list: unknown, keys: readonly K[]): Record<K, string>[] {
+  if (!Array.isArray(list)) return [];
+  return list
+    .filter((row): row is Record<string, unknown> => typeof row === 'object' && row !== null)
+    .map((row) => Object.fromEntries(keys.map((key) => [key, asText(row[key])])) as Record<K, string>)
+    .filter((row) => row[keys[0]] && row[keys[keys.length - 1]]);
+}
+
+/** Which option is right: 2, "2" or "C". null when the reply does not say, rather than a guess. */
+function answerIndex(raw: unknown, options: number): number | null {
+  const text = asText(raw);
+  const index = /^[A-Za-z]$/.test(text) ? text.toUpperCase().charCodeAt(0) - 65 : text === '' ? NaN : Number(text);
+  return Number.isInteger(index) && index >= 0 && index < options ? index : null;
 }
 
 /**
@@ -141,8 +158,8 @@ export function parseReadingResponse(rawResponse: string | RawReadingResponse): 
     throw new Error('Invalid reading material: "questions" array is missing or empty.');
   }
 
-  const validatedQuestions: ReadingQuestion[] = parsed.questions.slice(0, 5).map((q, idx) => {
-    if (!q.question || typeof q.question !== 'string') {
+  const validatedQuestions: ReadingQuestion[] = parsed.questions.slice(0, 5).flatMap((q, idx) => {
+    if (!q?.question || typeof q.question !== 'string') {
       throw new Error(`Question #${idx + 1} is missing a question prompt.`);
     }
 
@@ -150,33 +167,33 @@ export function parseReadingResponse(rawResponse: string | RawReadingResponse): 
       throw new Error(`Question #${idx + 1} must have at least 2 multiple-choice options.`);
     }
 
-    let correctIndex = Number(q.correctIndex);
-    if (isNaN(correctIndex) || correctIndex < 0 || correctIndex >= q.options.length) {
-      correctIndex = 0;
-    }
+    // Marking a wrong answer right is worse than one question less.
+    const correctIndex = answerIndex(q.correctIndex, q.options.length);
+    if (correctIndex === null) return [];
 
     const rawExplanation = q.explanation ? String(q.explanation).trim() : '';
     const explanationJp = q.explanationJp ? String(q.explanationJp).trim() : rawExplanation;
     const explanationEn = q.explanationEn ? String(q.explanationEn).trim() : '';
 
-    return {
-      id: q.id || idx + 1,
+    return [{
+      id: idx + 1,
       question: q.question.trim(),
       options: q.options.map((opt) => String(opt).trim()),
       correctIndex: correctIndex,
       explanationJp: explanationJp || '解説がありません。',
       explanationEn: explanationEn,
       explanation: rawExplanation || explanationJp,
-    };
+    }];
   });
+  if (validatedQuestions.length === 0) throw new Error('No question says which answer is right.');
 
   return {
     title: parsed.title ? String(parsed.title).trim() : '日本語の読解練習 (Reading Practice)',
     titleEn: parsed.titleEn ? String(parsed.titleEn).trim() : '',
     japaneseText: parsed.japaneseText.trim(),
-    englishTranslation: parsed.englishTranslation ? parsed.englishTranslation.trim() : '',
-    vocabulary: Array.isArray(parsed.vocabulary) ? parsed.vocabulary : [],
-    grammarUsed: Array.isArray(parsed.grammarUsed) ? parsed.grammarUsed : [],
+    englishTranslation: asText(parsed.englishTranslation),
+    vocabulary: textRows(parsed.vocabulary, ['word', 'reading', 'meaning']),
+    grammarUsed: textRows(parsed.grammarUsed, ['pattern', 'note']),
     questions: validatedQuestions,
   };
 }

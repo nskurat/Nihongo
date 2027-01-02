@@ -28,13 +28,41 @@ describe('landing page', () => {
     expect(within(levels).queryByRole('button', { pressed: true })).not.toBeInTheDocument();
   });
 
+  it('opens N5 from the section tabs too, for a new visitor', async () => {
+    const { currentPath } = renderWithRouter(<App />, { route: '/' });
+    await userEvent.click(within(screen.getByRole('navigation', { name: 'Sections' })).getByRole('button', { name: 'Vocabulary' }));
+    expect(currentPath()).toBe('/n5/vocab/1');
+  });
+
+  it('still greets a new visitor who only hid English and came back', async () => {
+    useAppStore.getState().setShowTranslations(false);
+    await useAppStore.persist.rehydrate();
+    expect(useAppStore.getState().showTranslations).toBe(false);
+    expect(useAppStore.getState().lastLesson).toBe(DEFAULT_LAST_LESSON);
+    useAppStore.getState().setShowTranslations(true);
+  });
+
   it('takes a returning learner back to their lesson and their due cards', async () => {
     useAppStore.setState({ lastLesson: { level: 'N2', section: 'vocab', lesson: 7 } });
     await progressRepository.recordReview('n5-vocab-1-1', 'good', dayNumber(new Date()) - 5);
     renderWithRouter(<App />, { route: '/' });
     const page = await main();
     expect(page.getByRole('link', { name: 'Continue N2 Vocabulary, Lesson 7' })).toHaveAttribute('href', '/n2/vocab/7');
-    expect(await page.findByRole('link', { name: 'Review 1 card' })).toHaveAttribute('href', '/review');
+    expect(await page.findByRole('link', { name: 'Start review' })).toHaveAttribute('href', '/review');
+    expect(page.getByText('1 card due')).toBeInTheDocument();
+    expect(page.getByRole('link', { name: 'Study words' })).toHaveAttribute('href', '/n2/flashcards/vocab-7');
+  });
+
+  it('says when the next review is, once today is done', async () => {
+    useAppStore.setState({ lastLesson: { level: 'N5', section: 'grammar', lesson: 2 } });
+    await progressRepository.recordReview('n5-vocab-1-1', 'good', dayNumber(new Date()));
+    renderWithRouter(<App />, { route: '/' });
+    const page = await main();
+    expect(await page.findByText('Nothing due today')).toBeInTheDocument();
+    expect(page.getByText('Next review: in 2 days.')).toBeInTheDocument();
+    expect(page.queryByRole('link', { name: 'Start review' })).not.toBeInTheDocument();
+    // Grammar has no flashcards.
+    expect(page.queryByRole('link', { name: /^Study/ })).not.toBeInTheDocument();
   });
 
   it('remembers even the default lesson once it was opened', async () => {

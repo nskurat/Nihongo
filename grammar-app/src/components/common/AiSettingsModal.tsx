@@ -102,9 +102,16 @@ export default function AiSettingsModal({ isOpen, onClose, initialError = '' }: 
   };
 
   const handleSave = () => {
-    setActiveProviderId(activeProvider);
-    setStoredApiKey(activeProvider, currentKey);
-    setStoredModel(activeProvider, currentModel);
+    const saved = [
+      setActiveProviderId(activeProvider),
+      setStoredApiKey(activeProvider, currentKey),
+      setStoredModel(activeProvider, currentModel),
+    ].every(Boolean);
+    if (!saved) {
+      setKeyCheck(IDLE_CHECK);
+      setOpenError('Not saved: your browser storage is full or blocked.');
+      return;
+    }
 
     setSavedSuccess(true);
     setTimeout(() => {
@@ -137,10 +144,10 @@ export default function AiSettingsModal({ isOpen, onClose, initialError = '' }: 
           </div>
           <div>
             <h3 id="ai-settings-title" className="text-xl font-bold text-white flex items-center gap-2">
-              AI Provider Settings
+              AI settings
             </h3>
-            <p className="text-xs text-slate-300 mt-0.5">
-              Bring Your Own Key (BYOK) • Multi-Provider Architecture
+            <p className="text-sm text-slate-300 mt-0.5">
+              Your key turns on Reading Practice and the AI explanations.
             </p>
           </div>
         </div>
@@ -158,7 +165,7 @@ export default function AiSettingsModal({ isOpen, onClose, initialError = '' }: 
         {/* Provider Selection Tabs */}
         <div>
           <h4 id="ai-provider-label" className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2.5">
-            Select Active AI Provider
+            Provider
           </h4>
           <div role="group" aria-labelledby="ai-provider-label" className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
             {providers.map((p: AiProvider) => {
@@ -179,13 +186,12 @@ export default function AiSettingsModal({ isOpen, onClose, initialError = '' }: 
                       : 'border-slate-200 hover:border-slate-300 bg-white hover:bg-slate-50'
                   }`}
                 >
-                  <div className="flex items-center justify-between w-full mb-1">
-                    <span className="font-bold text-xs text-slate-900">{p.name}</span>
+                  <div className="flex items-center justify-between w-full">
+                    <span className="font-bold text-sm text-slate-900">{p.name}</span>
                     {hasKey && (
                       <span className="w-2 h-2 rounded-full bg-emerald-500" title="Key configured" />
                     )}
                   </div>
-                  <span className="text-[10px] text-slate-500 line-clamp-1">{p.description}</span>
                 </button>
               );
             })}
@@ -211,7 +217,7 @@ export default function AiSettingsModal({ isOpen, onClose, initialError = '' }: 
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-800 whitespace-nowrap bg-white px-2.5 py-1.5 rounded-lg border border-slate-200 shadow-2xs shrink-0 cursor-pointer"
               >
-                <span>Get API Key</span>
+                <span>Get a key</span>
                 <ExternalLink size={12} />
               </a>
             )}
@@ -224,7 +230,7 @@ export default function AiSettingsModal({ isOpen, onClose, initialError = '' }: 
                 htmlFor="ai-model-select"
                 className="block text-xs font-semibold text-slate-700 mb-1 flex items-center gap-1.5"
               >
-                <Cpu size={13} className="text-indigo-500" /> Model Selection
+                <Cpu size={13} className="text-indigo-500" /> Model
               </label>
               <select
                 id="ai-model-select"
@@ -346,7 +352,7 @@ export default function AiSettingsModal({ isOpen, onClose, initialError = '' }: 
         <div className="flex items-start gap-2.5 p-3.5 bg-indigo-50/60 rounded-xl border border-indigo-100 text-xs text-indigo-950">
           <ShieldCheck size={16} className="text-indigo-600 shrink-0 mt-0.5" />
           <p className="leading-relaxed">
-            Your API keys are stored <strong>strictly locally</strong> in your browser's <code className="bg-white/80 px-1 py-0.5 rounded text-[11px]">localStorage</code>. They are sent directly from your browser to the selected provider and never touch any intermediate server.
+            Your key stays in this browser and goes only to the provider you choose, which may charge you for what you use.
           </p>
         </div>
       </div>
@@ -358,7 +364,7 @@ export default function AiSettingsModal({ isOpen, onClose, initialError = '' }: 
           title="Empties the key field. Press Save to remove the stored key."
           className="text-xs text-slate-500 hover:text-rose-600 font-medium px-2 py-1 transition-colors cursor-pointer"
         >
-          Clear Active Key
+          Remove key
         </button>
 
         <div className="flex gap-2.5">
@@ -373,7 +379,7 @@ export default function AiSettingsModal({ isOpen, onClose, initialError = '' }: 
             className="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs rounded-lg shadow-sm transition-all flex items-center gap-1.5 cursor-pointer"
           >
             {savedSuccess ? <Check size={14} /> : null}
-            {savedSuccess ? 'Saved!' : 'Save & Activate'}
+            {savedSuccess ? 'Saved!' : 'Save'}
           </button>
         </div>
       </div>

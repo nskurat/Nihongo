@@ -17,6 +17,7 @@ import {
   type SourceKanji,
   type SourceWord,
 } from './lib/jlptContent';
+import { refuseReplay } from './lib/finishedScript';
 
 /**
  * Brings N3 kanji and vocab in line with the JLPT N3 reference lists
@@ -38,8 +39,10 @@ import {
  *    earliest-taught N3 kanji it contains, else to the lesson with the fewest words.
  *    Existing (textbook) entries are untouched. No example sentences are invented.
  *
- * Deterministic and idempotent: a second run changes nothing.
+ * Finished: compounds were reviewed by hand since, so a second run would overwrite them.
  */
+
+refuseReplay('would overwrite reviewed compounds on 75 N3 kanji');
 
 type Json = Record<string, unknown>;
 type LessonFile<T> = Record<string, T[]>;

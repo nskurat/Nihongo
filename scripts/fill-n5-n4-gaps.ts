@@ -17,6 +17,7 @@ import {
   type SourceKanji,
   type SourceWord,
 } from './lib/jlptContent';
+import { refuseReplay } from './lib/finishedScript';
 
 /**
  * Adds the N5- and N4-list kanji and words (scripts/sources/) that no N5–N3 file teaches.
@@ -32,8 +33,11 @@ import {
  * Also fills `null` compound readings/meanings in existing kanji where the compound is a
  * list word, normalises existing kanji readings (kun okurigana as "・", no prefix/suffix
  * forms), and keeps previously appended words in step with the list's spelling and gloss
- * (uids unchanged). No example sentences are invented. Deterministic and idempotent.
+ * (uids unchanged). No example sentences are invented. Finished: later edits
+ * changed these rows, so a rerun is no longer harmless.
  */
+
+refuseReplay('would add seven rows that were since merged or reworded');
 
 type Level = 'N5' | 'N4';
 type Json = Record<string, unknown>;

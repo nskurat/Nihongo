@@ -3972,7 +3972,7 @@
         {
           "word": "末",
           "reading": "すえ",
-          "meaning": "the end of, powder"
+          "meaning": "the end (of a period); after (much …)"
         },
         {
           "word": "粗末",
@@ -4774,7 +4774,7 @@
         "リク"
       ],
       "kunyomi": [],
-      "meaning": "land, six",
+      "meaning": "land",
       "strokes": 11,
       "radical": "⻖ (mound)",
       "exampleJp": "飛行機が無事に着陸した。",
@@ -5376,9 +5376,9 @@
           "meaning": "trace; remains; scar"
         },
         {
-          "word": "人跡",
-          "reading": "じんせき",
-          "meaning": "human traces"
+          "word": "足跡",
+          "reading": "あしあと",
+          "meaning": "footprint"
         }
       ],
       "strokeOrderLink": "https://jisho.org/search/%E8%B7%A1%23kanji"
@@ -5834,7 +5834,7 @@
       "kunyomi": [
         "かな・う"
       ],
-      "meaning": "suitable, occasional, rare, qualified",
+      "meaning": "suitable",
       "strokes": 14,
       "radical": "辶 (walk)",
       "compounds": [
@@ -6567,7 +6567,7 @@
         "ソウ"
       ],
       "kunyomi": [],
-      "meaning": "play music, speak to a ruler, complete",
+      "meaning": "play music",
       "strokes": 9,
       "radical": "大 (big)",
       "exampleJp": "ピアノの演奏会に行く。",
@@ -6903,7 +6903,7 @@
       "kunyomi": [
         "たま"
       ],
-      "meaning": "accidentally, even number, couple, man and wife",
+      "meaning": "by chance, even number",
       "strokes": 11,
       "radical": "亻 (man)",
       "compounds": [
@@ -6915,7 +6915,7 @@
         {
           "word": "偶",
           "reading": "たま",
-          "meaning": "even number, couple, friend"
+          "meaning": "occasional, rare (usually written たま)"
         },
         {
           "word": "偶々",
@@ -7012,7 +7012,7 @@
         "チク"
       ],
       "kunyomi": [],
-      "meaning": "amass, keeping a concubine, phonograph, store up",
+      "meaning": "store up, save, accumulate",
       "strokes": 13,
       "radical": "艹 (grass)",
       "exampleJp": "アニメ制作のノウハウを蓄積する。",
@@ -7132,7 +7132,7 @@
         {
           "word": "対",
           "reading": "たい",
-          "meaning": "pair, couple, set"
+          "meaning": "versus, against; to (in scores: 3対1)"
         },
         {
           "word": "対象",
@@ -7498,7 +7498,7 @@
         "たす・ける",
         "たた・える"
       ],
-      "meaning": "approve, praise, title or inscription on picture, assist",
+      "meaning": "approve, praise",
       "strokes": 15,
       "radical": "貝 (shell)",
       "compounds": [
@@ -7827,7 +7827,7 @@
       "kunyomi": [
         "くず・れる"
       ],
-      "meaning": "crumble, die, demolish, level",
+      "meaning": "crumble, collapse",
       "strokes": 11,
       "radical": "山 (mountain)",
       "exampleJp": "地震で古い壁が崩れた。",
@@ -8048,7 +8048,7 @@
       "kunyomi": [
         "も・れる"
       ],
-      "meaning": "leak, escape, time",
+      "meaning": "leak, escape",
       "strokes": 14,
       "radical": "氵 (water)",
       "exampleJp": "ガスが漏れているにおいがする。",
@@ -8482,6 +8482,74 @@
         }
       ],
       "strokeOrderLink": "https://jisho.org/search/%E5%AF%8C%23kanji"
+    },
+    {
+      "uid": "n3-kanji-23-6",
+      "level": "N3",
+      "section": "kanji",
+      "lesson": 23,
+      "kanji": "的",
+      "onyomi": [
+        "テキ"
+      ],
+      "kunyomi": [
+        "まと"
+      ],
+      "meaning": "target; -like, -al",
+      "strokes": 8,
+      "radical": "白 (white)",
+      "compounds": [
+        {
+          "word": "目的",
+          "reading": "もくてき",
+          "meaning": "purpose"
+        },
+        {
+          "word": "積極的",
+          "reading": "せっきょくてき",
+          "meaning": "active, positive"
+        },
+        {
+          "word": "的確",
+          "reading": "てきかく",
+          "meaning": "accurate"
+        }
+      ],
+      "strokeOrderLink": "https://jisho.org/search/%E7%9A%84%23kanji"
+    },
+    {
+      "uid": "n3-kanji-23-7",
+      "level": "N3",
+      "section": "kanji",
+      "lesson": 23,
+      "kanji": "身",
+      "onyomi": [
+        "シン"
+      ],
+      "kunyomi": [
+        "み"
+      ],
+      "meaning": "body; oneself",
+      "strokes": 7,
+      "radical": "身 (body)",
+      "compounds": [
+        {
+          "word": "身長",
+          "reading": "しんちょう",
+          "meaning": "height (of a person)"
+        },
+        {
+          "word": "出身",
+          "reading": "しゅっしん",
+          "meaning": "where one comes from"
+        },
+        {
+          "word": "中身",
+          "reading": "なかみ",
+          "meaning": "contents"
+        }
+      ],
+      "strokeOrderLink": "https://jisho.org/search/%E8%BA%AB%23kanji"
     }
   ],
   "24": [

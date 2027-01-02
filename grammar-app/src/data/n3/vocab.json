@@ -1031,7 +1031,7 @@
       "reading": "かくかぞく",
       "meaning": "nuclear family",
       "exampleJp": "最近の日本では核家族が増えている。",
-      "exampleEn": "Nuclear families are increasing in recent Japan.",
+      "exampleEn": "Nuclear families have been increasing in Japan in recent years.",
       "pos": "noun"
     },
     {
@@ -5361,7 +5361,7 @@
       "reading": "なべ",
       "meaning": "pot",
       "exampleJp": "寒い冬には温かい鍋料理が一番だ。",
-      "exampleEn": "Warm pot dish is the best in cold winter.",
+      "exampleEn": "Nothing beats a hot pot on a cold winter's day.",
       "pos": "noun"
     },
     {
@@ -6245,6 +6245,54 @@
       "reading": "ちゅうしょく",
       "meaning": "lunch (same as 昼ご飯 (ひるごはん))",
       "pos": "noun"
+    },
+    {
+      "uid": "n3-vocab-5-93",
+      "level": "N3",
+      "section": "vocab",
+      "lesson": 5,
+      "word": "朝食",
+      "reading": "ちょうしょく",
+      "meaning": "breakfast",
+      "pos": "noun",
+      "exampleJp": "ホテルの朝食は七時からです。",
+      "exampleEn": "Breakfast at the hotel starts at seven."
+    },
+    {
+      "uid": "n3-vocab-5-94",
+      "level": "N3",
+      "section": "vocab",
+      "lesson": 5,
+      "word": "夕食",
+      "reading": "ゆうしょく",
+      "meaning": "dinner, evening meal",
+      "pos": "noun",
+      "exampleJp": "夕食のあとで散歩をした。",
+      "exampleEn": "I took a walk after dinner."
+    },
+    {
+      "uid": "n3-vocab-5-95",
+      "level": "N3",
+      "section": "vocab",
+      "lesson": 5,
+      "word": "温める",
+      "reading": "あたためる",
+      "meaning": "to warm up, to heat",
+      "pos": "verb-ichidan",
+      "exampleJp": "牛乳を温めて飲んだ。",
+      "exampleEn": "I warmed up some milk and drank it."
+    },
+    {
+      "uid": "n3-vocab-5-96",
+      "level": "N3",
+      "section": "vocab",
+      "lesson": 5,
+      "word": "混ぜる",
+      "reading": "まぜる",
+      "meaning": "to mix, to stir",
+      "pos": "verb-ichidan",
+      "exampleJp": "卵と砂糖をよく混ぜてください。",
+      "exampleEn": "Please mix the eggs and sugar well."
     }
   ],
   "6": [
@@ -6291,7 +6339,7 @@
       "lesson": 6,
       "word": "バーゲンセール",
       "reading": "バーゲンセール",
-      "meaning": " (bargain) sale",
+      "meaning": "(bargain) sale",
       "exampleJp": "週末にデパートのバーゲンセールに行く。",
       "exampleEn": "I'm going to the department store's bargain sale on the weekend.",
       "pos": "noun"
@@ -9171,7 +9219,7 @@
       "section": "vocab",
       "lesson": 8,
       "word": "コンピューター室",
-      "reading": "しつ",
+      "reading": "コンピューターしつ",
       "meaning": "computer room",
       "exampleJp": "コンピューター室でレポートを書く。",
       "exampleEn": "Write a report in the computer room."
@@ -11112,8 +11160,8 @@
       "word": "文末",
       "reading": "ぶんまつ",
       "meaning": "sentence ending",
-      "exampleJp": "手紙の文末に自分の名前を書く。",
-      "exampleEn": "Write your name at the sentence ending of the letter.",
+      "exampleJp": "文末に「。」をつけてください。",
+      "exampleEn": "Please put a 。 at the end of the sentence.",
       "pos": "noun"
     },
     {
@@ -12228,7 +12276,7 @@
       "section": "vocab",
       "lesson": 10,
       "word": "高みの見物",
-      "reading": "たかみけんぶつ",
+      "reading": "たかみのけんぶつ",
       "meaning": "standing idly by",
       "exampleJp": "他人の喧嘩を高みの見物する。",
       "exampleEn": "Stand idly by and watch other people's fight."
@@ -15905,7 +15953,7 @@
       "lesson": 12,
       "word": "梅",
       "reading": "うめ",
-      "meaning": "plum, lowest (of a three-tier ranking system)",
+      "meaning": "plum, plum tree",
       "pos": "noun"
     },
     {
@@ -16075,7 +16123,7 @@
       "lesson": 12,
       "word": "馬",
       "reading": "うま",
-      "meaning": "horse; promoted bishop (in Japanese chess known as shogi)",
+      "meaning": "horse",
       "pos": "noun"
     },
     {
@@ -16083,7 +16131,7 @@
       "level": "N3",
       "section": "vocab",
       "lesson": 12,
-      "word": "曇",
+      "word": "曇り",
       "reading": "くもり",
       "meaning": "cloudiness, cloudy weather, shadow",
       "pos": "noun"
@@ -16487,7 +16535,7 @@
       "lesson": 12,
       "word": "影",
       "reading": "かげ",
-      "meaning": "shade, shadow, other side",
+      "meaning": "shadow, silhouette",
       "pos": "noun"
     },
     {
@@ -16557,7 +16605,7 @@
       "lesson": 12,
       "word": "陰",
       "reading": "かげ",
-      "meaning": "shade, shadow, other side",
+      "meaning": "shade; behind, out of sight",
       "pos": "noun"
     },
     {
@@ -23423,7 +23471,7 @@
       "section": "vocab",
       "lesson": 17,
       "word": "ずっと",
-      "reading": "ずうっと",
+      "reading": "ずっと",
       "meaning": "continually",
       "exampleJp": "彼はずっと日本に住んでいる。",
       "exampleEn": "He has been living in Japan continually.",
@@ -24101,7 +24149,7 @@
       "lesson": 17,
       "word": "末",
       "reading": "すえ",
-      "meaning": "the end of, powder",
+      "meaning": "the end (of a period); after (much …)",
       "pos": "noun"
     },
     {
@@ -24676,7 +24724,7 @@
       "reading": "たいした",
       "meaning": "[no] big deal",
       "exampleJp": "たいした怪我ではないので、心配しないでください。",
-      "exampleEn": "It's no big deal of an injury, so please don't worry.",
+      "exampleEn": "It's not a serious injury, so please don't worry.",
       "pos": "determiner"
     },
     {
@@ -25485,9 +25533,9 @@
       "level": "N3",
       "section": "vocab",
       "lesson": 18,
-      "word": "屯",
+      "word": "トン",
       "reading": "トン",
-      "meaning": "ton (unit of weight; usually written トン)",
+      "meaning": "ton (unit of weight)",
       "pos": "noun"
     },
     {
@@ -25606,7 +25654,7 @@
       "level": "N3",
       "section": "vocab",
       "lesson": 18,
-      "word": "略",
+      "word": "ほぼ",
       "reading": "ほぼ",
       "meaning": "almost, roughly, approximately",
       "pos": "adverb"
@@ -26147,8 +26195,8 @@
       "lesson": 18,
       "word": "対",
       "reading": "たい",
-      "meaning": "pair, couple, set",
-      "pos": "conjunction"
+      "meaning": "versus, against; to (in scores: 3対1)",
+      "pos": "noun"
     },
     {
       "uid": "n3-vocab-18-160",
@@ -26277,7 +26325,7 @@
       "lesson": 18,
       "word": "度",
       "reading": "たび",
-      "meaning": "counter for occurrences",
+      "meaning": "time, occasion (〜たびに: every time)",
       "pos": "noun"
     },
     {
@@ -33230,10 +33278,10 @@
       "level": "N3",
       "section": "vocab",
       "lesson": 23,
-      "word": "直",
+      "word": "なお",
       "reading": "なお",
-      "meaning": "straight, mischief, ordinary, common",
-      "pos": "na-adjective"
+      "meaning": "still, even more; furthermore",
+      "pos": "adverb"
     },
     {
       "uid": "n3-vocab-23-86",
@@ -33421,9 +33469,9 @@
       "level": "N3",
       "section": "vocab",
       "lesson": 23,
-      "word": "偶",
+      "word": "たま",
       "reading": "たま",
-      "meaning": "even number, couple, friend",
+      "meaning": "occasional, rare (たまに: once in a while)",
       "pos": "na-adjective"
     },
     {
@@ -35332,7 +35380,7 @@
       "lesson": 24,
       "word": "素",
       "reading": "もと",
-      "meaning": "prime",
+      "meaning": "base, ingredient (e.g. soup base)",
       "pos": "noun"
     },
     {

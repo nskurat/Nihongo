@@ -70,7 +70,7 @@ function errorMessage(body: unknown): string {
 }
 
 /** Gemini answers a bad key with 400 INVALID_ARGUMENT / API_KEY_INVALID rather than 401. */
-function isGeminiBadKey(body: unknown, message: string): boolean {
+export function isGeminiBadKey(body: unknown, message: string): boolean {
   return /api key/i.test(message) || JSON.stringify(body ?? '').includes('API_KEY_INVALID');
 }
 

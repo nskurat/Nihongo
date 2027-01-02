@@ -10,6 +10,15 @@ const SHAPES = [/[〜～]/, /[／/]/, /ます$/, /する$/, /^[ァ-ヶー・]+$/
 /** Asked for their meaning only: they are not read on their own. */
 const NO_READING = /^(particle|prefix|suffix|expression|pattern)$/;
 
+/**
+ * 宛[友人〜] "addressed to [a friend]": a note in the question and in one option only would point at
+ * the answer, so options go without theirs. Kept when nothing else is left, or two would be the same.
+ */
+function withoutNotes(options: string[]): string[] {
+  const bare = options.map((o) => o.replace(/\s*[[［][^\]］]*[\]］]\s*/g, ' ').replace(/ ([,;])/g, '$1').trim());
+  return bare.every(Boolean) && new Set(bare).size === bare.length ? bare : options;
+}
+
 const candidates = new WeakMap<VocabItem, Candidate>();
 
 /** Kept, because a quiz on all levels needs every word once per level. */
@@ -71,7 +80,7 @@ export function wordQuestions(
       kind,
       prompt: toMeaning ? item.word : answer.meaning,
       promptReading: toMeaning && isAmbiguous(item) ? item.reading : undefined,
-      options: options.map((c) => (toMeaning ? c.meaning : c.text)),
+      options: withoutNotes(options.map((c) => (toMeaning ? c.meaning : c.text))),
       correct: options.indexOf(answer),
       about,
     };

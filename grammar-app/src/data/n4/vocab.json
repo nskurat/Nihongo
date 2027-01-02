@@ -216,7 +216,7 @@
       "lesson": 1,
       "word": "遠慮",
       "reading": "えんりょ",
-      "meaning": "to be reserved, to be restrained",
+      "meaning": "reserve, restraint",
       "pos": "noun",
       "suru": true
     },
@@ -269,7 +269,7 @@
       "lesson": 1,
       "word": "出席",
       "reading": "しゅっせき",
-      "meaning": "to attend",
+      "meaning": "attendance",
       "pos": "noun",
       "suru": true
     },
@@ -320,7 +320,7 @@
       "lesson": 1,
       "word": "相談",
       "reading": "そうだん",
-      "meaning": "to discuss",
+      "meaning": "discussion, consultation",
       "pos": "noun",
       "suru": true
     }
@@ -591,6 +591,18 @@
       "reading": "すっと",
       "meaning": "straight, quickly",
       "pos": "adverb"
+    },
+    {
+      "uid": "n4-vocab-2-25",
+      "level": "N4",
+      "section": "vocab",
+      "lesson": 2,
+      "word": "スーパー",
+      "reading": "スーパー",
+      "meaning": "supermarket",
+      "pos": "noun",
+      "exampleJp": "家の近くに大きいスーパーができました。",
+      "exampleEn": "A big supermarket has opened near my house."
     }
   ],
   "3": [
@@ -829,7 +841,7 @@
       "lesson": 3,
       "word": "生活",
       "reading": "せいかつ",
-      "meaning": "to live",
+      "meaning": "life, living",
       "pos": "noun",
       "suru": true
     },
@@ -840,7 +852,7 @@
       "lesson": 3,
       "word": "運動",
       "reading": "うんどう",
-      "meaning": "to exercise",
+      "meaning": "exercise",
       "pos": "noun",
       "suru": true
     },
@@ -851,7 +863,7 @@
       "lesson": 3,
       "word": "食事",
       "reading": "しょくじ",
-      "meaning": "to have a meal",
+      "meaning": "meal",
       "pos": "noun",
       "suru": true
     },
@@ -1165,7 +1177,7 @@
       "lesson": 4,
       "word": "故障",
       "reading": "こしょう",
-      "meaning": "to break-down",
+      "meaning": "breakdown",
       "pos": "noun",
       "suru": true
     },
@@ -1932,7 +1944,7 @@
       "lesson": 6,
       "word": "チェック",
       "reading": "チェック",
-      "meaning": "to check",
+      "meaning": "check",
       "pos": "noun",
       "suru": true
     },
@@ -2073,7 +2085,7 @@
       "lesson": 6,
       "word": "支度",
       "reading": "したく",
-      "meaning": "to prepare",
+      "meaning": "preparation",
       "pos": "noun",
       "suru": true
     },
@@ -2458,7 +2470,7 @@
       "lesson": 7,
       "word": "入学",
       "reading": "にゅうがく",
-      "meaning": "to enter school or university",
+      "meaning": "entering a school or university",
       "pos": "noun",
       "suru": true
     },
@@ -2469,7 +2481,7 @@
       "lesson": 7,
       "word": "計画",
       "reading": "けいかく",
-      "meaning": "to plan",
+      "meaning": "plan",
       "pos": "noun",
       "suru": true
     },
@@ -3366,8 +3378,8 @@
       "section": "vocab",
       "lesson": 10,
       "word": "この辺",
-      "reading": "へん",
-      "romaji": "hen'",
+      "reading": "このへん",
+      "romaji": "kono hen",
       "pos": "noun",
       "meaning": "This neighborhood, around here",
       "exampleJp": "この辺においしいラーメン屋はありませんか。",
@@ -3463,8 +3475,8 @@
       "romaji": "touchakushimasu",
       "pos": "verb-irregular",
       "meaning": "Arrive",
-      "exampleJp": "飛行機が遅れた場合は、ホテルに連絡してください。",
-      "exampleEn": "If the plane is delayed, please contact the hotel.",
+      "exampleJp": "飛行機は午後三時に空港に到着します。",
+      "exampleEn": "The plane arrives at the airport at three in the afternoon.",
       "lemma": "到着する",
       "lemmaReading": "とうちゃくする"
     },
@@ -3643,7 +3655,7 @@
       "lesson": 10,
       "word": "運転",
       "reading": "うんてん",
-      "meaning": "to drive",
+      "meaning": "driving",
       "pos": "noun",
       "suru": true
     },
@@ -3734,7 +3746,7 @@
       "lesson": 10,
       "word": "出発",
       "reading": "しゅっぱつ",
-      "meaning": "to depart",
+      "meaning": "departure",
       "pos": "noun",
       "suru": true
     },
@@ -4064,7 +4076,7 @@
       "lesson": 11,
       "word": "退院",
       "reading": "たいいん",
-      "meaning": "to leave hospital",
+      "meaning": "leaving hospital",
       "pos": "noun",
       "suru": true
     },
@@ -4237,7 +4249,7 @@
       "lesson": 11,
       "word": "入院",
       "reading": "にゅういん",
-      "meaning": "to hospitalise",
+      "meaning": "going into hospital, hospitalisation",
       "pos": "noun",
       "suru": true
     },
@@ -4266,9 +4278,9 @@
       "level": "N4",
       "section": "vocab",
       "lesson": 11,
-      "word": "看護婦",
-      "reading": "かんごふ",
-      "meaning": "(female) nurse",
+      "word": "看護師",
+      "reading": "かんごし",
+      "meaning": "nurse",
       "pos": "noun"
     }
   ],
@@ -5410,8 +5422,8 @@
       "section": "vocab",
       "lesson": 15,
       "word": "まちがい電話",
-      "reading": "でんわ",
-      "romaji": "denwa",
+      "reading": "まちがいでんわ",
+      "romaji": "machigaidenwa",
       "pos": "noun",
       "meaning": "Wrong (telephone) number",
       "exampleJp": "夜中にまちがい電話がかかってきて、起きてしまいました。",
@@ -7002,7 +7014,7 @@
       "lesson": 19,
       "word": "輸出",
       "reading": "ゆしゅつ",
-      "meaning": "to export",
+      "meaning": "export",
       "pos": "noun",
       "suru": true
     },
@@ -7074,7 +7086,7 @@
       "lesson": 19,
       "word": "生産",
       "reading": "せいさん",
-      "meaning": "to produce",
+      "meaning": "production",
       "pos": "noun",
       "suru": true
     },
@@ -7156,7 +7168,7 @@
       "lesson": 19,
       "word": "放送",
       "reading": "ほうそう",
-      "meaning": "to broadcast",
+      "meaning": "broadcast",
       "pos": "noun",
       "suru": true
     }
@@ -8121,7 +8133,7 @@
       "lesson": 22,
       "word": "招待",
       "reading": "しょうたい",
-      "meaning": "to invite",
+      "meaning": "invitation",
       "pos": "noun",
       "suru": true
     },
@@ -8152,7 +8164,7 @@
       "lesson": 22,
       "word": "喧嘩",
       "reading": "けんか",
-      "meaning": "to quarrel",
+      "meaning": "quarrel, fight",
       "pos": "noun",
       "suru": true
     },
@@ -8386,7 +8398,7 @@
       "lesson": 23,
       "word": "世話",
       "reading": "せわ",
-      "meaning": "to look after",
+      "meaning": "care, looking after",
       "pos": "noun",
       "suru": true
     },
@@ -8763,7 +8775,7 @@
       "lesson": 24,
       "word": "あいさつ",
       "reading": "あいさつ",
-      "meaning": "to greet",
+      "meaning": "greeting",
       "pos": "noun",
       "suru": true
     },
@@ -8785,7 +8797,7 @@
       "lesson": 24,
       "word": "承知",
       "reading": "しょうち",
-      "meaning": "to consent",
+      "meaning": "consent, agreement",
       "pos": "noun",
       "suru": true
     },
@@ -8866,7 +8878,7 @@
       "lesson": 24,
       "word": "案内",
       "reading": "あんない",
-      "meaning": "to guide",
+      "meaning": "guidance, showing around",
       "pos": "noun",
       "suru": true
     },

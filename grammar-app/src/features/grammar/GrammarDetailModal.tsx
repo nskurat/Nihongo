@@ -1,4 +1,5 @@
 import { X, BookOpen, Sparkles, Loader2, Lightbulb, Code2 } from 'lucide-react';
+import GrammarExplanation from './GrammarExplanation';
 import MarkdownViewer from '../../components/common/MarkdownViewer';
 import AiErrorNote from '../../components/common/AiErrorNote';
 import SpeakButton from '../../components/common/SpeakButton';
@@ -50,15 +51,14 @@ export default function GrammarDetailModal({
           <X size={18} />
         </button>
 
-        <div className="flex items-center gap-2 mb-2">
+        <div className="flex items-center gap-2 mb-2 pr-10">
           <span className="px-2.5 py-0.5 bg-indigo-500/30 border border-indigo-400/40 text-indigo-200 text-xs font-bold rounded-md uppercase tracking-wider">
             {activeLevel} Grammar Breakdown
           </span>
-          <span className="text-xs text-slate-400 font-mono">ID: {item.uid}</span>
         </div>
 
         <h2 id="grammar-detail-title" className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-          {item.title}
+          <span lang="ja">{item.title}</span>
         </h2>
 
         <div className="mt-3 flex flex-wrap items-center gap-3">
@@ -69,7 +69,7 @@ export default function GrammarDetailModal({
 
           {item.meaning && (
             <div className="text-xs text-slate-300 font-medium italic">
-              {showTranslations ? `"${item.meaning}"` : '••••••'}
+              {showTranslations ? item.meaning : '••••••'}
             </div>
           )}
         </div>
@@ -101,10 +101,7 @@ export default function GrammarDetailModal({
           </div>
         )}
 
-        {/* Formatted Markdown Content / Tables */}
-        <div>
-          <MarkdownViewer content={item.details || item.explanation} />
-        </div>
+        <GrammarExplanation item={item} />
 
         {/* Example Sentences */}
         {item.examples && item.examples.length > 0 && (
@@ -119,9 +116,9 @@ export default function GrammarDetailModal({
                   className="p-3.5 bg-slate-50 rounded-xl border border-slate-200/80 flex items-center gap-2"
                 >
                   <div className="flex-1 min-w-0 space-y-1">
-                    <div className="font-bold text-slate-900 text-sm leading-relaxed">{ex.jp}</div>
+                    <div lang="ja" className="font-medium text-slate-900 text-base leading-relaxed">{ex.jp}</div>
                     {showTranslations && (
-                      <div className="text-slate-600 text-xs">{ex.en}</div>
+                      <div className="text-slate-600 text-sm">{ex.en}</div>
                     )}
                   </div>
                   <SpeakButton text={sentenceSpeech(ex.jp)} label={ex.jp} />

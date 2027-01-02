@@ -111,6 +111,11 @@ describe('wordQuestions', () => {
     expect(new Set(asked([empty, ...PLAIN]))).toEqual(new Set([undefined]));
   });
 
+  it('leaves bracketed notes out of the options, which they would give away', () => {
+    const jilt = word('振る[彼女を〜]', 'jilt [a girlfriend]');
+    for (const option of optionsFor(jilt, [jilt, ...PLAIN])) expect(option).not.toMatch(/[[\]]/);
+  });
+
   it('does not offer two wrong options that mean the same', () => {
     const level = [word('本', 'book'), word('犬', 'dog'), word('ワンちゃん', 'dog'), word('猫', 'cat')];
     expect(wordQuestions([level[0]], level, NO_KANJI, seeded())).toEqual([]);

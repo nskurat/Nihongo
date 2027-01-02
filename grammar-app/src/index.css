@@ -181,6 +181,24 @@
   display: none !important;
 }
 
+/* Japanese text: the same Latin letters as the rest of the page, then a Japanese font, so kanji never
+   take their Chinese shapes. */
+@layer base {
+  :lang(ja) {
+    font-family: -apple-system, 'Segoe UI', Roboto, 'Hiragino Sans', 'Noto Sans JP', 'Noto Sans CJK JP', 'Yu Gothic',
+      Meiryo, sans-serif;
+  }
+}
+
+.page-loading {
+  animation: page-loading 0.2s 0.3s backwards;
+}
+@keyframes page-loading {
+  from {
+    opacity: 0;
+  }
+}
+
 /* Keyboard focus: one visible ring for every control that doesn't draw its own
    (inputs keep their focus:ring utilities). In the base layer, so utilities win.
    On the indigo header the ring is white, or it would vanish. */

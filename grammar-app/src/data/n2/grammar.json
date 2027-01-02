@@ -327,7 +327,17 @@
         "cause-reason",
         "obligation-necessity"
       ],
-      "details": "約束した**以上**、守らなければならない。\n*(Now that I've promised, I have to keep it.)*\n学生である**以上は**、勉強を第一に考えるべきだ。\n*(As long as you are a student, you should put your studies first.)*\n\nVery close to からには and 上は; all three take a fixed fact and draw a necessary conclusion. 以上 is the most neutral and common of the three. The second clause is typically べきだ, なければならない, つもりだ or a command, not a neutral description."
+      "details": "約束した**以上**、守らなければならない。\n*(Now that I've promised, I have to keep it.)*\n学生である**以上は**、勉強を第一に考えるべきだ。\n*(As long as you are a student, you should put your studies first.)*\n\nVery close to からには and 上は; all three take a fixed fact and draw a necessary conclusion. 以上 is the most neutral and common of the three. The second clause is typically べきだ, なければならない, つもりだ or a command, not a neutral description.",
+      "quiz": [
+        {
+          "sentence": "約束した【以上】、守らなければならない。",
+          "wrong": [
+            "あげく",
+            "ばかりか",
+            "反面"
+          ]
+        }
+      ]
     }
   ],
   "4": [
@@ -2146,7 +2156,17 @@
         "emotion-expression",
         "emphasis-assertion"
       ],
-      "details": "彼の歌には人の心を動かす**ものがある**。\n*(There's something in his singing that moves people's hearts.)*\n毎日同じ作業を続けるのは、つらい**ものがある**。\n*(Doing the same work every day really is tough.)*\n\nIt softens and deepens a judgment at the same time: つらいものがある sounds more heartfelt than つらい. Common with words of feeling or evaluation: 感じるものがある, 見るべきものがある ('worth seeing')."
+      "details": "彼の歌には人の心を動かす**ものがある**。\n*(There's something in his singing that moves people's hearts.)*\n毎日同じ作業を続けるのは、つらい**ものがある**。\n*(Doing the same work every day really is tough.)*\n\nIt softens and deepens a judgment at the same time: つらいものがある sounds more heartfelt than つらい. Common with words of feeling or evaluation: 感じるものがある, 見るべきものがある ('worth seeing').",
+      "quiz": [
+        {
+          "sentence": "彼の歌には人の心を動かす【ものがある】。",
+          "wrong": [
+            "ものではない",
+            "ことはない",
+            "わけにはいかない"
+          ]
+        }
+      ]
     }
   ],
   "21": [
@@ -2199,7 +2219,17 @@
         "emphasis-assertion",
         "formal-written"
       ],
-      "details": "成功したのは、皆さんの協力があったから**にほかならない**。\n*(Our success is due to nothing other than everyone's cooperation.)*\nこの結果は、努力の成果**にほかならない**。\n*(This result is nothing other than the fruit of hard work.)*\n\nCommon with reasons: からにほかならない ('it is precisely because'). It's formal and written, often in speeches and essays. 他ならない in kanji."
+      "details": "成功したのは、皆さんの協力があったから**にほかならない**。\n*(Our success is due to nothing other than everyone's cooperation.)*\nこの結果は、努力の成果**にほかならない**。\n*(This result is nothing other than the fruit of hard work.)*\n\nCommon with reasons: からにほかならない ('it is precisely because'). It's formal and written, often in speeches and essays. 他ならない in kanji.",
+      "quiz": [
+        {
+          "sentence": "この結果は、努力の成果【にほかならない】。",
+          "wrong": [
+            "に越したことはない",
+            "わけにはいかない",
+            "ようがない"
+          ]
+        }
+      ]
     },
     {
       "uid": "n2-grammar-21-3",
@@ -2278,7 +2308,17 @@
         "emphasis-assertion",
         "definition-meaning"
       ],
-      "details": "困っている人を助けるのが、友達**というものだ**。\n*(Helping someone in trouble — that's what a friend is.)*\n一度会っただけで結婚を決めるなんて、無理**というものだ**。\n*(Deciding to marry after meeting just once is simply unreasonable.)*\n\nWith a noun it defines its essence (人生, 親, 友達というものだ). With an evaluation it presents the speaker's opinion as obvious (わがままというものだ, 'that's just selfish'). The negative というものではない (this lesson) means something different."
+      "details": "困っている人を助けるのが、友達**というものだ**。\n*(Helping someone in trouble — that's what a friend is.)*\n一度会っただけで結婚を決めるなんて、無理**というものだ**。\n*(Deciding to marry after meeting just once is simply unreasonable.)*\n\nWith a noun it defines its essence (人生, 親, 友達というものだ). With an evaluation it presents the speaker's opinion as obvious (わがままというものだ, 'that's just selfish'). The negative というものではない (this lesson) means something different.",
+      "quiz": [
+        {
+          "sentence": "困っている人を助けるのが、友達【というものだ】。",
+          "wrong": [
+            "どころではない",
+            "に越したことはない",
+            "わけにはいかない"
+          ]
+        }
+      ]
     },
     {
       "uid": "n2-grammar-22-2",
@@ -2717,7 +2757,7 @@
           "en": "What with preparing to move and work and so on, I'm busy every day."
         },
         {
-          "jp": "合格の知らせを聞いて、うれしいやら驚いたやらで、言葉が出なかった。",
+          "jp": "合格の知らせを聞いて、うれしいやらびっくりするやらで、言葉が出なかった。",
           "en": "When I heard I'd passed, I was so happy and surprised I couldn't speak."
         }
       ],

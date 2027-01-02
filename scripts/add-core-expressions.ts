@@ -1,13 +1,16 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { applyCoreExpressions, type LessonFile } from './lib/coreExpressions';
+import { refuseReplay } from './lib/finishedScript';
 
 /**
  * Puts the N5 core expressions (greetings, 日本語) into their lessons in n5/vocab.json,
  * moving them out of the former lesson 26. Table and placement: scripts/lib/coreExpressions.ts.
- * Deterministic and idempotent.
+ * Finished: later edits changed these rows, so a rerun is no longer harmless.
  *
  *   npx tsx scripts/add-core-expressions.ts [--dry-run]
  */
+
+refuseReplay('would add ten N5 rows that were since merged or reworded');
 
 const PATH = 'grammar-app/src/data/n5/vocab.json';
 const DRY = process.argv.includes('--dry-run');

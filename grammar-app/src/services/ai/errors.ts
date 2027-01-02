@@ -4,6 +4,8 @@
  * without parsing messages.
  */
 
+import { isGeminiBadKey } from './modelListing';
+
 export type AiErrorKind =
   /** No API key stored for the provider: open AI settings. */
   | 'missing-key'
@@ -15,6 +17,8 @@ export type AiErrorKind =
   | 'network'
   /** The model answered but the reply can't be used (bad JSON, missing fields, nothing usable). */
   | 'bad-response'
+  /** The result arrived but the browser could not keep it (storage full or blocked). */
+  | 'not-saved'
   /** Any other non-2xx from the provider; 5xx is retryable. */
   | 'provider';
 
@@ -71,9 +75,20 @@ export async function requestJson(provider: string, url: string, init: RequestIn
   }
   if (!res.ok) {
     const errData = (await res.json().catch(() => ({}))) as { error?: { message?: string } };
-    throw aiErrorFromStatus(provider, res.status, errData.error?.message);
+    const message = errData.error?.message;
+    if (res.status === 400 && isGeminiBadKey(errData, message ?? '')) throw new AiError('auth', message ?? 'API key rejected', { status: 400 });
+    throw aiErrorFromStatus(provider, res.status, message);
   }
-  return res.json();
+  try {
+    return await res.json();
+  } catch (err) {
+    throw new AiError('bad-response', `${provider}'s reply was not JSON`, { cause: err });
+  }
+}
+
+/** A reply that stopped at the length limit is half an answer: saved, it could never be asked for again. */
+export function refuseCutOff(provider: string, cutOff: boolean): void {
+  if (cutOff) throw new AiError('bad-response', `${provider}'s reply was cut off at the length limit`);
 }
 
 /** Runs `parse` over a model reply; any failure becomes a 'bad-response' AiError. */
@@ -100,7 +115,10 @@ export function aiErrorMessage(err: unknown): string {
       return "Couldn't reach the AI provider. Check your connection and try again.";
     case 'bad-response':
       return "The AI's reply couldn't be used. Try again.";
+    case 'not-saved':
+      return 'Your browser storage is full or blocked, so this will be gone when you leave or reload the page.';
     case 'provider':
+      if (e.status === 404) return 'The AI model is not available. Choose another one in AI settings.';
       return `The AI provider returned an error${e.status ? ` (${e.status})` : ''}. Try again later.`;
   }
 }

@@ -38,6 +38,15 @@ export abstract class BaseReadingStorageAdapter {
   abstract clearHistory(): Promise<ReadingHistoryEntry[]>;
 }
 
+/** Reading `window.localStorage` itself throws when the browser blocks site data. */
+function browserStorage(): StorageLike | null {
+  try {
+    return typeof window === 'undefined' ? null : window.localStorage;
+  } catch {
+    return null;
+  }
+}
+
 /**
  * LocalStorage Implementation of the Reading Storage Adapter
  */
@@ -45,7 +54,7 @@ export class LocalStorageReadingAdapter extends BaseReadingStorageAdapter {
   private storage: StorageLike | null;
   private memoryStore: Map<string, string>;
 
-  constructor(storage: StorageLike | null = typeof window !== 'undefined' ? window.localStorage : null) {
+  constructor(storage: StorageLike | null = browserStorage()) {
     super();
     this.storage = storage;
     this.memoryStore = new Map();

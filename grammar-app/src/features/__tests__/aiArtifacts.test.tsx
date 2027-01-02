@@ -86,7 +86,7 @@ describe('AI artifacts on study cards', () => {
     renderWithRouter(<App />, { route: '/n5/vocab/1' });
     await screen.findByText('学生');
     await user.click(within(card('学生')).getByRole('button', { name: /Explain Usage/ }));
-    await waitFor(() => expect(screen.getByRole('dialog', { name: 'AI Provider Settings' })).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByRole('dialog', { name: 'AI settings' })).toBeInTheDocument());
     expect(screen.queryByText(/key was rejected/)).not.toBeInTheDocument();
   });
 });

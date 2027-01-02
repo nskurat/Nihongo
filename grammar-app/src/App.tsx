@@ -2,6 +2,7 @@ import { lazy, Suspense, useState } from 'react';
 import { Routes, Route, Navigate, useLocation, useParams } from 'react-router-dom';
 import Header from './components/common/Header';
 import ErrorBoundary from './components/common/ErrorBoundary';
+import PageLoading from './components/common/PageLoading';
 import GrammarSection from './features/grammar/GrammarSection';
 import VocabSection from './features/vocab/VocabSection';
 import KanjiSection from './features/kanji/KanjiSection';
@@ -56,7 +57,7 @@ function ContentWrapper() {
         <KanjiSection activeLevel={parsedLevel} activeLesson={parsedLesson} />
       )}
       {parsedSection === 'reading' && (
-        <Suspense fallback={<div className="max-w-6xl mx-auto p-6" aria-busy="true" />}>
+        <Suspense fallback={<PageLoading />}>
           <ReadingSection activeLevel={parsedLevel} />
         </Suspense>
       )}
@@ -72,7 +73,7 @@ function Landing() {
   if (target) return <Navigate to={`/${target.level.toLowerCase()}/${target.section}/${target.lesson}`} replace />;
   if (location.pathname !== '/') return <Navigate to="/" replace />;
   return (
-    <Suspense fallback={<div className="max-w-6xl mx-auto p-6" aria-busy="true" />}>
+    <Suspense fallback={<PageLoading />}>
       <HomePage />
     </Suspense>
   );
@@ -103,7 +104,7 @@ export default function App() {
               <Route
                 path="/search"
                 element={
-                  <Suspense fallback={<div className="max-w-6xl mx-auto p-6" aria-busy="true" />}>
+                  <Suspense fallback={<PageLoading />}>
                     <SearchPage />
                   </Suspense>
                 }
@@ -111,7 +112,7 @@ export default function App() {
               <Route
                 path={REVIEW_PATH}
                 element={
-                  <Suspense fallback={<div className="max-w-xl mx-auto p-6" aria-busy="true" />}>
+                  <Suspense fallback={<PageLoading />}>
                     <ReviewPage />
                   </Suspense>
                 }
@@ -119,7 +120,7 @@ export default function App() {
               <Route
                 path={CUSTOM_QUIZ_PATH}
                 element={
-                  <Suspense fallback={<div className="max-w-xl mx-auto p-6" aria-busy="true" />}>
+                  <Suspense fallback={<PageLoading />}>
                     <QuizSetupPage />
                   </Suspense>
                 }
@@ -127,7 +128,7 @@ export default function App() {
               <Route
                 path={`${CUSTOM_QUIZ_PATH}/run`}
                 element={
-                  <Suspense fallback={<div className="max-w-xl mx-auto p-6" aria-busy="true" />}>
+                  <Suspense fallback={<PageLoading />}>
                     <CustomQuizPage />
                   </Suspense>
                 }
@@ -135,7 +136,7 @@ export default function App() {
               <Route
                 path={`/:level/${FLASHCARDS}/:deck`}
                 element={
-                  <Suspense fallback={<div className="max-w-xl mx-auto p-6" aria-busy="true" />}>
+                  <Suspense fallback={<PageLoading />}>
                     <FlashcardsPage />
                   </Suspense>
                 }
@@ -143,7 +144,7 @@ export default function App() {
               <Route
                 path={`/:level/${QUIZ}/:deck`}
                 element={
-                  <Suspense fallback={<div className="max-w-xl mx-auto p-6" aria-busy="true" />}>
+                  <Suspense fallback={<PageLoading />}>
                     <QuizPage />
                   </Suspense>
                 }
@@ -158,7 +159,7 @@ export default function App() {
 
       <footer className="mt-12 py-6 border-t border-slate-200 bg-white/50 text-center text-xs text-slate-500">
         <div className="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-2">
-          <span>Japanese Study Portal • JLPT N5–N1</span>
+          <span>Japanese Study Guide • JLPT N5–N1</span>
           <button
             type="button"
             onClick={() => setShowSources(true)}

@@ -10,6 +10,9 @@ import { mockSpeech } from '../../../test/mockSpeech';
 import { renderWithRouter } from '../../../test/renderWithRouter';
 import type { VocabItem } from '../../../types/japanese';
 
+// These tests click faster than anyone taps; the guard has its own test (features/__tests__/tapGuard.test.tsx).
+vi.mock('../../useTapGuard', () => ({ useTapGuard: () => ({}) }));
+
 const DECK = '/n5/flashcards/vocab-1';
 const word = (n: number, w: string, reading: string, extra: Partial<VocabItem> = {}): VocabItem => ({
   uid: `n5-vocab-1-${n}`, level: 'N5', section: 'vocab', lesson: 1, word: w, reading, meaning: `meaning ${n}`, ...extra,

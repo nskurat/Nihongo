@@ -6,9 +6,9 @@ export interface SectionTheme {
   icon: LucideIcon;
   /** Sidebar heading noun: "N5 Lessons (1–25)", "N5 Vocab (1–25)". */
   sidebarLabel: string;
-  /** Banner subtitle after the level badge. */
+  /** The section's name in the banner, after the level. */
   subtitle: string;
-  /** Unit after the item count: "12 Patterns". */
+  /** Unit after the item count: "12 patterns". */
   countNoun: string;
   emptyTitle: string;
   emptyPreparing: (lesson: number) => string;
@@ -30,7 +30,6 @@ export interface SectionTheme {
     levelBadge: string;
     headingBorder: string;
     focusRing: string;
-    countBadge: string;
     retry: string;
     /** The "Study" (flashcards) button. */
     study: string;
@@ -41,8 +40,8 @@ export const sectionTheme: Record<StudySection, SectionTheme> = {
   grammar: {
     icon: LayoutTemplate,
     sidebarLabel: 'Lessons',
-    subtitle: 'Grammar Reference',
-    countNoun: 'Patterns',
+    subtitle: 'Grammar',
+    countNoun: 'patterns',
     emptyTitle: 'No grammar patterns found',
     emptyPreparing: (lesson) => `Grammar patterns for Lesson ${lesson} are currently being prepared.`,
     emptySearch: (q, lesson) => `No results match your search "${q}" in Lesson ${lesson}.`,
@@ -57,7 +56,6 @@ export const sectionTheme: Record<StudySection, SectionTheme> = {
       levelBadge: 'bg-indigo-100 text-indigo-800',
       headingBorder: 'border-indigo-500',
       focusRing: 'focus:ring-indigo-500',
-      countBadge: 'bg-indigo-50 border-indigo-100 text-indigo-700',
       retry: 'bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border-indigo-200',
       study: 'bg-indigo-700 hover:bg-indigo-800',
     },
@@ -65,8 +63,8 @@ export const sectionTheme: Record<StudySection, SectionTheme> = {
   vocab: {
     icon: BookText,
     sidebarLabel: 'Vocab',
-    subtitle: 'Vocabulary List',
-    countNoun: 'Words',
+    subtitle: 'Vocabulary',
+    countNoun: 'words',
     emptyTitle: 'No vocabulary found',
     emptyPreparing: (lesson) => `Vocabulary for Lesson ${lesson} is currently being prepared.`,
     emptySearch: (q) => `No results match your search "${q}".`,
@@ -81,7 +79,6 @@ export const sectionTheme: Record<StudySection, SectionTheme> = {
       levelBadge: 'bg-emerald-100 text-emerald-800',
       headingBorder: 'border-emerald-500',
       focusRing: 'focus:ring-emerald-500',
-      countBadge: 'bg-emerald-50 border-emerald-100 text-emerald-700',
       retry: 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border-emerald-200',
       study: 'bg-emerald-700 hover:bg-emerald-800',
     },
@@ -89,8 +86,8 @@ export const sectionTheme: Record<StudySection, SectionTheme> = {
   kanji: {
     icon: Languages,
     sidebarLabel: 'Kanji',
-    subtitle: 'Kanji List',
-    countNoun: 'Kanji',
+    subtitle: 'Kanji',
+    countNoun: 'kanji',
     emptyTitle: 'No kanji found',
     emptyPreparing: (lesson) => `Kanji for Lesson ${lesson} are currently being prepared.`,
     emptySearch: (q) => `No results match your search "${q}".`,
@@ -105,7 +102,6 @@ export const sectionTheme: Record<StudySection, SectionTheme> = {
       levelBadge: 'bg-rose-100 text-rose-800',
       headingBorder: 'border-rose-500',
       focusRing: 'focus:ring-rose-500',
-      countBadge: 'bg-rose-50 border-rose-100 text-rose-700',
       retry: 'bg-rose-50 hover:bg-rose-100 text-rose-700 border-rose-200',
       study: 'bg-rose-700 hover:bg-rose-800',
     },

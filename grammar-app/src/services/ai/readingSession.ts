@@ -225,7 +225,7 @@ export function planOpenStory(
 
 /** Label of the "open this story in Studio" action: says when it will switch level. */
 export function openStoryLabel(entryLevel: LevelType, headerLevel: LevelType): string {
-  return entryLevel === headerLevel ? 'Practice in Studio' : `Open in ${entryLevel} →`;
+  return entryLevel === headerLevel ? 'Open and practise' : `Open in ${entryLevel} →`;
 }
 
 /**

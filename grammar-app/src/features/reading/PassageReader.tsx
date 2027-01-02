@@ -203,7 +203,7 @@ export default function PassageReader({ studio }: { studio: ReadingStudio }) {
               <div>
                 <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
                   <BookOpen size={18} className="text-indigo-600" />
-                  5-Question Comprehension Test (読解問題)
+                  {questions.length}-Question Comprehension Test (読解問題)
                 </h3>
                 <p className="text-xs text-slate-500 mt-0.5">
                   Answer the questions below to test your understanding of the passage.
@@ -229,19 +229,19 @@ export default function PassageReader({ studio }: { studio: ReadingStudio }) {
             />
 
             {/* Quiz Completion Banner */}
-            {answeredCount === 5 && (
+            {answeredCount === questions.length && (
               <div className="p-6 bg-gradient-to-r from-indigo-500 via-indigo-600 to-indigo-700 text-white rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4 animate-scale-up">
                 <div className="text-center sm:text-left">
                   <h4 className="text-xl font-extrabold flex items-center justify-center sm:justify-start gap-2">
                     <Award size={22} className="text-amber-300" />
-                    {correctCount === 5
-                      ? '🎌 Perfect Score! 5 / 5!'
-                      : correctCount >= 3
-                      ? '👏 Great Job! ' + correctCount + ' / 5'
-                      : '💪 Good Practice! ' + correctCount + ' / 5'}
+                    {correctCount === questions.length
+                      ? `🎌 Perfect Score! ${correctCount} / ${questions.length}!`
+                      : correctCount >= questions.length * 0.6
+                      ? `👏 Great Job! ${correctCount} / ${questions.length}`
+                      : `💪 Good Practice! ${correctCount} / ${questions.length}`}
                   </h4>
                   <p className="text-xs text-indigo-100 mt-1">
-                    You have completed all 5 comprehension questions for this passage.
+                    You have completed all {questions.length} comprehension questions for this passage.
                   </p>
                 </div>
 
