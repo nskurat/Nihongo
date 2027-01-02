@@ -11,6 +11,11 @@ vocabulary (with verb and adjective forms at N5 and N4), kanji and grammar quizz
 each on one lesson, every lesson up to it, the whole level, or several levels.
 Ideas for later: a mix of the earlier levels in full and this level up to the lesson; forms at N3 and up; those listed at the end of the spec's "Pull requests".
 
+- **Say why after a wrong grammar answer** (the user's idea). Today the quiz shows the right pattern and
+  its meaning, not the rule. Every grammar point already has a one-line `summary`: show it on a wrong
+  answer, with a link to the point in its lesson. No data work; keep the bar short on phones. It explains
+  the right answer only; why the chosen option is wrong would need text written for each option.
+
 ## Later: Beyond JLPT
 
 Topics that cut across sentence patterns, so no N level holds them. Shape: a separate area of

@@ -250,7 +250,7 @@ export default function Header() {
               key={sec.id}
               onClick={() => handleSectionChange(sec.id)}
               aria-current={isActive ? 'page' : undefined}
-              className={`relative flex items-center gap-2 px-5 max-lg:px-3 max-[379px]:px-1.5 py-2.5 font-semibold text-sm max-[379px]:text-xs border-b-2 transition-all cursor-pointer whitespace-nowrap ${
+              className={`relative flex items-center gap-2 px-5 max-lg:px-3 max-md:px-2 max-[379px]:px-1.5 py-2.5 font-semibold text-sm max-[379px]:text-xs border-b-2 transition-all cursor-pointer whitespace-nowrap ${
                 isActive
                   ? 'border-white text-white bg-white/10 rounded-t-lg'
                   : 'border-transparent text-indigo-200 hover:text-white hover:bg-white/5 rounded-t-lg'
