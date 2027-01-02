@@ -4,7 +4,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { DEFAULT_LAST_LESSON, useAppStore } from '../../store/useAppStore';
 import type { LevelType } from '../../types/japanese';
 import {
-  CustomQuiz, LEVELS, parseCustomQuiz, QUIZ_SECTIONS, quizParts, runPath, setupPath, suggestQuiz, wholeLevel,
+  CustomQuiz, LEVELS, parseCustomQuiz, QUIZ_LENGTHS, QUIZ_SECTIONS, quizParts, runPath, setupPath, suggestQuiz, wholeLevel,
 } from '../../utils/customQuiz';
 import { hasGrammarQuiz, LevelSpan } from '../../utils/decks';
 import { LESSON_RANGES } from '../../utils/levels';
@@ -14,6 +14,8 @@ import { FOCUS, PRIMARY } from '../practiceStyles';
 const TOGGLE = `relative flex-auto min-h-12 px-3 min-[380px]:px-5 md:px-8 rounded-xl border font-semibold text-sm cursor-pointer transition-colors ${FOCUS}`;
 const TOGGLE_ON = 'bg-emerald-50 border-emerald-700 text-emerald-900';
 const TOGGLE_OFF = 'bg-white border-slate-300 text-slate-700 hover:bg-slate-100';
+const LENGTH =
+  'relative flex-1 min-h-12 inline-flex items-center justify-center rounded-xl border font-semibold text-sm cursor-pointer transition-colors bg-white border-slate-300 text-slate-700 hover:bg-slate-100 has-checked:bg-emerald-50 has-checked:border-emerald-700 has-checked:text-emerald-900 has-focus-visible:ring-2 has-focus-visible:ring-offset-2 has-focus-visible:ring-indigo-600';
 const SELECT = `min-h-11 px-2 rounded-lg border border-slate-400 bg-white font-semibold text-slate-800 cursor-pointer ${FOCUS}`;
 
 /** Why the quiz can't start, or what it leaves out; null when there is nothing to say. */
@@ -38,7 +40,7 @@ export default function QuizSetupPage() {
   );
   /** Lessons of a level that was switched off, for when it is switched on again. */
   const [spanOf, setSpanOf] = useState<Partial<Record<LevelType, LevelSpan>>>({});
-  const { sections, spans } = quiz;
+  const { sections, spans, count } = quiz;
   const ready = quizParts(quiz).length > 0;
   const note = noteFor(quiz);
 
@@ -51,7 +53,7 @@ export default function QuizSetupPage() {
     const current = spans.find((s) => s.level === level);
     if (current) setSpanOf({ ...spanOf, [level]: current });
     change({
-      sections,
+      ...quiz,
       spans: LEVELS.flatMap((l) => {
         const span = spans.find((s) => s.level === l);
         if (l !== level) return span ? [span] : [];
@@ -63,7 +65,7 @@ export default function QuizSetupPage() {
   /** Moving one end past the other takes the other along. */
   const setEnd = (level: LevelType, end: 'from' | 'to', lesson: number) =>
     change({
-      sections,
+      ...quiz,
       spans: spans.map((s) => {
         if (s.level !== level) return s;
         return end === 'from' ? { level, from: lesson, to: Math.max(lesson, s.to) } : { level, from: Math.min(lesson, s.from), to: lesson };
@@ -73,7 +75,7 @@ export default function QuizSetupPage() {
   return (
     <main className="max-w-xl mx-auto w-full p-4 md:py-8">
       <h2 className="text-2xl font-extrabold text-slate-900">Make a quiz</h2>
-      <p className="mt-1 text-slate-600">Up to ten questions, shared evenly between everything you choose.</p>
+      <p className="mt-1 text-slate-600">Questions are shared evenly between everything you choose.</p>
 
       <form
         className="mt-6 space-y-6"
@@ -90,7 +92,7 @@ export default function QuizSetupPage() {
                 key={section}
                 on={sections.includes(section)}
                 label={SECTIONS.find((s) => s.id === section)!.label}
-                onClick={() => change({ sections: QUIZ_SECTIONS.filter((s) => sections.includes(s) !== (s === section)), spans })}
+                onClick={() => change({ ...quiz, sections: QUIZ_SECTIONS.filter((s) => sections.includes(s) !== (s === section)) })}
               />
             ))}
           </div>
@@ -121,6 +123,19 @@ export default function QuizSetupPage() {
             </ul>
           </fieldset>
         )}
+
+        <fieldset>
+          <legend className="font-bold text-slate-800">Number of questions</legend>
+          <div className="mt-2 flex gap-2">
+            {QUIZ_LENGTHS.map((n) => (
+              <label key={n} className={LENGTH}>
+                <input type="radio" name="count" checked={n === count} onChange={() => change({ ...quiz, count: n })} className="sr-only" />
+                {n}
+              </label>
+            ))}
+          </div>
+          <p className="mt-2 text-sm text-slate-600">A small choice of lessons can give fewer.</p>
+        </fieldset>
 
         <div>
           <p role="status" className={note ? 'mb-3 text-sm text-slate-700' : ''}>{note}</p>

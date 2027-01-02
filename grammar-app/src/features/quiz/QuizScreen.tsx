@@ -36,6 +36,8 @@ interface QuizScreenProps {
   parts: QuizPart[];
   /** Ask only about the lessons in `parts`; a lesson's own quiz is filled up from the lessons before it. */
   onlyChosen?: boolean;
+  /** The most questions to ask; ten unless given. */
+  count?: number;
   /** What the quiz covers, for screen readers: "N5, Lesson 3". */
   title: string;
   back: { to: string; label: string };
@@ -52,17 +54,17 @@ interface QuizScreenProps {
   changed?: boolean;
 }
 
-/** Ten multiple-choice questions, one at a time, then the result. */
+/** Multiple-choice questions, one at a time, then the result, from which the missed ones can be asked again. */
 export default function QuizScreen({
-  parts, onlyChosen = false, title, back, source, failed, tooFew, showLevel, picker, changed = false,
+  parts, onlyChosen = false, count, title, back, source, failed, tooFew, showLevel, picker, changed = false,
 }: QuizScreenProps) {
-  const q = useQuiz(parts, onlyChosen);
+  const q = useQuiz(parts, onlyChosen, count);
   const { question, chosen, choose } = q;
   const answered = chosen !== null;
   const right = answered && chosen === question?.correct;
   const panelRef = useRef<HTMLDivElement>(null);
   const nextRef = useRef<HTMLButtonElement>(null);
-  /** Set by "Next" and "New quiz", so opening the page never moves focus. */
+  /** Set by "Next", "New quiz" and "Practise", so opening the page never moves focus. */
   const moveFocus = useRef(false);
 
   useEffect(() => {
@@ -100,7 +102,7 @@ export default function QuizScreen({
       {/* Focus stays on the choice that was pressed, so the new quiz below it has to be announced. */}
       <p aria-live="polite" className="sr-only">
         {changed && q.loading && 'Loading the quiz…'}
-        {changed && question && q.position === 1 && `New quiz: ${title}, ${plural(q.total, 'question')}.`}
+        {changed && question && q.position === 1 && !q.practice && `New quiz: ${title}, ${plural(q.total, 'question')}.`}
       </p>
       <div className="flex items-center justify-between min-h-11">
         <Link
@@ -111,13 +113,14 @@ export default function QuizScreen({
         </Link>
         {question && (
           <p className="text-sm font-semibold text-slate-600">
+            {q.practice && 'Practice: '}
             <span className="sr-only">Question </span>
             {q.position} / {q.total}
           </p>
         )}
       </div>
 
-      {(!question || q.position === 1) && picker}
+      {(!question || (q.position === 1 && !q.practice)) && picker}
 
       {q.loading && <div className={PANEL} aria-busy="true">Loading the quiz…</div>}
 
@@ -214,12 +217,25 @@ export default function QuizScreen({
             {q.total === 0 ? (
               <p className="text-lg font-bold text-slate-800">{tooFew}</p>
             ) : (
-              <Result total={q.total} missed={q.missed} toReview={q.toReview} showLevel={showLevel} />
+              <Result
+                total={q.total}
+                missed={q.missed}
+                toReview={q.toReview}
+                notInReview={q.notInReview}
+                saved={q.saved}
+                onAdd={q.addToReview}
+                showLevel={showLevel}
+              />
             )}
           </div>
           <div className="flex flex-col gap-2 pb-4">
+            {q.missed.length > 0 && (
+              <button type="button" onClick={() => go(q.practise)} className={PRIMARY}>
+                {q.missed.length === 1 ? 'Practise this one again' : `Practise these ${q.missed.length} again`}
+              </button>
+            )}
             {q.total > 0 && (
-              <button type="button" onClick={() => go(q.restart)} className={PRIMARY}>
+              <button type="button" onClick={() => go(q.restart)} className={q.missed.length > 0 ? SECONDARY : PRIMARY}>
                 New quiz
               </button>
             )}
@@ -302,10 +318,21 @@ interface ResultProps {
   total: number;
   missed: QuizItem[];
   toReview: number;
+  notInReview: number;
+  saved: boolean;
+  onAdd: () => Promise<void>;
   showLevel: boolean;
 }
 
-function Result({ total, missed, toReview, showLevel }: ResultProps) {
+function Result({ total, missed, toReview, notInReview, saved, onAdd, showLevel }: ResultProps) {
+  const noteRef = useRef<HTMLParagraphElement>(null);
+  const added = useRef(false);
+
+  // The button that was pressed is gone: focus goes to what it did.
+  useEffect(() => {
+    if (added.current && notInReview === 0) noteRef.current?.focus();
+  }, [notInReview]);
+
   return (
     <>
       <p className="text-2xl font-extrabold text-slate-800">
@@ -331,7 +358,22 @@ function Result({ total, missed, toReview, showLevel }: ResultProps) {
         </>
       )}
       {toReview > 0 && (
-        <p className="mt-4 text-sm text-slate-700">{plural(toReview, 'missed card')} added to today's Review.</p>
+        <p ref={noteRef} tabIndex={-1} className="mt-4 text-sm text-slate-700 focus:outline-none">
+          {plural(toReview, 'missed card')} added to today's Review.
+          {!saved && " Your browser isn't saving progress, so this lasts until you close the page."}
+        </p>
+      )}
+      {notInReview > 0 && (
+        <button
+          type="button"
+          onClick={() => {
+            added.current = true;
+            void onAdd();
+          }}
+          className={`mt-4 ${SECONDARY}`}
+        >
+          Add {plural(notInReview, 'missed card')} to Review
+        </button>
       )}
     </>
   );

@@ -107,10 +107,16 @@ function pickWrong(answer: Point, gap: Gap, level: Point[], random: Random): str
 }
 
 /** Most lessons have under ten points, so a quiz on one is filled up from the lessons before it, unless `fill` is off. */
-export function grammarQuiz(level: GrammarItem[], { from, to }: LessonSpan, random: Random, fill = true): Question[] {
-  const own = grammarQuestions(level.filter((i) => i.lesson >= from && i.lesson <= to), level, random);
+export function grammarQuiz(
+  level: GrammarItem[],
+  { from, to }: LessonSpan,
+  random: Random,
+  fill = true,
+  count = QUESTIONS_PER_QUIZ
+): Question[] {
+  const own = grammarQuestions(level.filter((i) => i.lesson >= from && i.lesson <= to), level, random, count);
   const earlier = fill ? level.filter((i) => i.lesson < from) : [];
-  return [...own, ...grammarQuestions(earlier, level, random, QUESTIONS_PER_QUIZ - own.length)];
+  return [...own, ...grammarQuestions(earlier, level, random, count - own.length)];
 }
 
 /** One question on each point given that has a usable example, at most `count`. */

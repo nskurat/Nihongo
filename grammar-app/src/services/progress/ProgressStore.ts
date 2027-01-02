@@ -176,6 +176,15 @@ export const progressRepository = {
     if (isDue(record, today)) return true;
     return progressRepository.putRecords({ [uid]: { ...record, due: today } });
   },
+  /**
+   * Starts reviewing cards missed in a quiz, as if each was marked "Again" today. A card already in
+   * review is left as it is. Resolves to whether all were saved.
+   */
+  async addMissed(uids: Uid[], today: number): Promise<boolean> {
+    const studied = await progressRepository.getAll();
+    const fresh = uids.filter((uid) => !studied[uid]);
+    return progressRepository.putRecords(Object.fromEntries(fresh.map((uid) => [uid, review(null, 'again', today)])));
+  },
   async putRecords(records: LevelProgress): Promise<boolean> {
     const saved = await currentStore.putRecords(records);
     notify();

@@ -15,6 +15,7 @@ export default function CustomQuizPage() {
       key={setupPath(quiz)}
       parts={parts}
       onlyChosen
+      count={quiz.count}
       title={`${parts.map((p) => NAMES[p.section].title).join(', ')}, ${spansTitle(quiz.spans)}`}
       back={{ to: setupPath(quiz), label: 'Quiz setup' }}
       source={(item) => `${item.level} Lesson ${item.lesson}`}

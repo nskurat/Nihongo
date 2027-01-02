@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { progressRepository } from '../../services/progress/ProgressStore';
 import { dayNumber } from '../../services/progress/srs';
-import type { Question } from '../../services/quiz/question';
+import { askAgain, Question, QUESTIONS_PER_QUIZ, shuffle } from '../../services/quiz/question';
 import { vocabQuiz } from '../../services/quiz/formQuestions';
 import { grammarQuiz } from '../../services/quiz/grammarQuestions';
 import { kanjiQuestions } from '../../services/quiz/kanjiQuestions';
@@ -20,11 +20,17 @@ interface Quiz {
   /** The option picked for the question on screen; null until answered. */
   chosen: number | null;
   missed: Uid[];
-  /** Missed cards that are waiting in Review. */
+  /** Whether these are the questions missed before, asked again. */
+  practice: boolean;
+  /** Cards missed since the quiz began, practice included, that are waiting in Review. */
   toReview: Uid[];
+  /** The ones never studied, so not in Review unless the learner adds them. */
+  notInReview: Uid[];
+  /** False when the browser refused to save the added cards. */
+  saved: boolean;
 }
 
-const EMPTY: Quiz = { questions: [], index: 0, chosen: null, missed: [], toReview: [] };
+const EMPTY: Quiz = { questions: [], index: 0, chosen: null, missed: [], practice: false, toReview: [], notInReview: [], saved: true };
 
 export type QuizItem = StudyCard | GrammarItem;
 
@@ -53,31 +59,34 @@ async function loadPart({ section, spans }: QuizPart): Promise<PartContent> {
   return { section, levels, readings: kanjiReadings(kanji.flat()) };
 }
 
-function askLevel({ section, readings }: PartContent, { span, items }: LevelItems, mix: QuizItem[], onlyChosen: boolean): Question[] {
-  if (section === 'grammar') return grammarQuiz(items as GrammarItem[], span, Math.random, !onlyChosen);
-  if (section === 'vocab') return vocabQuiz(items as VocabItem[], span, readings, Math.random, mix as VocabItem[], !onlyChosen);
+function askLevel({ section, readings }: PartContent, { span, items }: LevelItems, mix: QuizItem[], onlyChosen: boolean, count: number): Question[] {
+  if (section === 'grammar') return grammarQuiz(items as GrammarItem[], span, Math.random, !onlyChosen, count);
+  if (section === 'vocab') return vocabQuiz(items as VocabItem[], span, readings, Math.random, mix as VocabItem[], !onlyChosen, count);
   const kanji = items as KanjiItem[];
-  return kanjiQuestions(kanji.filter((k) => k.lesson >= span.from && k.lesson <= span.to), kanji, readings, Math.random);
+  return kanjiQuestions(kanji.filter((k) => k.lesson >= span.from && k.lesson <= span.to), kanji, readings, Math.random, count);
 }
 
 const wordsOf = ({ section, levels }: PartContent): VocabItem[] =>
   section === 'vocab' ? (levels.flatMap((l) => l.items) as VocabItem[]) : [];
 
-function askPart(part: PartContent, onlyChosen: boolean): Question[] {
+function askPart(part: PartContent, onlyChosen: boolean, count: number): Question[] {
   const { levels } = part;
   const mix = levels.length === 1 ? levels[0].items : levels.flatMap((l) => l.items);
-  const quizzes = levels.map((l) => askLevel(part, l, mix, onlyChosen));
-  return quizzes.length === 1 ? quizzes[0] : mixLevels(quizzes, wordsOf(part), Math.random);
+  const quizzes = levels.map((l) => askLevel(part, l, mix, onlyChosen, count));
+  return quizzes.length === 1 ? quizzes[0] : mixLevels(quizzes, wordsOf(part), Math.random, count);
 }
 
 /** Sections share the questions evenly, and within each of them so do its levels. */
-function start(parts: PartContent[], onlyChosen: boolean): Quiz {
-  const quizzes = parts.map((part) => askPart(part, onlyChosen));
-  return { ...EMPTY, questions: quizzes.length === 1 ? quizzes[0] : mixLevels(quizzes, parts.flatMap(wordsOf), Math.random) };
+function start(parts: PartContent[], onlyChosen: boolean, count: number): Quiz {
+  const quizzes = parts.map((part) => askPart(part, onlyChosen, count));
+  return { ...EMPTY, questions: quizzes.length === 1 ? quizzes[0] : mixLevels(quizzes, parts.flatMap(wordsOf), Math.random, count) };
 }
 
+/** Grammar has no cards, so it is never in Review. */
+const hasCard = (uid: Uid): boolean => uid.split('-')[1] !== 'grammar';
+
 /** A quiz on one or more lessons, levels and sections. Other parts start a new quiz. */
-export function useQuiz(parts: QuizPart[], onlyChosen: boolean) {
+export function useQuiz(parts: QuizPart[], onlyChosen: boolean, count = QUESTIONS_PER_QUIZ) {
   const wanted = JSON.stringify(parts);
   const [loaded, setLoaded] = useState<{ key: string; content: PartContent[] | null } | null>(null);
   const [quiz, setQuiz] = useState<Quiz>(EMPTY);
@@ -88,7 +97,7 @@ export function useQuiz(parts: QuizPart[], onlyChosen: boolean) {
       (content) => {
         if (cancelled) return;
         setLoaded({ key: wanted, content });
-        setQuiz(start(content, onlyChosen));
+        setQuiz(start(content, onlyChosen, count));
       },
       () => {
         if (!cancelled) setLoaded({ key: wanted, content: null });
@@ -97,7 +106,7 @@ export function useQuiz(parts: QuizPart[], onlyChosen: boolean) {
     return () => {
       cancelled = true;
     };
-  }, [wanted, onlyChosen]);
+  }, [wanted, onlyChosen, count]);
 
   // While other levels download, or when they can't be, the last quiz is no longer the one asked for.
   const loading = loaded?.key !== wanted;
@@ -112,9 +121,32 @@ export function useQuiz(parts: QuizPart[], onlyChosen: boolean) {
     if (right) return;
     const { uid } = question;
     void progressRepository.makeDue(uid, dayNumber(new Date())).then((waiting) => {
-      if (waiting) setQuiz((q) => (q.missed.includes(uid) ? { ...q, toReview: [...q.toReview, uid] } : q));
+      const list = waiting ? 'toReview' : 'notInReview';
+      if (!waiting && !hasCard(uid)) return;
+      setQuiz((q) => (q.missed.includes(uid) && !q[list].includes(uid) ? { ...q, [list]: [...q[list], uid] } : q));
     });
   };
+
+  const addToReview = async () => {
+    const uids = quiz.notInReview;
+    const saved = await progressRepository.addMissed(uids, dayNumber(new Date()));
+    setQuiz((q) => ({
+      ...q,
+      saved,
+      toReview: [...q.toReview, ...q.notInReview.filter((uid) => uids.includes(uid))],
+      notInReview: q.notInReview.filter((uid) => !uids.includes(uid)),
+    }));
+  };
+
+  const practise = () =>
+    setQuiz((q) => ({
+      ...q,
+      questions: shuffle(q.questions.filter((x) => q.missed.includes(x.uid)), Math.random).map((x) => askAgain(x, Math.random)),
+      index: 0,
+      chosen: null,
+      missed: [],
+      practice: true,
+    }));
 
   return {
     loading,
@@ -126,9 +158,14 @@ export function useQuiz(parts: QuizPart[], onlyChosen: boolean) {
     position: content ? quiz.index + 1 : 1,
     total: quiz.questions.length,
     missed: quiz.missed.map(find).filter((card) => card !== undefined),
+    practice: quiz.practice,
     toReview: quiz.toReview.length,
+    notInReview: quiz.notInReview.length,
+    saved: quiz.saved,
     choose,
+    addToReview,
+    practise,
     next: () => setQuiz((q) => ({ ...q, index: q.index + 1, chosen: null })),
-    restart: () => content && setQuiz(start(content, onlyChosen)),
+    restart: () => content && setQuiz(start(content, onlyChosen, count)),
   };
 }

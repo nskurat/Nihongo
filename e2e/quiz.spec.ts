@@ -23,6 +23,14 @@ test('a quiz runs from the lesson to its result', async ({ page }) => {
   await expectNoSidewaysScroll(page);
   await expectReadableContrast(page);
   await expect(page.getByRole('link', { name: 'Back to Lesson 2' })).toBeVisible();
+
+  // Always picking by position, some of ten answers are wrong (all right: one in a million).
+  await page.getByRole('button', { name: /^Add \d+ missed cards? to Review$/ }).click();
+  await expect(page.getByText(/^\d+ missed cards? added to today's Review\.$/)).toBeVisible();
+  await page.getByRole('button', { name: /^Practise / }).click();
+  await expect(page.getByText(/^Practice: Question 1 \/ \d+$/)).toBeVisible();
+  await page.goto('review');
+  await expect(page.getByRole('button', { name: 'Show answer' })).toBeVisible();
 });
 
 test('a mix of levels fits a very narrow screen and large text', async ({ page }) => {
@@ -46,13 +54,15 @@ test('a quiz is put together from the header, and Back returns to its settings',
   await main.getByRole('button', { name: 'N3' }).click();
   await main.getByLabel('N5, first lesson').selectOption('4');
   await main.getByLabel('N5, last lesson').selectOption('6');
+  await main.getByText('30', { exact: true }).click();
   await expectNoSidewaysScroll(page);
   await expectReadableContrast(page);
   await main.getByRole('button', { name: 'Start quiz' }).click();
-  await expect(page).toHaveURL(/\/Nihongo\/quiz\/run\?ask=vocab-kanji&n5=4-6&n3=1-24$/);
-  await expect(page.getByText('Question 1 / 10', { exact: true })).toBeVisible();
+  await expect(page).toHaveURL(/\/Nihongo\/quiz\/run\?ask=vocab-kanji&n5=4-6&n3=1-24&count=30$/);
+  await expect(page.getByText('Question 1 / 30', { exact: true })).toBeVisible();
   await expect(main.getByText(/^From (N5 Lesson [456]|N3 Lesson \d+)$/)).toBeVisible();
   await page.goBack();
   await expect(main.getByLabel('N5, last lesson')).toHaveValue('6');
+  await expect(main.getByRole('radio', { name: '30' })).toBeChecked();
   await expect(main.getByRole('button', { name: 'Kanji' })).toHaveAttribute('aria-pressed', 'true');
 });
