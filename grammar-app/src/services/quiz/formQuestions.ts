@@ -8,6 +8,7 @@ import { wordQuestions } from './wordQuestions';
 
 /** Verb and adjective forms in a vocabulary quiz: "飲みます: which is the て-form?" Pure. */
 
+/** In ten questions; longer quizzes have more. */
 export const FORMS_PER_QUIZ = 3;
 /** Of those, how many are about the quiz's own lessons when earlier ones have some too. */
 const OWN_FORMS = 2;
@@ -69,15 +70,18 @@ export function vocabQuiz(
   readings: KanjiReadings,
   random: Random,
   mix = words,
-  joinEarlier = true
+  joinEarlier = true,
+  count = QUESTIONS_PER_QUIZ
 ): Question[] {
+  const share = (perTen: number) => Math.round((perTen * count) / QUESTIONS_PER_QUIZ);
+  const maxForms = share(FORMS_PER_QUIZ);
   const own = words.filter((w) => w.lesson >= from && w.lesson <= to);
   if (own.length === 0) return [];
   const { level } = own[0];
-  const earlier = formQuestions(joinEarlier ? words.filter((w) => w.lesson < from) : [], level, to, random, FORMS_PER_QUIZ);
-  const ownForms = formQuestions(own, level, to, random, Math.max(OWN_FORMS, FORMS_PER_QUIZ - earlier.length));
-  const forms = [...ownForms, ...earlier].slice(0, FORMS_PER_QUIZ);
+  const earlier = formQuestions(joinEarlier ? words.filter((w) => w.lesson < from) : [], level, to, random, maxForms);
+  const ownForms = formQuestions(own, level, to, random, Math.max(share(OWN_FORMS), maxForms - earlier.length));
+  const forms = [...ownForms, ...earlier].slice(0, maxForms);
   const asked = new Set(forms.map((q) => q.uid));
   const rest = own.filter((w) => !asked.has(w.uid));
-  return shuffle([...forms, ...wordQuestions(rest, words, readings, random, QUESTIONS_PER_QUIZ - forms.length, mix)], random);
+  return shuffle([...forms, ...wordQuestions(rest, words, readings, random, count - forms.length, mix)], random);
 }

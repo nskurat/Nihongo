@@ -28,10 +28,10 @@ custom decks, AI-written questions.
 | Question | Recommendation | Why |
 |---|---|---|
 | SM-2 or FSRS | **FSRS-6 with its published default weights**, no personal tuning | Handles late reviews properly, which matters for people who skip a week. The formulas are public (MIT); we port the few we need into a pure `srs.ts` and test against values from the reference version. |
-| Does a session survive refresh | **Grades do, the session does not** | Every grade is saved at once, so reopening a deck continues with the cards that are left. A refreshed quiz starts again; it is only 10 questions. |
+| Does a session survive refresh | **Grades do, the session does not** | Every grade is saved at once, so reopening a deck continues with the cards that are left. A refreshed quiz starts again; it is 10 questions unless more are chosen on `/quiz`. |
 | One record per uid or several | **One per uid** | One schedule per word is easy to understand. The key can later take a suffix (`uid:recall`) without a migration. |
 | AI or content-only | **Content only** | Free, instant, works without a key. Reading Practice keeps its own AI quiz, so the backlog's "AI reading" question producer is dropped. |
-| Do quizzes change the schedule | **Only wrong answers, and only for items already in review**: they become due today | One in four guesses is right by luck, so a correct answer must not postpone a review. |
+| Do quizzes change the schedule | **Only wrong answers, and only for items already in review**: they become due today | One in four guesses is right by luck, so a correct answer must not postpone a review. Missed items never studied join Review only when the learner presses "Add to Review" on the result; they start as if marked "Again". |
 | Grade buttons | **Two: "Again" and "Got it"**, plus "I know this" on new cards | Four buttons slow people down and are used inconsistently. FSRS works with two. |
 | New cards per session | **10**, then "10 more" | N3 lessons have 77 to 196 words; a whole lesson at once would be unusable. |
 
@@ -40,7 +40,8 @@ custom decks, AI-written questions.
 **Entry.** A "Study" button in the lesson banner next to the word count (`SectionLayout`).
 Later, a "Quiz" button beside it and a "Review" link in the header.
 Also a "Quiz" link in the header and on the landing page: `/quiz` sets up a quiz on any sections, levels
-and lesson ranges, and `/quiz/run` asks only about those, shared evenly between sections, then levels.
+and lesson ranges, and `/quiz/run` asks only about those, shared evenly between sections, then levels: 10, 20 or 30 questions.
+The result of any quiz offers to ask the missed questions again, with their options in a new order.
 
 **Flashcard**, `/:level/flashcards/:deck`, where the deck is `vocab-3` or `kanji-3`:
 

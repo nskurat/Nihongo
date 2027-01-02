@@ -237,6 +237,63 @@ describe('word quiz', () => {
     expect(await progressRepository.getAll()).toEqual({});
   });
 
+  it('practises the missed questions until all are right, then adds them to Review', async () => {
+    await progressRepository.recordReview(WORDS[0].uid, 'easy', today());
+    const studied = (await progressRepository.getLevel('N5'))[WORDS[0].uid];
+    const { user } = await open();
+    const answerAll = async (n: number, wrong: string[]) => {
+      for (let i = 1; i <= n; i++) {
+        const q = read();
+        await user.click(wrong.includes(q.word.uid) ? q.wrong : q.right);
+        await user.click(screen.getByRole('button', { name: i === n ? 'See result' : 'Next' }));
+      }
+    };
+    const [a, b, c] = WORDS.map((w) => w.uid);
+    await answerAll(4, [a, b, c]);
+    expect(screen.getByText("1 missed card added to today's Review.")).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Add 2 missed cards to Review' })).toBeInTheDocument();
+    expect(await axeViolations()).toEqual([]);
+
+    await user.click(screen.getByRole('button', { name: 'Practise these 3 again' }));
+    expect(screen.getByText(/1 \/ 3$/)).toHaveTextContent('Practice: Question 1 / 3');
+    expect(screen.queryByRole('navigation', { name: 'Lessons in this quiz' })).not.toBeInTheDocument();
+    await answerAll(3, [b]);
+    expect(screen.getByText('2 of 3 correct')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Practise this one again' }));
+    await answerAll(1, []);
+    expect(screen.getByText('1 of 1 correct')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /^Practise/ })).not.toBeInTheDocument();
+
+    // Words answered right in practice were still missed in the quiz.
+    await user.click(screen.getByRole('button', { name: 'Add 2 missed cards to Review' }));
+    const note = await screen.findByText("3 missed cards added to today's Review.");
+    expect(note).toHaveFocus();
+    expect(screen.queryByRole('button', { name: /to Review$/ })).not.toBeInTheDocument();
+    const cards = await progressRepository.getLevel('N5');
+    expect(Object.keys(cards).sort()).toEqual([a, b, c]);
+    expect(Object.values(cards).every((card) => card.due === today())).toBe(true);
+    expect(cards[a]).toEqual({ ...studied, due: today() });
+
+    await user.click(screen.getByRole('button', { name: 'New quiz' }));
+    expect(screen.getByText(/1 \/ 4$/)).not.toHaveTextContent('Practice');
+    await answerAll(4, []);
+    expect(screen.queryByText(/Review\.$/)).not.toBeInTheDocument();
+  });
+
+  it('says so when added cards could not be saved', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    setProgressStore(new LocalStorageProgressStore(null));
+    const { user } = await open();
+    await user.click(read().wrong);
+    for (let i = 1; i < 4; i++) {
+      await user.click(screen.getByRole('button', { name: 'Next' }));
+      await user.click(read().right);
+    }
+    await user.click(screen.getByRole('button', { name: 'See result' }));
+    await user.click(screen.getByRole('button', { name: 'Add 1 missed card to Review' }));
+    expect(await screen.findByText(/isn't saving progress/)).toBeInTheDocument();
+  });
+
   it('says so when the lesson has too few words', async () => {
     serve(WORDS.slice(0, 2));
     renderWithRouter(<App />, { route: QUIZ });
@@ -316,6 +373,8 @@ describe('word quiz', () => {
     }
     await user.click(screen.getByRole('button', { name: 'See result' }));
     expect(screen.getByText('3 of 4 correct')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Practise this one again' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /to Review$/ })).not.toBeInTheDocument();
     await user.click(main().getByRole('link', { name: /compared with/ }));
     expect(currentPath()).toMatch(/^\/n3\/grammar\/2/);
   });

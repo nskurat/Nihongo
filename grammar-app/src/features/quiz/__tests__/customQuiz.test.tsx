@@ -52,6 +52,25 @@ describe('quiz setup', () => {
     expect((await main()).getByLabelText('N5, first lesson')).toHaveValue('2');
   });
 
+  it('asks as many questions as chosen', async () => {
+    const meanings = 'apple bridge candle doctor engine forest garden hammer island jacket kettle ladder mirror needle orange pencil rabbit saddle ticket umbrella violin window yogurt zebra'.split(' ');
+    const more = meanings.map((meaning, i) => {
+      const word = `${'あいうえおかきくけこさしすせそたちつてとなにぬね'[i]}ん`;
+      return { ...words[0], uid: `n5-vocab-1-${i + 1}`, lesson: 1, word, reading: word, meaning };
+    });
+    serveFixtureContent({ ...FIXTURE_CONTENT, N5: { ...FIXTURE_CONTENT.N5, vocab: { 1: more }, kanji: {} } });
+    const user = userEvent.setup();
+    const { currentPath } = renderWithRouter(<App />, { route: '/quiz?ask=vocab&n5=1' });
+    const page = await main();
+    expect(await page.findByRole('radio', { name: '10' })).toBeChecked();
+    await user.click(page.getByRole('radio', { name: '20' }));
+    expect(currentPath()).toBe('/quiz?ask=vocab&n5=1&count=20');
+    await user.click(page.getByRole('button', { name: 'Start quiz' }));
+    expect(await screen.findByText(/1 \/ 20$/)).toBeInTheDocument();
+    await user.click(screen.getByRole('link', { name: 'Quiz setup' }));
+    expect((await main()).getByRole('radio', { name: '20' })).toBeChecked();
+  });
+
   it('asks a word once when it is also a kanji', async () => {
     renderWithRouter(<App />, { route: '/quiz/run?ask=vocab-kanji&n5=1-2' });
     expect(await screen.findByText(/1 \/ 8$/)).toBeInTheDocument();

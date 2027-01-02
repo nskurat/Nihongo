@@ -44,3 +44,9 @@ export function shuffle<T>(items: readonly T[], random: Random): T[] {
   }
   return out;
 }
+
+/** The same question for another try, with its options in a new order. */
+export function askAgain(question: Question, random: Random): Question {
+  const options = shuffle(question.options, random);
+  return { ...question, options, correct: options.indexOf(question.options[question.correct]) };
+}
