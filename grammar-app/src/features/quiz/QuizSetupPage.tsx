@@ -6,7 +6,7 @@ import type { LevelType } from '../../types/japanese';
 import {
   CustomQuiz, LEVELS, parseCustomQuiz, QUIZ_LENGTHS, QUIZ_SECTIONS, quizParts, runPath, setupPath, suggestQuiz, wholeLevel,
 } from '../../utils/customQuiz';
-import { hasGrammarQuiz, LevelSpan } from '../../utils/decks';
+import type { LevelSpan } from '../../utils/decks';
 import { LESSON_RANGES } from '../../utils/levels';
 import { SECTIONS } from '../../utils/sections';
 import { FOCUS, PRIMARY } from '../practiceStyles';
@@ -18,16 +18,11 @@ const LENGTH =
   'relative flex-1 min-h-12 inline-flex items-center justify-center rounded-xl border font-semibold text-sm cursor-pointer transition-colors bg-white border-slate-300 text-slate-700 hover:bg-slate-100 has-checked:bg-emerald-50 has-checked:border-emerald-700 has-checked:text-emerald-900 has-focus-visible:ring-2 has-focus-visible:ring-offset-2 has-focus-visible:ring-indigo-600';
 const SELECT = `min-h-11 px-2 rounded-lg border border-slate-400 bg-white font-semibold text-slate-800 cursor-pointer ${FOCUS}`;
 
-/** Why the quiz can't start, or what it leaves out; null when there is nothing to say. */
+/** Why the quiz can't start; null when it can. */
 function noteFor({ sections, spans }: CustomQuiz): string | null {
   if (sections.length === 0) return 'Choose what to ask about.';
   if (spans.length === 0) return 'Choose at least one level.';
-  const without = sections.includes('grammar') ? spans.filter((s) => !hasGrammarQuiz(s.level)).map((s) => s.level) : [];
-  if (without.length === 0) return null;
-  if (quizParts({ sections, spans }).length === 0) {
-    return 'Grammar quizzes start at N3. Choose N3 or higher, or add vocabulary or kanji.';
-  }
-  return `Grammar quizzes start at N3, so ${without.join(' and ')} will have no grammar questions.`;
+  return null;
 }
 
 /** `/quiz`: choose what to ask about and which lessons, then start. The address keeps the choices. */

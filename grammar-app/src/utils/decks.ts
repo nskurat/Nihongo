@@ -19,9 +19,6 @@ export const REVIEW_PATH = '/review';
 /** Setting up a quiz; `/run` below it is the quiz (utils/customQuiz.ts). */
 export const CUSTOM_QUIZ_PATH = '/quiz';
 
-/** N5 and N4 titles rarely appear word for word in their examples, so those levels have no grammar quiz yet. */
-export const hasGrammarQuiz = (level: LevelType): boolean => level !== 'N5' && level !== 'N4';
-
 /** null for anything that is not a quiz this level has. */
 export function parseQuizDeck(level: LevelType, raw: string | undefined): QuizDeck | null {
   const match = /^(vocab|kanji|grammar)-([1-9]\d*)$/.exec(raw ?? '');
@@ -29,7 +26,7 @@ export function parseQuizDeck(level: LevelType, raw: string | undefined): QuizDe
   const section = match[1] as QuizSection;
   const lesson = Number(match[2]);
   const { min, max } = LESSON_RANGES[level];
-  if (lesson < min || lesson > max || (section === 'grammar' && !hasGrammarQuiz(level))) return null;
+  if (lesson < min || lesson > max) return null;
   return { section, lesson };
 }
 
@@ -57,9 +54,7 @@ export const LEVELS_PARAM = 'levels';
 
 /** The levels with a quiz on this section, easiest first. */
 export const quizLevels = (section: QuizSection): LevelType[] =>
-  (Object.keys(LESSON_RANGES) as LevelType[]).filter(
-    (level) => isSectionAvailable(level, section) && (section !== 'grammar' || hasGrammarQuiz(level))
-  );
+  (Object.keys(LESSON_RANGES) as LevelType[]).filter((level) => isSectionAvailable(level, section));
 
 /** The scopes that differ from each other: on the first lesson "up to here" is the lesson, on the last it is the level. */
 export function quizScopes(level: LevelType, lesson: number): QuizScope[] {

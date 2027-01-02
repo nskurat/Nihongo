@@ -25,17 +25,18 @@ describe('custom quiz address', () => {
     expect(parse(query)).toEqual(expected && { count: 10, ...expected });
   });
 
-  it('leaves grammar out below N3', () => {
+  it('asks every section at every chosen level', () => {
     expect(quizParts(parse('ask=vocab-grammar&n5=1&n3=2')!)).toEqual([
       { section: 'vocab', spans: [{ level: 'N5', from: 1, to: 1 }, { level: 'N3', from: 2, to: 2 }] },
-      { section: 'grammar', spans: [{ level: 'N3', from: 2, to: 2 }] },
+      { section: 'grammar', spans: [{ level: 'N5', from: 1, to: 1 }, { level: 'N3', from: 2, to: 2 }] },
     ]);
-    expect(quizParts(parse('ask=grammar&n5=1')!)).toEqual([]);
+    expect(quizParts(parse('ask=grammar')!)).toEqual([]);
   });
 
   it('suggests what was studied so far', () => {
     expect(suggestQuiz(null)).toEqual({ sections: ['vocab'], spans: [{ level: 'N5', from: 1, to: 25 }], count: 10 });
     expect(suggestQuiz({ level: 'N2', section: 'grammar', lesson: 7 })).toEqual({ sections: ['grammar'], spans: [{ level: 'N2', from: 1, to: 7 }], count: 10 });
-    expect(suggestQuiz({ level: 'N5', section: 'grammar', lesson: 7 }).sections).toEqual(['vocab']);
+    expect(suggestQuiz({ level: 'N5', section: 'grammar', lesson: 7 }).sections).toEqual(['grammar']);
+    expect(suggestQuiz({ level: 'N5', section: 'reading', lesson: 7 }).sections).toEqual(['vocab']);
   });
 });

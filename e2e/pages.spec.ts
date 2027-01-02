@@ -17,6 +17,7 @@ const PAGES: Array<{ path: string; shows: string; skip?: 'contrast' | 'sideways 
   { path: 'n5/quiz/kanji-2', shows: 'Question 1 / 10' },
   { path: 'n4/quiz/vocab-20', shows: 'Question 1 / 10' },
   { path: 'n1/quiz/grammar-30', shows: 'Question 1 / 10' },
+  { path: 'n5/quiz/grammar-14', shows: 'Question 1 / 10' },
   { path: 'n2/quiz/vocab-12?lessons=to-here', shows: 'Question 1 / 10' },
   { path: 'n1/quiz/kanji-12?lessons=level', shows: 'Question 1 / 10' },
   { path: 'n3/quiz/vocab-12?levels=n5-n4-n3-n2-n1', shows: 'Question 1 / 10' },

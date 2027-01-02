@@ -398,14 +398,26 @@ describe('word quiz', () => {
     expect(await axeViolations()).toEqual([]);
   });
 
-  it('N5 grammar has no quiz button', async () => {
-    renderWithRouter(<App />, { route: '/n5/grammar/1' });
-    expect(await screen.findByRole('heading', { name: 'Lesson 1' })).toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: 'Quiz' })).not.toBeInTheDocument();
+  it('asks the hand-written questions of an N5 grammar lesson', async () => {
+    const point: GrammarItem = {
+      uid: 'n5-grammar-1-1', level: 'N5', section: 'grammar', lesson: 1, title: 'Aは Bです', meaning: 'A is B', structure: 'N1は N2です',
+      explanation: '', examples: [{ jp: 'わたしはアンナです。', en: "I'm Anna." }],
+      quiz: [{ sentence: 'わたし【は】アンナです。', wrong: ['を', 'に', 'へ'] }],
+    };
+    serveFixtureContent({ ...FIXTURE_CONTENT, N5: { ...FIXTURE_CONTENT.N5, grammar: { 1: [point], 2: [] } } });
+    const user = userEvent.setup();
+    const { currentPath } = renderWithRouter(<App />, { route: '/n5/grammar/1' });
+    await user.click(await main().findByRole('link', { name: 'Quiz' }));
+    expect(currentPath()).toBe('/n5/quiz/grammar-1');
+    expect(await screen.findByText("I'm Anna.")).toBeInTheDocument();
+    expect(main().queryByText(/【/)).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'は' }));
+    expect(screen.getByRole('status')).toHaveTextContent('CorrectAは BですA is B');
+    expect(await axeViolations()).toEqual([]);
   });
 
   it.each([
-    ['/n5/quiz/grammar-1', '/n5/grammar/1'],
+    ['/n5/quiz/grammar-99', '/n5/grammar/1'],
     ['/n5/quiz/vocab-99', '/n5/vocab/1'],
     ['/n5/quiz/kanji-99', '/n5/kanji/1'],
     ['/N5/quiz/vocab-1', QUIZ],

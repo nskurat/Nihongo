@@ -59,6 +59,16 @@ describe('grammarQuestions', () => {
     expect([...q.options].sort()).toEqual(['に比べて', 'にとって', 'によると', 'を込めて'].sort());
   });
 
+  it('asks a hand-written question as it is, whatever else the level has', () => {
+    const item = point('Nも', 'also', [], 'わたしは学生です。エマさんも学生です。', {
+      quiz: [{ sentence: 'わたしは学生です。エマさん【も】学生です。', wrong: ['を', 'に', 'と'] }],
+    });
+    const [q] = grammarQuestions([item], [item], seeded());
+    expect(q).toMatchObject({ prompt: `わたしは学生です。エマさん${GAP}学生です。`, hint: 'English of Nも' });
+    expect(q.options[q.correct]).toBe('も');
+    expect([...q.options].sort()).toEqual(['も', 'を', 'に', 'と'].sort());
+  });
+
   it('never offers a pattern of the same or a close function, or with a shared meaning', () => {
     const unfair = [
       point('〜よりも', 'more than', ['comparison'], '兄よりも、高い。'),

@@ -29,6 +29,16 @@
       "tags": [
         "topic-focus-particle",
         "definition-meaning"
+      ],
+      "quiz": [
+        {
+          "sentence": "わたし【は】アンナです。",
+          "wrong": [
+            "を",
+            "に",
+            "へ"
+          ]
+        }
       ]
     },
     {
@@ -56,6 +66,16 @@
         "topic-focus-particle",
         "definition-meaning",
         "negative-manner"
+      ],
+      "quiz": [
+        {
+          "sentence": "わたしは先生【じゃありません】。",
+          "wrong": [
+            "ありません",
+            "いません",
+            "くないです"
+          ]
+        }
       ]
     },
     {
@@ -87,6 +107,16 @@
       "tags": [
         "question-embedding",
         "particle-usage"
+      ],
+      "quiz": [
+        {
+          "sentence": "エマさんは学生です【か】。",
+          "wrong": [
+            "よ",
+            "も",
+            "を"
+          ]
+        }
       ]
     },
     {
@@ -113,6 +143,16 @@
       "tags": [
         "definition-meaning",
         "acknowledgment"
+      ],
+      "quiz": [
+        {
+          "sentence": "アンナさんは先生ですか。…いいえ、【ちがいます】。学生です。",
+          "wrong": [
+            "そうです",
+            "いません",
+            "ありません"
+          ]
+        }
       ]
     },
     {
@@ -140,6 +180,16 @@
       "tags": [
         "topic-focus-particle",
         "particle-usage"
+      ],
+      "quiz": [
+        {
+          "sentence": "わたしは学生です。エマさん【も】学生です。",
+          "wrong": [
+            "を",
+            "に",
+            "と"
+          ]
+        }
       ]
     },
     {
@@ -166,6 +216,16 @@
       "tags": [
         "particle-usage",
         "definition-meaning"
+      ],
+      "quiz": [
+        {
+          "sentence": "ケンさんは東京大学【の】学生です。",
+          "wrong": [
+            "は",
+            "を",
+            "に"
+          ]
+        }
       ]
     },
     {
@@ -192,6 +252,16 @@
       "details": "- 森**さん**は先生です。 (talking about Mr. Mori)\n- わたしは森です。 (introducing yourself: no さん)\n\nさん works for men and women, married or not. Calling someone by name + さん is usually more natural than あなた, which can sound distant.",
       "tags": [
         "keigo-polite"
+      ],
+      "quiz": [
+        {
+          "sentence": "はじめまして。青木【です】。",
+          "wrong": [
+            "さんです",
+            "さん",
+            "さんがです"
+          ]
+        }
       ]
     }
   ],
@@ -223,6 +293,24 @@
       "details": "| Word | Where the thing is |\n| :--- | :--- |\n| **これ** | close to the speaker |\n| **それ** | close to the listener |\n| **あれ** | away from both |\n\nAsking which thing: **どれ** (Lesson 10).",
       "tags": [
         "demonstrative"
+      ],
+      "quiz": [
+        {
+          "sentence": "【これ】は辞書です。",
+          "wrong": [
+            "この",
+            "ここ",
+            "それ"
+          ]
+        },
+        {
+          "sentence": "【あれ】は何ですか。",
+          "wrong": [
+            "これ",
+            "あの",
+            "どれ"
+          ]
+        }
       ]
     },
     {
@@ -249,6 +337,24 @@
       "details": "- **これ**は本です。 This is a book.\n- **この本**はわたしのです。 This book is mine.\n\nThe word you are pointing with decides the form: alone → これ, with a noun → この.",
       "tags": [
         "demonstrative"
+      ],
+      "quiz": [
+        {
+          "sentence": "【この】雑誌は青木さんのです。",
+          "wrong": [
+            "これ",
+            "その",
+            "ここ"
+          ]
+        },
+        {
+          "sentence": "【あの】人はだれですか。",
+          "wrong": [
+            "あれ",
+            "この",
+            "あそこ"
+          ]
+        }
       ]
     },
     {
@@ -274,6 +380,16 @@
       "details": "| Reading | Typical places |\n| :--- | :--- |\n| **なん** | 何ですか, 何の本, 何歳, 何時 |\n| **なに** | 何を, 何が, 何も |",
       "tags": [
         "question-embedding"
+      ],
+      "quiz": [
+        {
+          "sentence": "それは【何】の本ですか。",
+          "wrong": [
+            "だれ",
+            "どれ",
+            "いつ"
+          ]
+        }
       ]
     },
     {
@@ -304,6 +420,24 @@
       "tags": [
         "particle-usage",
         "definition-meaning"
+      ],
+      "quiz": [
+        {
+          "sentence": "これは【だれの】かばんですか。",
+          "wrong": [
+            "だれ",
+            "だれが",
+            "どれ"
+          ]
+        },
+        {
+          "sentence": "そのかさはリーさん【の】です。",
+          "wrong": [
+            "は",
+            "が",
+            "を"
+          ]
+        }
       ]
     },
     {
@@ -330,6 +464,16 @@
       "tags": [
         "question-embedding",
         "alternative-choice"
+      ],
+      "quiz": [
+        {
+          "sentence": "エマさんは学生です【か】、先生ですか。",
+          "wrong": [
+            "と",
+            "や",
+            "の"
+          ]
+        }
       ]
     },
     {
@@ -356,6 +500,16 @@
       "details": "Compare:\n- **そうです**。 That's right. (an answer)\n- **そうですか**。 I see. (a reaction)",
       "tags": [
         "acknowledgment"
+      ],
+      "quiz": [
+        {
+          "sentence": "わたしは二十歳です。…【そうですか】。",
+          "wrong": [
+            "そうです",
+            "いいですか",
+            "どうですか"
+          ]
+        }
       ]
     }
   ],
@@ -383,6 +537,16 @@
       "details": "| Plain | Polite | Meaning |\n| :--- | :--- | :--- |\n| ここ | こちら | here |\n| そこ | そちら | there (near you) |\n| あそこ | あちら | over there |\n| どこ | どちら | where |",
       "tags": [
         "demonstrative"
+      ],
+      "quiz": [
+        {
+          "sentence": "【ここ】は教室です。",
+          "wrong": [
+            "この",
+            "そこ",
+            "どこ"
+          ]
+        }
       ]
     },
     {
@@ -409,6 +573,16 @@
       "tags": [
         "existence-location",
         "topic-focus-particle"
+      ],
+      "quiz": [
+        {
+          "sentence": "トイレは【あそこ】です。",
+          "wrong": [
+            "あの",
+            "ここ",
+            "どこ"
+          ]
+        }
       ]
     },
     {
@@ -434,6 +608,24 @@
       "details": "- 駅は**どこ**ですか。 Where is the station?\n- お国は**どちら**ですか。 Where are you from? (lit. which is your country?)\n- 会社は**どこ**ですか。 Which company do you work for?",
       "tags": [
         "question-embedding"
+      ],
+      "quiz": [
+        {
+          "sentence": "銀行は【どこ】ですか。",
+          "wrong": [
+            "何",
+            "だれ",
+            "いつ"
+          ]
+        },
+        {
+          "sentence": "お国は【どちら】ですか。…イギリスです。",
+          "wrong": [
+            "どなた",
+            "いつ",
+            "どれ"
+          ]
+        }
       ]
     },
     {
@@ -459,6 +651,16 @@
       "details": "| | こ | そ | あ | ど |\n| :--- | :--- | :--- | :--- | :--- |\n| thing | これ | それ | あれ | どれ |\n| + noun | この | その | あの | どの |\n| place | ここ | そこ | あそこ | どこ |\n| polite / direction | こちら | そちら | あちら | どちら |",
       "tags": [
         "demonstrative"
+      ],
+      "quiz": [
+        {
+          "sentence": "ここは図書館です。【そこ】は食堂です。",
+          "wrong": [
+            "その",
+            "どこ",
+            "あの"
+          ]
+        }
       ]
     },
     {
@@ -485,6 +687,16 @@
       "tags": [
         "particle-usage",
         "definition-meaning"
+      ],
+      "quiz": [
+        {
+          "sentence": "これは【どこの】カメラですか。…日本のです。",
+          "wrong": [
+            "だれの",
+            "どこ",
+            "いつの"
+          ]
+        }
       ]
     },
     {
@@ -512,6 +724,16 @@
       "tags": [
         "keigo-polite",
         "keigo-respectful"
+      ],
+      "quiz": [
+        {
+          "sentence": "【お】名前は？",
+          "wrong": [
+            "ご",
+            "を",
+            "さん"
+          ]
+        }
       ]
     }
   ],
@@ -540,6 +762,24 @@
       "details": "| Verb | For |\n| :--- | :--- |\n| **あります** | things, plants, events |\n| **います** | people, animals |\n\nNegative: ありません／いません.",
       "tags": [
         "existence-location"
+      ],
+      "quiz": [
+        {
+          "sentence": "犬が【います】。",
+          "wrong": [
+            "あります",
+            "です",
+            "します"
+          ]
+        },
+        {
+          "sentence": "いすが【あります】。",
+          "wrong": [
+            "います",
+            "です",
+            "します"
+          ]
+        }
       ]
     },
     {
@@ -569,6 +809,24 @@
       "details": "- 部屋**に**ベッド**が**あります。 There's a bed in the room.\n- 庭**に**猫**が**います。 There's a cat in the garden.\n- 何がありますか／だれがいますか。 What is there? / Who is there?",
       "tags": [
         "existence-location"
+      ],
+      "quiz": [
+        {
+          "sentence": "部屋【に】机があります。",
+          "wrong": [
+            "で",
+            "を",
+            "へ"
+          ]
+        },
+        {
+          "sentence": "庭に猫【が】います。",
+          "wrong": [
+            "を",
+            "に",
+            "で"
+          ]
+        }
       ]
     },
     {
@@ -595,6 +853,16 @@
       "tags": [
         "topic-focus-particle",
         "existence-location"
+      ],
+      "quiz": [
+        {
+          "sentence": "鍵はかばんの中【に】あります。",
+          "wrong": [
+            "で",
+            "を",
+            "へ"
+          ]
+        }
       ]
     },
     {
@@ -624,6 +892,16 @@
       "details": "| Word | Meaning |\n| :--- | :--- |\n| 上／下 | on, above / under |\n| 前／後ろ | in front / behind |\n| 右／左 | right / left |\n| 中／外 | inside / outside |\n| 隣 | next to (same kind) |\n| 近く | near |\n| AとBの間 | between A and B |",
       "tags": [
         "existence-location"
+      ],
+      "quiz": [
+        {
+          "sentence": "犬はいすの【下】にいます。",
+          "wrong": [
+            "上",
+            "中",
+            "前"
+          ]
+        }
       ]
     },
     {
@@ -649,6 +927,16 @@
       "details": "- かばんに本**と**ペンがあります。 There's a book and a pen in the bag (that's all).\n- かばんに本**や**ペン**など**があります。 There are books, pens and other things in the bag.",
       "tags": [
         "listing-examples"
+      ],
+      "quiz": [
+        {
+          "sentence": "冷蔵庫に肉【や】野菜があります。",
+          "wrong": [
+            "と",
+            "を",
+            "の"
+          ]
+        }
       ]
     },
     {
@@ -675,6 +963,16 @@
       "details": "- 本屋はどこですか。…本屋**ですか**。駅の前です。 Where's the bookshop? — The bookshop? It's in front of the station.",
       "tags": [
         "confirmation-seeking"
+      ],
+      "quiz": [
+        {
+          "sentence": "トイレはどこですか。…トイレ【ですか】。あそこです。",
+          "wrong": [
+            "ですよ",
+            "でした",
+            "でしょう"
+          ]
+        }
       ]
     },
     {
@@ -701,6 +999,16 @@
       "tags": [
         "confirmation-seeking",
         "request"
+      ],
+      "quiz": [
+        {
+          "sentence": "すみません、地図は【ありませんか】。",
+          "wrong": [
+            "いませんか",
+            "しませんか",
+            "行きませんか"
+          ]
+        }
       ]
     }
   ],
@@ -733,6 +1041,24 @@
       "details": "| Counter | For | 1 / 2 / 3 |\n| :--- | :--- | :--- |\n| 〜つ | things in general (up to 10) | ひとつ / ふたつ / みっつ |\n| 〜人 | people | ひとり / ふたり / さんにん |\n| 〜枚 | flat things (paper, shirts) | いちまい / にまい / さんまい |\n| 〜台 | machines, cars | いちだい / にだい / さんだい |\n| 〜本 | long things (pens, bottles) | いっぽん / にほん / さんぼん |\n\nAsk with いくつ (how many things) or 何人／何枚 etc.",
       "tags": [
         "meta-conjugation"
+      ],
+      "quiz": [
+        {
+          "sentence": "教室に学生が【五人】います。",
+          "wrong": [
+            "五つ",
+            "五枚",
+            "五本"
+          ]
+        },
+        {
+          "sentence": "切手を【二枚】ください。",
+          "wrong": [
+            "二人",
+            "二本",
+            "二台"
+          ]
+        }
       ]
     },
     {
@@ -759,6 +1085,16 @@
       "tags": [
         "request",
         "question-embedding"
+      ],
+      "quiz": [
+        {
+          "sentence": "このかばんは【いくら】ですか。…8,000円です。",
+          "wrong": [
+            "いくつ",
+            "いつ",
+            "どれ"
+          ]
+        }
       ]
     },
     {
@@ -785,6 +1121,16 @@
       "tags": [
         "listing-examples",
         "particle-usage"
+      ],
+      "quiz": [
+        {
+          "sentence": "パン【と】牛乳をください。",
+          "wrong": [
+            "を",
+            "が",
+            "に"
+          ]
+        }
       ]
     },
     {
@@ -810,6 +1156,16 @@
       "details": "- 一つ**だけ**ください。 Just one, please.\n- 日曜日**だけ**休みです。 Only Sunday is a day off.",
       "tags": [
         "emphasis-limitation"
+      ],
+      "quiz": [
+        {
+          "sentence": "お菓子は一つ【だけ】です。",
+          "wrong": [
+            "しか",
+            "も",
+            "を"
+          ]
+        }
       ]
     }
   ],
@@ -838,6 +1194,16 @@
       "details": "| | Reading |\n| :--- | :--- |\n| 4時 | **よ**じ |\n| 7時 | **しち**じ |\n| 9時 | **く**じ |\n| 1分／3分 | いっ**ぷん**／さん**ぷん** |\n| 6分／10分 | ろっ**ぷん**／じゅっ**ぷん** |\n| 2時半 | にじはん (2:30) |",
       "tags": [
         "time-relative"
+      ],
+      "quiz": [
+        {
+          "sentence": "今、【何時】ですか。…3時15分です。",
+          "wrong": [
+            "いつ",
+            "何人",
+            "何歳"
+          ]
+        }
       ]
     },
     {
@@ -864,6 +1230,16 @@
       "tags": [
         "habit-effort",
         "meta-conjugation"
+      ],
+      "quiz": [
+        {
+          "sentence": "明日は【休みます】。",
+          "wrong": [
+            "休みました",
+            "休みでした",
+            "休みませんでした"
+          ]
+        }
       ]
     },
     {
@@ -894,6 +1270,24 @@
       "tags": [
         "meta-conjugation",
         "habit-effort"
+      ],
+      "quiz": [
+        {
+          "sentence": "昨日は勉強【しませんでした】。",
+          "wrong": [
+            "しません",
+            "しました",
+            "しないです"
+          ]
+        },
+        {
+          "sentence": "けさ7時に【起きました】。",
+          "wrong": [
+            "起きます",
+            "起きません",
+            "起きましょう"
+          ]
+        }
       ]
     },
     {
@@ -924,6 +1318,16 @@
       "tags": [
         "particle-usage",
         "time-relative"
+      ],
+      "quiz": [
+        {
+          "sentence": "毎晩11時【に】寝ます。",
+          "wrong": [
+            "で",
+            "を",
+            "へ"
+          ]
+        }
       ]
     },
     {
@@ -954,6 +1358,24 @@
       "tags": [
         "time-relative",
         "particle-usage"
+      ],
+      "quiz": [
+        {
+          "sentence": "毎日9時【から】5時まで働きます。",
+          "wrong": [
+            "に",
+            "で",
+            "を"
+          ]
+        },
+        {
+          "sentence": "毎日9時から5時【まで】働きます。",
+          "wrong": [
+            "に",
+            "で",
+            "までに"
+          ]
+        }
       ]
     },
     {
@@ -979,6 +1401,24 @@
       "details": "| Word | How often |\n| :--- | :--- |\n| いつも | always, usually |\n| よく | often |\n| 時々 | sometimes |",
       "tags": [
         "frequency"
+      ],
+      "quiz": [
+        {
+          "sentence": "【いつも】7時に起きます。",
+          "wrong": [
+            "時々",
+            "あまり",
+            "全然"
+          ]
+        },
+        {
+          "sentence": "【時々】図書館で勉強します。",
+          "wrong": [
+            "いつも",
+            "あまり",
+            "全然"
+          ]
+        }
       ]
     },
     {
@@ -1004,6 +1444,16 @@
       "details": "- 毎晩12時まで勉強します。…大変です**ね**。 I study until midnight every night. — That's tough.\n- 今日は休みです**ね**。 Today is a day off, right?",
       "tags": [
         "confirmation-seeking"
+      ],
+      "quiz": [
+        {
+          "sentence": "明日は日曜日です【ね】。",
+          "wrong": [
+            "よ",
+            "を",
+            "も"
+          ]
+        }
       ]
     }
   ],
@@ -1037,6 +1487,16 @@
       "tags": [
         "direction-movement",
         "particle-usage"
+      ],
+      "quiz": [
+        {
+          "sentence": "明日、京都【へ】行きます。",
+          "wrong": [
+            "を",
+            "で",
+            "が"
+          ]
+        }
       ]
     },
     {
@@ -1067,6 +1527,16 @@
       "tags": [
         "particle-usage",
         "direction-movement"
+      ],
+      "quiz": [
+        {
+          "sentence": "毎朝バス【で】学校へ行きます。",
+          "wrong": [
+            "に",
+            "を",
+            "が"
+          ]
+        }
       ]
     },
     {
@@ -1093,6 +1563,24 @@
       "tags": [
         "particle-usage",
         "simultaneous-action"
+      ],
+      "quiz": [
+        {
+          "sentence": "友達【と】映画館へ行きました。",
+          "wrong": [
+            "を",
+            "に",
+            "で"
+          ]
+        },
+        {
+          "sentence": "だれと行きますか。…【一人で】行きます。",
+          "wrong": [
+            "一人に",
+            "一人と",
+            "一人を"
+          ]
+        }
       ]
     },
     {
@@ -1120,6 +1608,16 @@
       "tags": [
         "question-embedding",
         "time-relative"
+      ],
+      "quiz": [
+        {
+          "sentence": "【いつ】日本へ来ましたか。",
+          "wrong": [
+            "だれ",
+            "どこ",
+            "どれ"
+          ]
+        }
       ]
     },
     {
@@ -1147,6 +1645,24 @@
       "tags": [
         "emphasis-limitation",
         "negative-manner"
+      ],
+      "quiz": [
+        {
+          "sentence": "日曜日はどこ【へも】行きませんでした。",
+          "wrong": [
+            "へ",
+            "かへ",
+            "が"
+          ]
+        },
+        {
+          "sentence": "教室に【だれも】いません。",
+          "wrong": [
+            "だれが",
+            "だれか",
+            "何も"
+          ]
+        }
       ]
     },
     {
@@ -1172,6 +1688,16 @@
       "details": "Compare:\n- 明日は休みです**ね**。 Tomorrow's a day off, right? (we both know)\n- 明日は休みです**よ**。 Tomorrow's a day off, you know. (you may not know)",
       "tags": [
         "emphasis-assertion"
+      ],
+      "quiz": [
+        {
+          "sentence": "あのバスは駅へ行きます【よ】。",
+          "wrong": [
+            "か",
+            "を",
+            "も"
+          ]
+        }
       ]
     }
   ],
@@ -1203,6 +1729,16 @@
       "details": "- パン**を**食べます。 I eat bread.\n- 何**を**飲みますか。 What will you drink?\n\nNot every verb takes を: you go *to* a place with へ (Lesson 7).",
       "tags": [
         "particle-usage"
+      ],
+      "quiz": [
+        {
+          "sentence": "毎朝パン【を】食べます。",
+          "wrong": [
+            "に",
+            "で",
+            "へ"
+          ]
+        }
       ]
     },
     {
@@ -1228,6 +1764,16 @@
       "details": "| Kind | Examples |\n| :--- | :--- |\n| sports, games | サッカー**をします**, ゲーム**をします** |\n| tasks | 宿題**をします**, 買い物**をします** |\n| events | パーティー**をします** |",
       "tags": [
         "meta-conjugation"
+      ],
+      "quiz": [
+        {
+          "sentence": "週末、テニスを【します】。",
+          "wrong": [
+            "あります",
+            "います",
+            "行きます"
+          ]
+        }
       ]
     },
     {
@@ -1254,6 +1800,16 @@
       "tags": [
         "question-embedding",
         "topic-focus-particle"
+      ],
+      "quiz": [
+        {
+          "sentence": "週末は【何を】しますか。…友達と買い物をします。",
+          "wrong": [
+            "だれを",
+            "どこを",
+            "何が"
+          ]
+        }
       ]
     },
     {
@@ -1279,6 +1835,16 @@
       "details": "| Sentence | Particle |\n| :--- | :--- |\n| 図書館**で**勉強します | で: an action happens there |\n| 図書館**に**います | に: someone is there |",
       "tags": [
         "particle-usage"
+      ],
+      "quiz": [
+        {
+          "sentence": "駅【で】新聞を買います。",
+          "wrong": [
+            "に",
+            "を",
+            "へ"
+          ]
+        }
       ]
     },
     {
@@ -1306,6 +1872,16 @@
       "tags": [
         "request",
         "advice-suggestion"
+      ],
+      "quiz": [
+        {
+          "sentence": "一緒に昼ご飯を食べ【ませんか】。…ええ、いいですね。",
+          "wrong": [
+            "ました",
+            "ましたか",
+            "ませんでした"
+          ]
+        }
       ]
     },
     {
@@ -1332,6 +1908,16 @@
       "tags": [
         "volitional-intention",
         "advice-suggestion"
+      ],
+      "quiz": [
+        {
+          "sentence": "ちょっと休み【ましょう】。",
+          "wrong": [
+            "ました",
+            "ません",
+            "ませんでした"
+          ]
+        }
       ]
     }
   ],
@@ -1359,6 +1945,24 @@
       "details": "| Means | Example |\n| :--- | :--- |\n| tool | はし**で**食べます |\n| language | 英語**で**書きます |\n| channel | 電話**で**話します |",
       "tags": [
         "particle-usage"
+      ],
+      "quiz": [
+        {
+          "sentence": "はし【で】ご飯を食べます。",
+          "wrong": [
+            "を",
+            "に",
+            "が"
+          ]
+        },
+        {
+          "sentence": "日本語【で】手紙を書きました。",
+          "wrong": [
+            "を",
+            "に",
+            "と"
+          ]
+        }
       ]
     },
     {
@@ -1385,6 +1989,16 @@
       "tags": [
         "particle-usage",
         "definition-meaning"
+      ],
+      "quiz": [
+        {
+          "sentence": "「えんぴつ」は英語【で】何ですか。",
+          "wrong": [
+            "に",
+            "を",
+            "が"
+          ]
+        }
       ]
     },
     {
@@ -1414,6 +2028,16 @@
       "details": "| Verb | Meaning |\n| :--- | :--- |\n| あげます | give |\n| 貸します | lend |\n| 教えます | teach |\n| 送ります | send |\n| かけます（電話を） | call |",
       "tags": [
         "giving-receiving"
+      ],
+      "quiz": [
+        {
+          "sentence": "母【に】花をあげました。",
+          "wrong": [
+            "を",
+            "で",
+            "から"
+          ]
+        }
       ]
     },
     {
@@ -1439,6 +2063,24 @@
       "details": "- 友達**に／から**本を**もらいました**。 I got a book from a friend.\n- 図書館**から**本を借りました。 I borrowed a book from the library. (not a person: から)\n- 先生**に**日本語を**習います**。 I learn Japanese from a teacher.",
       "tags": [
         "giving-receiving"
+      ],
+      "quiz": [
+        {
+          "sentence": "誕生日に父【から】時計をもらいました。",
+          "wrong": [
+            "を",
+            "で",
+            "へ"
+          ]
+        },
+        {
+          "sentence": "リーさんに辞書を【借りました】。",
+          "wrong": [
+            "貸しました",
+            "あげました",
+            "くれました"
+          ]
+        }
       ]
     },
     {
@@ -1465,6 +2107,16 @@
       "details": "| Direction | Verb |\n| :--- | :--- |\n| I → someone | あげます |\n| someone → someone else | あげます |\n| someone → me / my family | **くれます** |\n| I receive from someone | もらいます |",
       "tags": [
         "giving-receiving"
+      ],
+      "quiz": [
+        {
+          "sentence": "姉がわたしにセーターを【くれました】。",
+          "wrong": [
+            "あげました",
+            "もらいました",
+            "借りました"
+          ]
+        }
       ]
     },
     {
@@ -1491,6 +2143,24 @@
       "details": "- もう宿題を出し**ましたか**。 Have you handed in your homework yet?\n- …はい、**もう**出しました。 Yes, already.\n- …いいえ、**まだです**。 No, not yet.",
       "tags": [
         "completion"
+      ],
+      "quiz": [
+        {
+          "sentence": "もう昼ご飯を食べましたか。…いいえ、【まだ】です。",
+          "wrong": [
+            "もう",
+            "また",
+            "いつも"
+          ]
+        },
+        {
+          "sentence": "【もう】荷物を送りました。",
+          "wrong": [
+            "まだ",
+            "あまり",
+            "全然"
+          ]
+        }
       ]
     }
   ],
@@ -1519,6 +2189,16 @@
       "details": "| い-adjectives | な-adjectives |\n| :--- | :--- |\n| 大きい, 新しい, 高い, おいしい | 静か, 便利, 親切, きれい, 有名 |\n\nDictionaries mark な-adjectives with [な], as in this app.",
       "tags": [
         "meta-conjugation"
+      ],
+      "quiz": [
+        {
+          "sentence": "この町は【静か】です。",
+          "wrong": [
+            "静かい",
+            "静かな",
+            "静かく"
+          ]
+        }
       ]
     },
     {
@@ -1549,6 +2229,24 @@
       "details": "| | Affirmative | Negative |\n| :--- | :--- | :--- |\n| い-adj | 高い**です** | 高**くないです** |\n| な-adj | 静か**です** | 静か**じゃありません** |\n| いい | いい**です** | **よくないです** |",
       "tags": [
         "meta-conjugation"
+      ],
+      "quiz": [
+        {
+          "sentence": "今日は【寒くない】です。",
+          "wrong": [
+            "寒いない",
+            "寒じゃない",
+            "寒いくない"
+          ]
+        },
+        {
+          "sentence": "駅の近くは【静かじゃ】ありません。",
+          "wrong": [
+            "静かく",
+            "静かい",
+            "静かな"
+          ]
+        }
       ]
     },
     {
@@ -1574,6 +2272,24 @@
       "details": "- **新しい**車 a new car\n- **きれいな**花 beautiful flowers\n- 富士山は**有名な**山です。 Mt. Fuji is a famous mountain.",
       "tags": [
         "meta-conjugation"
+      ],
+      "quiz": [
+        {
+          "sentence": "森先生は親切【な】先生です。",
+          "wrong": [
+            "の",
+            "い",
+            "で"
+          ]
+        },
+        {
+          "sentence": "東京は【大きい】町です。",
+          "wrong": [
+            "大きいの",
+            "大きく",
+            "大きいな"
+          ]
+        }
       ]
     },
     {
@@ -1599,6 +2315,24 @@
       "details": "- とても**おいしいです**。 It's very tasty.\n- あまり**おいしくないです**。 It isn't very tasty.\n- × あまりおいしいです",
       "tags": [
         "degree-extent"
+      ],
+      "quiz": [
+        {
+          "sentence": "今日は【あまり】忙しくないです。",
+          "wrong": [
+            "とても",
+            "よく",
+            "たくさん"
+          ]
+        },
+        {
+          "sentence": "この料理は【とても】おいしいです。",
+          "wrong": [
+            "あまり",
+            "たくさん",
+            "だんだん"
+          ]
+        }
       ]
     },
     {
@@ -1625,6 +2359,16 @@
       "tags": [
         "viewpoint-standpoint",
         "question-embedding"
+      ],
+      "quiz": [
+        {
+          "sentence": "新しいアパートは【どう】ですか。…広いです。でも、ちょっと高いです。",
+          "wrong": [
+            "いくら",
+            "どこ",
+            "だれ"
+          ]
+        }
       ]
     },
     {
@@ -1650,6 +2394,16 @@
       "details": "- 京都は**どんな**町ですか。…古い町です。 What kind of city is Kyoto? — An old one.\n- **どんな**音楽が好きですか。 What kind of music do you like? (好き: Lesson 11)",
       "tags": [
         "question-embedding"
+      ],
+      "quiz": [
+        {
+          "sentence": "森先生は【どんな】先生ですか。…親切な先生です。",
+          "wrong": [
+            "どの",
+            "どれ",
+            "どう"
+          ]
+        }
       ]
     },
     {
@@ -1676,6 +2430,16 @@
       "tags": [
         "demonstrative",
         "question-embedding"
+      ],
+      "quiz": [
+        {
+          "sentence": "あなたの傘は【どれ】ですか。",
+          "wrong": [
+            "どの",
+            "いつ",
+            "だれ"
+          ]
+        }
       ]
     },
     {
@@ -1702,6 +2466,16 @@
       "tags": [
         "demonstrative",
         "question-embedding"
+      ],
+      "quiz": [
+        {
+          "sentence": "【どの】バスが駅へ行きますか。",
+          "wrong": [
+            "どれ",
+            "どこ",
+            "だれ"
+          ]
+        }
       ]
     },
     {
@@ -1728,6 +2502,16 @@
       "tags": [
         "concession-contrast",
         "connective"
+      ],
+      "quiz": [
+        {
+          "sentence": "仕事は忙しいです【が】、楽しいです。",
+          "wrong": [
+            "から",
+            "か",
+            "と"
+          ]
+        }
       ]
     },
     {
@@ -1754,6 +2538,16 @@
       "tags": [
         "concession-contrast",
         "formal-written"
+      ],
+      "quiz": [
+        {
+          "sentence": "東京は便利です。【しかし】、家賃が高いです。",
+          "wrong": [
+            "だから",
+            "それから",
+            "では"
+          ]
+        }
       ]
     },
     {
@@ -1780,6 +2574,16 @@
       "tags": [
         "concession-contrast",
         "colloquial"
+      ],
+      "quiz": [
+        {
+          "sentence": "この店は安い【けど】、ちょっと遠いです。",
+          "wrong": [
+            "から",
+            "か",
+            "を"
+          ]
+        }
       ]
     }
   ],
@@ -1812,6 +2616,16 @@
       "details": "| Pattern | Meaning |\n| :--- | :--- |\n| 音楽**が**好きです | I like music |\n| 料理**が**上手です | (they) are good at cooking |\n| 日本語**が**わかります | I understand Japanese |\n| 時間**が**ありません | I don't have time |",
       "tags": [
         "particle-usage"
+      ],
+      "quiz": [
+        {
+          "sentence": "わたしはサッカー【が】好きです。",
+          "wrong": [
+            "を",
+            "に",
+            "で"
+          ]
+        }
       ]
     },
     {
@@ -1841,6 +2655,24 @@
       "details": "| Adverb | With わかります | With あります |\n| :--- | :--- | :--- |\n| よく | understand well | — |\n| だいたい | mostly understand | — |\n| たくさん | — | have a lot |\n| 少し | understand a little | have a little |\n| あまり〜ない | don't understand much | don't have much |\n| 全然〜ない | don't understand at all | don't have any |",
       "tags": [
         "degree-extent"
+      ],
+      "quiz": [
+        {
+          "sentence": "韓国語は【全然】わかりません。",
+          "wrong": [
+            "だいたい",
+            "たくさん",
+            "少し"
+          ]
+        },
+        {
+          "sentence": "英語が【よく】わかります。",
+          "wrong": [
+            "全然",
+            "あまり",
+            "いつも"
+          ]
+        }
       ]
     },
     {
@@ -1866,6 +2698,16 @@
       "details": "- 1週間**に**3**回**泳ぎます。 I swim three times a week.\n- 1か月に何回映画を見ますか。 How many times a month do you see a film?\n- 1日に2回 twice a day",
       "tags": [
         "frequency"
+      ],
+      "quiz": [
+        {
+          "sentence": "1週間【に】2回テニスをします。",
+          "wrong": [
+            "を",
+            "へ",
+            "と"
+          ]
+        }
       ]
     },
     {
@@ -1892,6 +2734,16 @@
       "tags": [
         "cause-reason",
         "connective"
+      ],
+      "quiz": [
+        {
+          "sentence": "今日は雨です【から】、うちで本を読みます。",
+          "wrong": [
+            "が",
+            "か",
+            "まで"
+          ]
+        }
       ]
     },
     {
@@ -1918,6 +2770,16 @@
       "tags": [
         "cause-reason",
         "question-embedding"
+      ],
+      "quiz": [
+        {
+          "sentence": "【どうして】昨日休みましたか。…熱がありましたから。",
+          "wrong": [
+            "どうやって",
+            "いつ",
+            "だれが"
+          ]
+        }
       ]
     }
   ],
@@ -1949,6 +2811,24 @@
       "details": "| | Affirmative | Negative |\n| :--- | :--- | :--- |\n| non-past | 雨**です** | 雨**じゃありません** |\n| past | 雨**でした** | 雨**じゃありませんでした** |\n| な-adj past | 静か**でした** | 静か**じゃありませんでした** |",
       "tags": [
         "meta-conjugation"
+      ],
+      "quiz": [
+        {
+          "sentence": "昨日は雨【でした】。",
+          "wrong": [
+            "です",
+            "かったです",
+            "ました"
+          ]
+        },
+        {
+          "sentence": "昨日は暇【じゃありませんでした】。",
+          "wrong": [
+            "じゃありません",
+            "くなかったです",
+            "ませんでした"
+          ]
+        }
       ]
     },
     {
@@ -1979,6 +2859,24 @@
       "details": "| | Affirmative | Negative |\n| :--- | :--- | :--- |\n| non-past | 暑い**です** | 暑**くないです** |\n| past | 暑**かったです** | 暑**くなかったです** |\n| いい | **よかったです** | **よくなかったです** |",
       "tags": [
         "meta-conjugation"
+      ],
+      "quiz": [
+        {
+          "sentence": "昨日はとても【暑かった】です。",
+          "wrong": [
+            "暑い",
+            "暑いだった",
+            "暑くない"
+          ]
+        },
+        {
+          "sentence": "旅行はどうでしたか。…とても【よかった】です。",
+          "wrong": [
+            "いかった",
+            "いいだった",
+            "よいかった"
+          ]
+        }
       ]
     },
     {
@@ -2004,6 +2902,16 @@
       "details": "- 東京**は**大阪**より**大きいです。 Tokyo is bigger than Osaka.\n- 今日**は**昨日**より**暖かいです。 Today is warmer than yesterday.",
       "tags": [
         "comparison"
+      ],
+      "quiz": [
+        {
+          "sentence": "電車はバス【より】速いです。",
+          "wrong": [
+            "まで",
+            "から",
+            "と"
+          ]
+        }
       ]
     },
     {
@@ -2030,6 +2938,24 @@
       "tags": [
         "comparison",
         "alternative-choice"
+      ],
+      "quiz": [
+        {
+          "sentence": "電車とバスと【どちら】が安いですか。",
+          "wrong": [
+            "どの",
+            "だれ",
+            "どう"
+          ]
+        },
+        {
+          "sentence": "肉と魚とどちらが好きですか。…魚の【ほう】が好きです。",
+          "wrong": [
+            "より",
+            "とき",
+            "前"
+          ]
+        }
       ]
     },
     {
@@ -2056,6 +2982,16 @@
       "tags": [
         "comparison",
         "degree-extent"
+      ],
+      "quiz": [
+        {
+          "sentence": "家族で【だれ】がいちばん背が高いですか。",
+          "wrong": [
+            "どれ",
+            "何",
+            "どこ"
+          ]
+        }
       ]
     }
   ],
@@ -2085,6 +3021,16 @@
       "tags": [
         "volitional-intention",
         "particle-usage"
+      ],
+      "quiz": [
+        {
+          "sentence": "新しいパソコン【が】欲しいです。",
+          "wrong": [
+            "を",
+            "に",
+            "で"
+          ]
+        }
       ]
     },
     {
@@ -2114,6 +3060,24 @@
       "details": "| Form | Example |\n| :--- | :--- |\n| want to | 行き**たいです** |\n| don't want to | 行き**たくないです** |\n| wanted to | 行き**たかったです** |\n\nLike 欲しい, it is for the speaker's own wishes.",
       "tags": [
         "volitional-intention"
+      ],
+      "quiz": [
+        {
+          "sentence": "北海道へ行き【たい】です。",
+          "wrong": [
+            "ほしい",
+            "ます",
+            "ましょう"
+          ]
+        },
+        {
+          "sentence": "今日は何も【食べたくない】です。",
+          "wrong": [
+            "食べたいない",
+            "食べたいじゃない",
+            "食べたい"
+          ]
+        }
       ]
     },
     {
@@ -2139,6 +3103,16 @@
       "details": "- デパートへ服を買い**に**行きます。 I'm going to the department store to buy clothes.\n- 京都へ花見**に**行きました。 I went to Kyoto to see the cherry blossoms.\n- 日本へ何**を**し**に**来ましたか。",
       "tags": [
         "purpose"
+      ],
+      "quiz": [
+        {
+          "sentence": "駅へ友達を迎え【に】行きます。",
+          "wrong": [
+            "を",
+            "で",
+            "へ"
+          ]
+        }
       ]
     },
     {
@@ -2165,6 +3139,24 @@
       "tags": [
         "particle-usage",
         "direction-movement"
+      ],
+      "quiz": [
+        {
+          "sentence": "8時にうち【を】出ます。",
+          "wrong": [
+            "に",
+            "で",
+            "へ"
+          ]
+        },
+        {
+          "sentence": "毎晩お風呂【に】入ります。",
+          "wrong": [
+            "を",
+            "で",
+            "が"
+          ]
+        }
       ]
     },
     {
@@ -2190,6 +3182,16 @@
       "details": "Compare with Lesson 7:\n- **どこか**へ行きましたか。 Did you go somewhere?\n- …いいえ、**どこも**行きませんでした。 No, nowhere.\n- **何か**食べたいです。 I want to eat something.",
       "tags": [
         "question-embedding"
+      ],
+      "quiz": [
+        {
+          "sentence": "のどがかわきましたから、【何か】飲みたいです。",
+          "wrong": [
+            "何も",
+            "だれか",
+            "どこか"
+          ]
+        }
       ]
     }
   ],
@@ -2243,6 +3245,16 @@
       "details": "| Group | ます-form | Dictionary form |\n| :--- | :--- | :--- |\n| I | 書**き**ます | 書**く** |\n| I | 待**ち**ます | 待**つ** |\n| II | 食べます | 食べ**る** |\n| III | します／来ます | する／くる |",
       "tags": [
         "meta-conjugation"
+      ],
+      "quiz": [
+        {
+          "sentence": "泳ぎます → 【泳ぐ】、話します → 話す、帰ります → 帰る",
+          "wrong": [
+            "泳ぎる",
+            "泳る",
+            "泳いる"
+          ]
+        }
       ]
     },
     {
@@ -2269,6 +3281,16 @@
       "details": "| Dictionary ending | ます-stem ending | て-form | Example |\n| :--- | :--- | :--- | :--- |\n| う, つ, る | い, ち, り | って | 買って, 待って, 帰って |\n| む, ぶ, ぬ | み, び, に | んで | 読んで, 遊んで, 死んで |\n| く | き | いて | 書いて (but 行って) |\n| ぐ | ぎ | いで | 泳いで |\n| す | し | して | 話して |\n| Group II | | 〜て | 食べて, 見て |\n| Group III | | | して, 来て |",
       "tags": [
         "meta-conjugation"
+      ],
+      "quiz": [
+        {
+          "sentence": "書きます → 書いて、待ちます → 【待って】、読みます → 読んで",
+          "wrong": [
+            "待ちて",
+            "待いて",
+            "待んで"
+          ]
+        }
       ]
     },
     {
@@ -2294,6 +3316,16 @@
       "details": "- ちょっと待っ**てください**。 Please wait a moment.\n- もう一度言っ**てください**。 Please say it again.\n- すみませんが、写真を撮っ**てください**。 Excuse me, could you take a photo?",
       "tags": [
         "request"
+      ],
+      "quiz": [
+        {
+          "sentence": "ここに名前を【書いて】ください。",
+          "wrong": [
+            "書き",
+            "書く",
+            "書きて"
+          ]
+        }
       ]
     },
     {
@@ -2320,6 +3352,16 @@
       "tags": [
         "request",
         "advice-suggestion"
+      ],
+      "quiz": [
+        {
+          "sentence": "暑いですね。窓を【開けましょうか】。…ええ、お願いします。",
+          "wrong": [
+            "開けましたか",
+            "開けませんでしたか",
+            "開けますよ"
+          ]
+        }
       ]
     },
     {
@@ -2345,6 +3387,16 @@
       "details": "- すみません**が**、塩を取ってください。 Excuse me, could you pass the salt?\n- 失礼です**が**、お名前は？ Excuse me, may I ask your name?",
       "tags": [
         "connective"
+      ],
+      "quiz": [
+        {
+          "sentence": "すみません【が】、駅はどこですか。",
+          "wrong": [
+            "から",
+            "か",
+            "を"
+          ]
+        }
       ]
     },
     {
@@ -2371,6 +3423,16 @@
       "tags": [
         "nominalizer",
         "manner-accordance"
+      ],
+      "quiz": [
+        {
+          "sentence": "この機械の使い【方】を教えてください。",
+          "wrong": [
+            "人",
+            "時",
+            "所"
+          ]
+        }
       ]
     }
   ],
@@ -2398,6 +3460,16 @@
       "details": "- 今、何をし**ていますか**。…本を読ん**でいます**。 What are you doing? — I'm reading.\n- 雨が降っ**ています**。 It's raining.",
       "tags": [
         "state-continuation"
+      ],
+      "quiz": [
+        {
+          "sentence": "外は雨が【降っています】。",
+          "wrong": [
+            "降りました",
+            "降ってください",
+            "降りましょう"
+          ]
+        }
       ]
     },
     {
@@ -2428,6 +3500,24 @@
       "details": "| Verb | 〜ています means |\n| :--- | :--- |\n| 結婚します | is married |\n| 住みます | lives (in) |\n| 持ちます | has, owns |\n| 知ります | knows |",
       "tags": [
         "state-continuation"
+      ],
+      "quiz": [
+        {
+          "sentence": "わたしは大阪【に】住んでいます。",
+          "wrong": [
+            "で",
+            "を",
+            "へ"
+          ]
+        },
+        {
+          "sentence": "姉は【結婚しています】。",
+          "wrong": [
+            "結婚します",
+            "結婚でした",
+            "結婚してください"
+          ]
+        }
       ]
     },
     {
@@ -2454,6 +3544,16 @@
       "tags": [
         "habit-effort",
         "state-continuation"
+      ],
+      "quiz": [
+        {
+          "sentence": "兄は病院で【働いています】。",
+          "wrong": [
+            "働きています",
+            "働くています",
+            "働いてあります"
+          ]
+        }
       ]
     },
     {
@@ -2480,6 +3580,16 @@
       "details": "- 森さんの電話番号を**知っていますか**。 Do you know Mr. Mori's number?\n- …はい、**知っています**。\n- …いいえ、**知りません**。 (not 知っていません)",
       "tags": [
         "state-continuation"
+      ],
+      "quiz": [
+        {
+          "sentence": "この店を知っていますか。…いいえ、【知りません】。",
+          "wrong": [
+            "知っていません",
+            "知ります",
+            "知っています"
+          ]
+        }
       ]
     },
     {
@@ -2506,6 +3616,16 @@
       "tags": [
         "spontaneous-perception",
         "topic-focus-particle"
+      ],
+      "quiz": [
+        {
+          "sentence": "あ、電車【が】来ました。",
+          "wrong": [
+            "を",
+            "に",
+            "へ"
+          ]
+        }
       ]
     }
   ],
@@ -2534,6 +3654,16 @@
       "tags": [
         "simultaneous-action",
         "connective"
+      ],
+      "quiz": [
+        {
+          "sentence": "うちへ【帰って】、晩ご飯を作ります。",
+          "wrong": [
+            "帰りて",
+            "帰るて",
+            "帰った"
+          ]
+        }
       ]
     },
     {
@@ -2560,6 +3690,16 @@
       "tags": [
         "meta-conjugation",
         "connective"
+      ],
+      "quiz": [
+        {
+          "sentence": "このレストランは【安くて】、おいしいです。",
+          "wrong": [
+            "安いて",
+            "安いで",
+            "安て"
+          ]
+        }
       ]
     },
     {
@@ -2586,6 +3726,16 @@
       "tags": [
         "meta-conjugation",
         "connective"
+      ],
+      "quiz": [
+        {
+          "sentence": "この町は静か【で】、緑が多いです。",
+          "wrong": [
+            "くて",
+            "に",
+            "な"
+          ]
+        }
       ]
     },
     {
@@ -2611,6 +3761,16 @@
       "details": "- 宿題をし**てから**、テレビを見ます。 I watch TV after doing my homework.\n- 手を洗っ**てから**、食べてください。 Wash your hands before you eat.",
       "tags": [
         "time-relative"
+      ],
+      "quiz": [
+        {
+          "sentence": "仕事が【終わってから】、ジムへ行きます。",
+          "wrong": [
+            "終わるまで",
+            "終わりから",
+            "終わるから"
+          ]
+        }
       ]
     },
     {
@@ -2636,6 +3796,16 @@
       "details": "- エマさんは髪**が**長いです。 Emma has long hair.\n- 東京は人**が**多いです。 Tokyo has a lot of people.\n- この町は交通**が**便利です。",
       "tags": [
         "topic-focus-particle"
+      ],
+      "quiz": [
+        {
+          "sentence": "ケンさんは背【が】高いです。",
+          "wrong": [
+            "を",
+            "に",
+            "で"
+          ]
+        }
       ]
     },
     {
@@ -2662,6 +3832,16 @@
       "tags": [
         "question-embedding",
         "manner-accordance"
+      ],
+      "quiz": [
+        {
+          "sentence": "この漢字は【どうやって】読みますか。",
+          "wrong": [
+            "どうして",
+            "どんな",
+            "どの"
+          ]
+        }
       ]
     },
     {
@@ -2689,6 +3869,16 @@
         "listing-examples",
         "time-relative",
         "connective"
+      ],
+      "quiz": [
+        {
+          "sentence": "スーパーで野菜を買いました。【それから】、うちへ帰りました。",
+          "wrong": [
+            "しかし",
+            "でも",
+            "では"
+          ]
+        }
       ]
     }
   ],
@@ -2716,6 +3906,16 @@
       "details": "- ここで写真を撮っ**てもいいですか**。 May I take photos here?\n- …ええ、**どうぞ**。 Yes, go ahead.\n- …すみません、ちょっと…。 Sorry, I'd rather you didn't.",
       "tags": [
         "permission"
+      ],
+      "quiz": [
+        {
+          "sentence": "窓を【開けても】いいですか。…ええ、どうぞ。",
+          "wrong": [
+            "開けるも",
+            "開けては",
+            "開けないも"
+          ]
+        }
       ]
     },
     {
@@ -2742,6 +3942,16 @@
       "details": "- ここでたばこを吸っ**てはいけません**。 You must not smoke here.\n- 美術館で写真を撮っ**てはいけません**。",
       "tags": [
         "prohibition"
+      ],
+      "quiz": [
+        {
+          "sentence": "教室で【食べては】いけません。",
+          "wrong": [
+            "食べても",
+            "食べるは",
+            "食べたは"
+          ]
+        }
       ]
     },
     {
@@ -2768,6 +3978,16 @@
       "details": "| Group | ます-form | ない-form |\n| :--- | :--- | :--- |\n| I | 書き**ます** | 書**か**ない |\n| I | 買い**ます** | 買**わ**ない |\n| II | 食べます | 食べない |\n| III | します／来ます | しない／こない |",
       "tags": [
         "meta-conjugation"
+      ],
+      "quiz": [
+        {
+          "sentence": "行きます → 行かない、待ちます → 【待たない】、飲みます → 飲まない",
+          "wrong": [
+            "待ちない",
+            "待つない",
+            "待てない"
+          ]
+        }
       ]
     },
     {
@@ -2794,6 +4014,16 @@
       "tags": [
         "prohibition",
         "request"
+      ],
+      "quiz": [
+        {
+          "sentence": "明日の約束を【忘れないで】ください。",
+          "wrong": [
+            "忘れなくて",
+            "忘れて",
+            "忘れないと"
+          ]
+        }
       ]
     },
     {
@@ -2820,6 +4050,16 @@
       "tags": [
         "obligation-necessity",
         "permission"
+      ],
+      "quiz": [
+        {
+          "sentence": "名前を【書かなくても】いいです。",
+          "wrong": [
+            "書いても",
+            "書かないで",
+            "書かなくては"
+          ]
+        }
       ]
     },
     {
@@ -2845,6 +4085,16 @@
       "details": "| Form | Feel |\n| :--- | :--- |\n| 〜なければなりません | rules, duty, a little formal |\n| 〜なくてはいけません | everyday speech |\n\nBoth are negative + negative = positive necessity.",
       "tags": [
         "obligation-necessity"
+      ],
+      "quiz": [
+        {
+          "sentence": "毎日薬を【飲まなくては】いけません。",
+          "wrong": [
+            "飲んでは",
+            "飲まなくても",
+            "飲んでも"
+          ]
+        }
       ]
     },
     {
@@ -2872,6 +4122,16 @@
         "prohibition",
         "obligation-necessity",
         "colloquial"
+      ],
+      "quiz": [
+        {
+          "sentence": "ここで【泳いじゃ】いけないよ。",
+          "wrong": [
+            "泳がなくちゃ",
+            "泳いでも",
+            "泳ぐちゃ"
+          ]
+        }
       ]
     },
     {
@@ -2897,6 +4157,16 @@
       "details": "- ここに荷物**を**置かないでください。 (neutral)\n- 荷物**は**ここに置かないでください。 (talking about the luggage)\n- お酒**は**飲みませんが、ジュース**は**飲みます。 (contrast)",
       "tags": [
         "topic-focus-particle"
+      ],
+      "quiz": [
+        {
+          "sentence": "肉【は】食べますが、魚は食べません。",
+          "wrong": [
+            "に",
+            "で",
+            "の"
+          ]
+        }
       ]
     }
   ],
@@ -2925,6 +4195,16 @@
       "tags": [
         "potential",
         "nominalizer"
+      ],
+      "quiz": [
+        {
+          "sentence": "リーさんは漢字を【読む】ことができます。",
+          "wrong": [
+            "読み",
+            "読んで",
+            "読みます"
+          ]
+        }
       ]
     },
     {
@@ -2950,6 +4230,16 @@
       "details": "- わたしの**趣味は**料理**です**。\n- **趣味は**映画を見る**こと**です。",
       "tags": [
         "nominalizer"
+      ],
+      "quiz": [
+        {
+          "sentence": "わたしの趣味は山に【登ること】です。",
+          "wrong": [
+            "登って",
+            "登ります",
+            "登った"
+          ]
+        }
       ]
     }
   ],
@@ -2977,6 +4267,16 @@
       "details": "| て-form | た-form |\n| :--- | :--- |\n| 書いて | 書い**た** |\n| 読んで | 読ん**だ** |\n| 食べて | 食べ**た** |\n| して／来て | し**た**／来**た** |",
       "tags": [
         "meta-conjugation"
+      ],
+      "quiz": [
+        {
+          "sentence": "書いて → 書いた、泳いで → 【泳いだ】、行って → 行った",
+          "wrong": [
+            "泳いた",
+            "泳った",
+            "泳んだ"
+          ]
+        }
       ]
     },
     {
@@ -3004,6 +4304,16 @@
       "tags": [
         "experience",
         "nominalizer"
+      ],
+      "quiz": [
+        {
+          "sentence": "日本の旅館に【泊まった】ことがあります。",
+          "wrong": [
+            "泊まって",
+            "泊まり",
+            "泊まる"
+          ]
+        }
       ]
     },
     {
@@ -3029,6 +4339,16 @@
       "details": "Compare:\n- 掃除して、洗濯しました。 I cleaned and then did the laundry. (all, in order)\n- 掃除し**たり**、洗濯し**たり**しました。 I did things like cleaning and laundry. (examples)",
       "tags": [
         "listing-examples"
+      ],
+      "quiz": [
+        {
+          "sentence": "日曜日は本を【読んだり】、音楽を聞いたりします。",
+          "wrong": [
+            "読んだ",
+            "読みたり",
+            "読むり"
+          ]
+        }
       ]
     },
     {
@@ -3058,6 +4378,24 @@
       "details": "| Before | Form | Example |\n| :--- | :--- | :--- |\n| い-adj | 〜く | 寒**く**なりました |\n| な-adj | 〜に | 上手**に**なりました |\n| noun | 〜に | 医者**に**なりたいです |",
       "tags": [
         "change-of-state"
+      ],
+      "quiz": [
+        {
+          "sentence": "だんだん【暖かく】なりました。",
+          "wrong": [
+            "暖かいに",
+            "暖かい",
+            "暖かくて"
+          ]
+        },
+        {
+          "sentence": "日本語が上手【に】なりたいです。",
+          "wrong": [
+            "く",
+            "な",
+            "で"
+          ]
+        }
       ]
     },
     {
@@ -3084,6 +4422,16 @@
       "tags": [
         "acknowledgment",
         "confirmation-seeking"
+      ],
+      "quiz": [
+        {
+          "sentence": "この公園はきれいですね。…【そうですね】。",
+          "wrong": [
+            "どうですか",
+            "いくらですか",
+            "おねがいします"
+          ]
+        }
       ]
     }
   ],
@@ -3112,6 +4460,16 @@
       "tags": [
         "meta-conjugation",
         "colloquial"
+      ],
+      "quiz": [
+        {
+          "sentence": "昨日は雨でした。→ 昨日は雨【だった】。",
+          "wrong": [
+            "だ",
+            "かった",
+            "です"
+          ]
+        }
       ]
     },
     {
@@ -3138,6 +4496,16 @@
       "details": "| Polite | Plain |\n| :--- | :--- |\n| a new colleague, a shop assistant | a close friend, your sister |\n| your teacher, your boss | your child |\n| a speech, a business email | a diary, a newspaper article |",
       "tags": [
         "colloquial"
+      ],
+      "quiz": [
+        {
+          "sentence": "先生、明日のテストは何時から【ですか】。",
+          "wrong": [
+            "だよ",
+            "なの",
+            "だ"
+          ]
+        }
       ]
     },
     {
@@ -3163,6 +4531,16 @@
       "details": "| Polite | Plain |\n| :--- | :--- |\n| コーヒーを飲みますか。 | コーヒー飲む？ (rising) |\n| はい、飲みます。 | うん、飲む。 |\n| いいえ、飲みません。 | ううん、飲まない。 |\n| 元気ですか。 | 元気？ |",
       "tags": [
         "colloquial"
+      ],
+      "quiz": [
+        {
+          "sentence": "昼ご飯、もう食べた？…【ううん】、まだ。",
+          "wrong": [
+            "うん",
+            "はい",
+            "ええ"
+          ]
+        }
       ]
     }
   ],
@@ -3190,6 +4568,16 @@
       "details": "| Before でしょう | Example |\n| :--- | :--- |\n| verb | 降る**でしょう** |\n| い-adj | 寒い**でしょう** |\n| な-adj／noun | 静か**でしょう**, 雨**でしょう** |",
       "tags": [
         "conjecture-inference"
+      ],
+      "quiz": [
+        {
+          "sentence": "明日はたぶん雨【でしょう】。",
+          "wrong": [
+            "でした",
+            "ましょう",
+            "じゃありません"
+          ]
+        }
       ]
     },
     {
@@ -3217,6 +4605,16 @@
       "tags": [
         "conjecture-inference",
         "colloquial"
+      ],
+      "quiz": [
+        {
+          "sentence": "明日はたぶん雨【だろう】。",
+          "wrong": [
+            "だった",
+            "おう",
+            "ましょう"
+          ]
+        }
       ]
     },
     {
@@ -3244,6 +4642,16 @@
       "tags": [
         "confirmation-seeking",
         "conjecture-inference"
+      ],
+      "quiz": [
+        {
+          "sentence": "北海道の冬は寒い【でしょう】？",
+          "wrong": [
+            "でした",
+            "ましょう",
+            "ください"
+          ]
+        }
       ]
     },
     {
@@ -3270,6 +4678,16 @@
       "tags": [
         "existence-location",
         "particle-usage"
+      ],
+      "quiz": [
+        {
+          "sentence": "土曜日に体育館【で】試合があります。",
+          "wrong": [
+            "に",
+            "を",
+            "へ"
+          ]
+        }
       ]
     },
     {
@@ -3295,6 +4713,16 @@
       "details": "- 会議**で**何か意見を言いましたか。 Did you give any opinion at the meeting?\n- 旅行**で**いろいろな人に会いました。 I met all sorts of people on the trip.",
       "tags": [
         "particle-usage"
+      ],
+      "quiz": [
+        {
+          "sentence": "授業【で】日本の歌を歌いました。",
+          "wrong": [
+            "を",
+            "へ",
+            "が"
+          ]
+        }
       ]
     },
     {
@@ -3321,6 +4749,16 @@
       "tags": [
         "listing-examples",
         "advice-suggestion"
+      ],
+      "quiz": [
+        {
+          "sentence": "疲れましたね。コーヒー【でも】飲みませんか。",
+          "wrong": [
+            "しか",
+            "より",
+            "から"
+          ]
+        }
       ]
     }
   ],
@@ -3349,6 +4787,16 @@
       "details": "| Modifier | Example |\n| :--- | :--- |\n| noun + の | 日本**の**車 |\n| い-adj | **新しい**車 |\n| な-adj + な | **きれいな**車 |\n| clause | **父が買った**車 (next point) |",
       "tags": [
         "particle-usage"
+      ],
+      "quiz": [
+        {
+          "sentence": "あの【白い】車は兄の車です。",
+          "wrong": [
+            "白いの",
+            "白な",
+            "白く"
+          ]
+        }
       ]
     },
     {
@@ -3378,6 +4826,24 @@
       "details": "| Clause + noun | Meaning |\n| :--- | :--- |\n| 毎日**読む**新聞 | the paper I read every day |\n| 昨日**買った**本 | the book I bought yesterday |\n| 肉を**食べない**人 | people who don't eat meat |\n| めがねを**かけている**人 | the person wearing glasses |",
       "tags": [
         "particle-usage"
+      ],
+      "quiz": [
+        {
+          "sentence": "これは京都で【撮った】写真です。",
+          "wrong": [
+            "撮りました",
+            "撮って",
+            "撮ったの"
+          ]
+        },
+        {
+          "sentence": "ケンさんは肉を【食べない】人です。",
+          "wrong": [
+            "食べません",
+            "食べないの",
+            "食べなくて"
+          ]
+        }
       ]
     },
     {
@@ -3404,6 +4870,16 @@
       "tags": [
         "particle-usage",
         "topic-focus-particle"
+      ],
+      "quiz": [
+        {
+          "sentence": "これは姉【が】住んでいるアパートです。",
+          "wrong": [
+            "は",
+            "を",
+            "に"
+          ]
+        }
       ]
     },
     {
@@ -3430,6 +4906,16 @@
       "tags": [
         "particle-usage",
         "nominalizer"
+      ],
+      "quiz": [
+        {
+          "sentence": "今晩、友達と【会う】約束があります。",
+          "wrong": [
+            "会って",
+            "会います",
+            "会うの"
+          ]
+        }
       ]
     }
   ],
@@ -3461,6 +4947,24 @@
       "details": "| Before とき | Example |\n| :--- | :--- |\n| verb | 道が**わからない**とき |\n| い-adj | **寒い**とき |\n| な-adj | **暇な**とき |\n| noun | **子どもの**とき |",
       "tags": [
         "time-relative"
+      ],
+      "quiz": [
+        {
+          "sentence": "子ども【の】とき、この公園でよく遊びました。",
+          "wrong": [
+            "な",
+            "だ",
+            "で"
+          ]
+        },
+        {
+          "sentence": "暇【な】とき、よく本を読みます。",
+          "wrong": [
+            "の",
+            "い",
+            "だ"
+          ]
+        }
       ]
     },
     {
@@ -3486,6 +4990,16 @@
       "details": "- 日本へ**来る**とき、空港でかばんを買いました。 I bought a bag at the airport on my way to Japan (before arriving).\n- 日本へ**来た**とき、空港で友達に会いました。 I met a friend at the airport when I arrived in Japan.",
       "tags": [
         "time-relative"
+      ],
+      "quiz": [
+        {
+          "sentence": "うちへ【帰った】とき、手を洗います。",
+          "wrong": [
+            "帰る",
+            "帰って",
+            "帰り"
+          ]
+        }
       ]
     },
     {
@@ -3512,6 +5026,16 @@
       "tags": [
         "particle-usage",
         "topic-focus-particle"
+      ],
+      "quiz": [
+        {
+          "sentence": "友達【が】来たとき、わたしは寝ていました。",
+          "wrong": [
+            "は",
+            "を",
+            "に"
+          ]
+        }
       ]
     },
     {
@@ -3538,6 +5062,16 @@
       "tags": [
         "particle-usage",
         "direction-movement"
+      ],
+      "quiz": [
+        {
+          "sentence": "毎朝、公園【を】走っています。",
+          "wrong": [
+            "に",
+            "へ",
+            "が"
+          ]
+        }
       ]
     }
   ],
@@ -3566,6 +5100,16 @@
       "tags": [
         "topic-focus-particle",
         "particle-usage"
+      ],
+      "quiz": [
+        {
+          "sentence": "このお弁当は母【が】作りました。",
+          "wrong": [
+            "を",
+            "に",
+            "で"
+          ]
+        }
       ]
     },
     {
@@ -3593,6 +5137,16 @@
       "tags": [
         "question-embedding",
         "topic-focus-particle"
+      ],
+      "quiz": [
+        {
+          "sentence": "【どこが】痛いですか。",
+          "wrong": [
+            "どこは",
+            "どこを",
+            "どこに"
+          ]
+        }
       ]
     }
   ],
@@ -3620,6 +5174,24 @@
       "details": "- 寝る**まえに**、歯を磨きます。 I brush my teeth before bed.\n- 食事**のまえに**、手を洗います。\n- 3年**まえに**日本へ来ました。 I came to Japan three years ago.",
       "tags": [
         "time-relative"
+      ],
+      "quiz": [
+        {
+          "sentence": "日本へ【来る】まえに、日本語を勉強しました。",
+          "wrong": [
+            "来た",
+            "来て",
+            "来ます"
+          ]
+        },
+        {
+          "sentence": "2年【まえに】結婚しました。",
+          "wrong": [
+            "まえで",
+            "あとで",
+            "ときに"
+          ]
+        }
       ]
     },
     {
@@ -3645,6 +5217,24 @@
       "details": "| Before | After |\n| :--- | :--- |\n| 寝る**まえに** | 寝た**あとで** |\n| 食事**のまえに** | 食事**のあとで** |\n\n- 仕事が終わった**あとで**、友達に会いました。 I met a friend after work.",
       "tags": [
         "time-relative"
+      ],
+      "quiz": [
+        {
+          "sentence": "晩ご飯を【食べた】あとで、散歩します。",
+          "wrong": [
+            "食べる",
+            "食べて",
+            "食べます"
+          ]
+        },
+        {
+          "sentence": "試合【の】あとで、みんなで食事をしました。",
+          "wrong": [
+            "な",
+            "を",
+            "に"
+          ]
+        }
       ]
     }
   ]

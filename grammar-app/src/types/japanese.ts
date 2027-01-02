@@ -16,6 +16,8 @@ export interface GrammarItem extends StudyItem {
     jp: string;
     en: string;
   }>;
+  /** N5 and N4: hand-written quiz questions, each an example with its 【answer】 marked (scripts/add-grammar-quiz.ts). */
+  quiz?: Array<{ sentence: string; wrong: string[] }>;
 }
 
 export interface TagDefinition {
