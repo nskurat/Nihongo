@@ -20,7 +20,7 @@ tried. It never merges; the owner decides.
 ## 2. Expert reviews: findings only, no edits
 
 Follow `japanese-teacher` and `ux-designer`, one at a time. Use subagents only if the user agreed
-to them; then the two can run side by side, and each brief must stand on its own (see "Briefing a
+to them (approving a spec does, see `delivery`); then the two can run side by side, and each brief must stand on its own (see "Briefing a
 subagent").
 
 - **Teacher:** generate a few hundred real questions, cards or rows from the real data, with a fixed
