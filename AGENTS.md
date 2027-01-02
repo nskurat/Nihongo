@@ -105,6 +105,7 @@ grammar-app/
 
 - Open work, known issues, deferred ideas and settled decisions: `docs/backlog.md` (the only tracker).
 - Content scripts document themselves in their headers; vendored sources: `scripts/sources/README.md`.
+- How a feature is built, and which model does what: the `delivery` skill. Specs are committed as `docs/*-spec.md`; plans stay in `.cache/plans/`, never committed.
 - Skills in `.claude/skills/`: `japanese-teacher`, `product-manager` and `ux-designer` are roles for
   advice and design; `content-review` is the process for checking and correcting many rows; `qa` is
   the process for reviewing and testing a feature before it is merged.

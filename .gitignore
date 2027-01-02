@@ -43,8 +43,9 @@ _site/
 *.tsbuildinfo
 .eslintcache
 
-# Agent worktrees
+# Agent worktrees, and local plans (delivery skill)
 .claude/worktrees/
+.cache/
 
 # Generated search index (scripts/build-search-index.ts, run by predev/prebuild)
 grammar-app/src/generated/
